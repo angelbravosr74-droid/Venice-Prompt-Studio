@@ -6,6 +6,7 @@ export default function Home() {
   const [idea, setIdea] = useState("");
 const [model, setModel] = useState("Chroma");
 const [style, setStyle] = useState("Auto");
+  const [composition, setComposition] = useState("Auto");
 const [prompt, setPrompt] = useState("");
 const [loading, setLoading] = useState(false);
 
@@ -25,10 +26,11 @@ const [loading, setLoading] = useState(false);
     "Content-Type": "application/json",
   },
   body: JSON.stringify({
-    idea: idea.trim(),
-    model,
-    style,
-  }),
+  idea: idea.trim(),
+  model,
+  style,
+  composition,
+}),
 });
 
 
@@ -227,6 +229,55 @@ const [loading, setLoading] = useState(false);
     ))}
   </div>
 </div>
+          <div style={{ marginTop: "22px" }}>
+  <p
+    style={{
+      fontWeight: 700,
+      marginBottom: "10px",
+    }}
+  >
+    Composition
+  </p>
+
+  <div
+    style={{
+      display: "flex",
+      gap: "10px",
+      flexWrap: "wrap",
+    }}
+  >
+    {[
+      "Auto",
+      "Portrait",
+      "Close-up",
+      "Medium",
+      "Wide",
+      "Low Angle",
+      "High Angle",
+    ].map((name) => (
+      <button
+        key={name}
+        onClick={() => setComposition(name)}
+        style={{
+          padding: "10px 16px",
+          borderRadius: "999px",
+          border:
+            composition === name
+              ? "1px solid #c084fc"
+              : "1px solid #43384f",
+          background:
+            composition === name ? "#7e22ce" : "#17121f",
+          color: "#ffffff",
+          fontWeight: 700,
+          cursor: "pointer",
+        }}
+      >
+        {name}
+      </button>
+    ))}
+  </div>
+</div>
+
 
 
           <button
