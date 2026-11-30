@@ -209,8 +209,11 @@ const [loading, setLoading] = useState(false);
 "Semi-realistic 3D",
 "Arcane",
 "Pixar-Disney Hybrid",
-  ].map((name) => (
-      <button
+"Semi-realistic Caricature",
+"Pop-Fantasy Illustration",
+"Hyper-Realistic Fantasy Glamour",
+].map((name) => (
+ <button
         key={name}
         onClick={() => setStyle(name)}
         style={{
