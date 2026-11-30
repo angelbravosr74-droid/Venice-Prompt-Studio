@@ -199,14 +199,17 @@ const [loading, setLoading] = useState(false);
     }}
   >
     {[
-      "Auto",
-      "Photoreal",
-      "Cinematic",
-      "Editorial",
-      "Concept Art",
-      "Anime",
-      "Fantasy",
-    ].map((name) => (
+  "Auto",
+  "Photoreal",
+  "Cinematic",
+  "Editorial",
+  "Concept Art",
+  "Anime",
+  "Fantasy",
+"Semi-realistic 3D",
+"Arcane",
+"Pixar-Disney Hybrid",
+  ].map((name) => (
       <button
         key={name}
         onClick={() => setStyle(name)}
