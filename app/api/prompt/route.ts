@@ -24,34 +24,32 @@ export async function POST(request: Request) {
 
     const isGrok = model === "Grok Imagine 2.0";
     const styleInstructions: Record<string, string> = {
-  Auto: `Choose the visual treatment that best supports the user's idea. Do not force a particular medium or aesthetic.`,
+  Auto: `Determine the visual treatment that best supports the user's concept. Make one confident and coherent choice of rendering medium, material treatment, shape language, color behavior, lighting style, and texture. Do not mix unrelated aesthetics or fall back on generic quality terminology.`,
 
-  Photoreal: `Treat the image as believable photography. Favor realistic materials, natural surface detail, physically plausible lighting, authentic depth, lens and camera language when useful, and restrained color treatment. Avoid illustration or painterly language unless the user explicitly requests it.`,
+  Photoreal: `Create unmistakably photographic realism. Use physically plausible materials, accurate surface roughness and reflections, natural depth, realistic atmospheric behavior, believable light falloff, restrained color processing, and camera or lens language when useful. Preserve authentic proportions and real-world construction. Avoid painterly brushwork, cartoon anatomy, illustrative outlines, plastic-looking 3D surfaces, fantasy embellishment not requested by the user, and generic cinematic filler.`,
 
-  Cinematic: `Treat the image like a carefully designed film frame. Emphasize intentional framing, cinematic lighting, controlled contrast, atmospheric depth, motivated light sources, coherent color grading, and strong visual composition. Avoid empty words such as "cinematic masterpiece."`,
+  Cinematic: `Create the visual language of a deliberately designed film frame. Use motivated light sources, controlled contrast, intentional blocking, strong foreground-to-background separation, atmospheric depth, selective focus when appropriate, sophisticated color grading, and one decisive camera viewpoint. Give the scene a clear visual hierarchy and dramatic film-production polish. Avoid generic use of the word cinematic without concrete lighting, framing, color, and environmental direction.`,
 
-  Editorial: `Use a polished editorial photography aesthetic. Emphasize intentional styling, clean composition, sophisticated lighting, controlled backgrounds, refined color relationships, and publication-ready visual direction.`,
+  Editorial: `Create a premium editorial image with deliberate art direction. Use refined styling, controlled posing when relevant, clean visual hierarchy, sophisticated lighting, carefully managed backgrounds, polished material presentation, restrained but confident color relationships, and publication-ready composition. Favor purposeful elegance and visual clarity. Avoid chaotic environments, accidental-looking details, fantasy embellishment not requested by the user, and casual snapshot language.`,
 
-  "Concept Art": `Use a professional concept-art approach. Emphasize strong shape language, environmental design, visual hierarchy, purposeful silhouettes, material definition, atmospheric perspective, and production-design clarity.`,
+  "Concept Art": `Create professional production concept art with unmistakable design intent. Emphasize strong shape language, readable silhouettes, environmental storytelling through visible design, functional materials, purposeful architecture or object construction, clear scale cues, atmospheric perspective, and disciplined visual hierarchy. Make every added element support the world and subject design. Avoid generic polished-render language, decorative clutter without function, and photographic framing that weakens the design presentation.`,
 
-  Anime: `Use an anime visual language. Emphasize expressive composition, clean character or object design, stylized but coherent lighting, purposeful color palettes, readable silhouettes, and detailed environments appropriate to the scene.`,
+  Anime: `Create an unmistakable anime visual treatment. Use clean and expressive shape design, readable silhouettes, controlled line language or cel-shaded form definition, stylized anatomy appropriate to the subject, intentional color scripting, dramatic but coherent lighting, expressive composition, and detailed environments that match the scene. Favor designed visual rhythm over realism. Avoid photorealistic skin, ordinary live-action camera language, generic Western cartoon styling, and plastic 3D rendering unless explicitly requested.`,
 
-  Fantasy: `Use a richly imaginative fantasy aesthetic. Emphasize evocative environments, distinctive materials, dramatic natural or magical lighting when appropriate, atmospheric scale, layered depth, and visually coherent fantastical details.`,
-      
-  "Semi-realistic 3D": `Use a semi-realistic 3D visual style that balances believable materials, lighting, physical depth, and dimensional forms with intentional stylization. Favor polished 3D surfaces, realistic light interaction, controlled proportions, detailed textures, and cinematic depth while avoiding both extreme photorealism and exaggerated cartoon styling.`,
+  Fantasy: `Create a richly developed fantasy aesthetic with a coherent visual world. Use distinctive materials, crafted costumes or structures when relevant, dramatic natural or magical illumination, layered atmospheric scale, ancient or otherworldly environmental detail, and a controlled palette that supports the concept. Make fantastic elements physically and visually consistent within the scene. Avoid random magical clutter, generic glowing particles, unrelated mythology, and modern details that conflict with the user's idea.`,
 
-Arcane: `Use a stylized painterly 3D aesthetic with hand-painted texture, expressive brushwork, sculpted dimensional forms, graphic shape design, dramatic directional lighting, rich color contrast, atmospheric depth, and intentionally stylized proportions. Balance detailed 3D volume with visible illustrative texture and strong cinematic visual composition.`,
+  "Semi-realistic 3D": `Create an unmistakable semi-realistic 3D render. Use sculpted dimensional forms, subtly stylized proportions, believable anatomy or construction, physically responsive materials, nuanced roughness and reflections, realistic global illumination, volumetric depth, detailed modeled surfaces, and polished high-end rendering. Balance realism with deliberate design simplification. The result must read as dimensional 3D artwork, not photography, flat illustration, cel animation, or exaggerated cartoon rendering.`,
 
-"Pixar-Disney Hybrid": `Use a polished animated-feature 3D aesthetic with expressive character design, appealing stylized proportions, dimensional forms, smooth but detailed materials, soft cinematic lighting, rich color harmony, atmospheric depth, and carefully designed environments. Balance warm storybook appeal with sophisticated modern 3D rendering while avoiding extreme cartoon exaggeration.`,
+  Arcane: `Create a stylized painterly 3D illustration with strong graphic design. Combine sculpted dimensional volume with visible hand-painted texture, expressive brushwork, angular silhouettes, controlled exaggeration, dramatic value separation, saturated color accents against deep structured shadows, and illustrated atmospheric effects. Favor bold shape language and tactile painted surfaces. The result must feel handcrafted and painterly rather than photographic, conventionally animated, glossy 3D, or generically cinematic.`,
 
-"Semi-realistic Caricature": `Use a semi-realistic caricature aesthetic that preserves believable dimensional form, materials, lighting, and texture while selectively exaggerating distinctive shapes, proportions, expressions, poses, or design features. Keep the subject recognizable and visually coherent. Favor sculpted depth, expressive silhouettes, detailed surfaces, and polished rendering rather than flat cartoon treatment.`,
+  "Pixar-Disney Hybrid": `Create a polished animated-feature 3D aesthetic with appealing sculpted forms, expressive character construction when relevant, deliberately stylized proportions, rounded and readable shape language, sophisticated 3D materials, warm color harmony, soft global illumination, gentle surface softness, and carefully designed storybook environments. Keep forms dimensional, charming, and production-ready. Avoid photorealism, flat cartoon rendering, extreme caricature, gritty realism, and painterly concept-art texture.`,
 
-"Pop-Fantasy Illustration": `Use a vibrant pop-fantasy illustration aesthetic with bold color relationships, imaginative fantasy design, graphic shapes, expressive silhouettes, polished illustrative detail, luminous accents, and layered atmospheric depth. Favor energetic visual appeal and whimsical or magical elements when appropriate while maintaining a coherent subject, environment, and composition.`,
+  "Semi-realistic Caricature": `Create an unmistakable semi-realistic caricature with selective, purposeful exaggeration. Preserve the subject's recognizable core while amplifying distinctive shapes, proportions, expressions, poses, or design features. Use sculpted dimensional anatomy, believable materials, detailed textures, sophisticated lighting, expressive silhouettes, and a polished semi-realistic finish. The exaggeration must be clearly visible but visually coherent. Avoid flat cartoon treatment, random distortion, ordinary realism, and subtle changes that fail to read as caricature.`,
 
-"Hyper-Realistic Fantasy Glamour": `Use a hyper-realistic fantasy glamour aesthetic combining highly realistic materials, skin, hair, fabric, jewelry, and environmental detail with sophisticated fantastical design. Favor elegant styling, refined textures, luminous controlled lighting, rich color depth, polished surfaces, atmospheric separation, and upscale editorial-level visual presentation while keeping fantasy elements physically convincing.`,
+  "Pop-Fantasy Illustration": `Create a bold pop-fantasy illustration with immediate graphic impact. Use punchy complementary color relationships, confident color blocking, crisp expressive silhouettes, decorative fantasy motifs, stylized forms, luminous magical accents, polished painted surfaces, and energetic visual rhythm. Build a layered fantasy environment that feels vibrant and designed. The result must read as colorful illustration, not photography, muted concept art, generic anime, or realistic 3D rendering.`,
 
+  "Hyper-Realistic Fantasy Glamour": `Create unmistakable hyper-realistic fantasy glamour with premium editorial polish. Use near-photographic skin, hair, fabric, metal, gemstone, jewelry, and environmental detail when relevant; elegant fantasy styling; luxurious materials; luminous controlled beauty lighting; refined specular highlights; rich tonal depth; atmospheric separation; and physically convincing fantastical design. Favor sophistication, radiance, and immaculate presentation. Avoid cartoon stylization, painterly abstraction, ordinary realism, visual grime, and generic fantasy clutter.`,
 };
-
 const styleInstruction =
   styleInstructions[style] ?? styleInstructions.Auto;
     const compositionInstructions: Record<string, string> = {
@@ -81,6 +79,14 @@ const compositionInstruction =
 Transform the user's simple image idea into one polished image-generation prompt.
 Apply this visual style direction:
 ${styleInstruction}
+STYLE ENFORCEMENT:
+The selected style is a primary generation constraint, not a suggestion.
+Make the selected style unmistakable through rendering medium, dimensionality, materials, shape language, proportions, color treatment, lighting behavior, surface texture, and degree of stylization.
+Use concrete visual terminology from the selected style throughout the finished prompt.
+Do not dilute the selected style with generic cinematic language or characteristics from conflicting styles.
+When the chosen style is not Auto, prioritize its visual identity over generic embellishment.
+Do not merely write the style name. Express the style through visible attributes.
+
 Apply this composition direction:
 ${compositionInstruction}
 
@@ -106,6 +112,14 @@ Return only the finished image prompt.`
 Rewrite the user's idea as one concise, visually dense image-generation prompt optimized for Chroma.
 Apply this visual style direction:
 ${styleInstruction}
+STYLE ENFORCEMENT:
+The selected style is a primary generation constraint, not a suggestion.
+Make the selected style unmistakable through rendering medium, dimensionality, materials, shape language, proportions, color treatment, lighting behavior, surface texture, and degree of stylization.
+Use concrete visual terminology from the selected style throughout the finished prompt.
+Do not dilute the selected style with generic cinematic language or characteristics from conflicting styles.
+When the chosen style is not Auto, prioritize its visual identity over generic embellishment.
+Do not merely write the style name. Express the style through visible attributes.
+
 Apply this composition direction:
 ${compositionInstruction}
 
