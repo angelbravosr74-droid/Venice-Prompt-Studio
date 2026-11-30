@@ -44,6 +44,12 @@ Arcane: `Use a stylized painterly 3D aesthetic with hand-painted texture, expres
 
 "Pixar-Disney Hybrid": `Use a polished animated-feature 3D aesthetic with expressive character design, appealing stylized proportions, dimensional forms, smooth but detailed materials, soft cinematic lighting, rich color harmony, atmospheric depth, and carefully designed environments. Balance warm storybook appeal with sophisticated modern 3D rendering while avoiding extreme cartoon exaggeration.`,
 
+"Semi-realistic Caricature": `Use a semi-realistic caricature aesthetic that preserves believable dimensional form, materials, lighting, and texture while selectively exaggerating distinctive shapes, proportions, expressions, poses, or design features. Keep the subject recognizable and visually coherent. Favor sculpted depth, expressive silhouettes, detailed surfaces, and polished rendering rather than flat cartoon treatment.`,
+
+"Pop-Fantasy Illustration": `Use a vibrant pop-fantasy illustration aesthetic with bold color relationships, imaginative fantasy design, graphic shapes, expressive silhouettes, polished illustrative detail, luminous accents, and layered atmospheric depth. Favor energetic visual appeal and whimsical or magical elements when appropriate while maintaining a coherent subject, environment, and composition.`,
+
+"Hyper-Realistic Fantasy Glamour": `Use a hyper-realistic fantasy glamour aesthetic combining highly realistic materials, skin, hair, fabric, jewelry, and environmental detail with sophisticated fantastical design. Favor elegant styling, refined textures, luminous controlled lighting, rich color depth, polished surfaces, atmospheric separation, and upscale editorial-level visual presentation while keeping fantasy elements physically convincing.`,
+
 };
 
 const styleInstruction =
