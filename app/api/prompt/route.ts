@@ -2,7 +2,8 @@ import { NextResponse } from "next/server";
 
 export async function POST(request: Request) {
   try {
-  const { idea, model, style } = await request.json();
+  const { idea, model, style, composition } = await request.json();
+
 
 
     if (!idea || typeof idea !== "string") {
@@ -40,6 +41,25 @@ export async function POST(request: Request) {
 
 const styleInstruction =
   styleInstructions[style] ?? styleInstructions.Auto;
+    const compositionInstructions: Record<string, string> = {
+  Auto: `Choose one primary composition that best fits the user's idea. Use one coherent framing and perspective. Do not combine multiple conflicting shots or camera angles.`,
+
+  Portrait: `Use portrait-oriented, subject-focused framing. Keep the primary subject visually dominant while allowing only enough environment to support the scene.`,
+
+  "Close-up": `Use a close-up composition focused tightly on the primary subject or most important visual detail. Do not introduce wide-shot or distant framing.`,
+
+  Medium: `Use a medium composition that balances the primary subject with relevant surrounding context. Keep the framing coherent and avoid switching to close-up or wide-shot language.`,
+
+  Wide: `Use a wide composition that clearly establishes the subject within the larger environment. Emphasize spatial relationships, scale, foreground, middle ground, and background when useful.`,
+
+  "Low Angle": `Use one low-angle viewpoint looking upward toward the primary subject. Reinforce scale and perspective without introducing other competing camera angles.`,
+
+  "High Angle": `Use one high-angle viewpoint looking downward toward the primary subject or scene. Keep this perspective consistent throughout the prompt.`,
+};
+
+const compositionInstruction =
+  compositionInstructions[composition] ?? compositionInstructions.Auto;
+
 
 
     const systemPrompt = isGrok
@@ -48,6 +68,9 @@ const styleInstruction =
 Transform the user's simple image idea into one polished image-generation prompt.
 Apply this visual style direction:
 ${styleInstruction}
+Apply this composition direction:
+${compositionInstruction}
+
 
 
 Prioritize:
@@ -70,6 +93,9 @@ Return only the finished image prompt.`
 Rewrite the user's idea as one concise, visually dense image-generation prompt optimized for Chroma.
 Apply this visual style direction:
 ${styleInstruction}
+Apply this composition direction:
+${compositionInstruction}
+
 
 
 Preserve the user's subject and intent. Expand only with details that strengthen the visual scene.
@@ -90,6 +116,7 @@ STYLE RULES:
 - Do not add headings, bullet points, quotation marks, commentary, or explanations.
 - Do not mention Chroma or Venice Prompt Studio in the output.
 - Aim for roughly 60 to 100 words unless the user's concept genuinely needs less.
+- Use only one primary framing and camera perspective. Never combine contradictory compositions in one prompt.
 - Return only the finished prompt.`;
 
 
