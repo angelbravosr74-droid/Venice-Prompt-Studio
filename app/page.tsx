@@ -1,8 +1,210 @@
+"use client";
+
+import { useState } from "react";
+
 export default function Home() {
+  const [idea, setIdea] = useState("");
+  const [model, setModel] = useState("Chroma");
+  const [prompt, setPrompt] = useState("");
+
+  function buildPrompt() {
+    if (!idea.trim()) {
+      setPrompt("Describe your image idea first.");
+      return;
+    }
+
+    if (model === "Chroma") {
+      setPrompt(
+        `${idea.trim()}, cinematic composition, intentional lighting, rich color, atmospheric depth, refined visual detail`
+      );
+    } else {
+      setPrompt(
+        `${idea.trim()}, highly detailed scene, cinematic composition, expressive lighting, rich textures, atmospheric depth, intricate environmental detail, polished visual storytelling`
+      );
+    }
+  }
+
   return (
-    <main>
-      <h1>Venice Prompt Studio</h1>
-      <p>Your AI prompt workspace is being built.</p>
+    <main
+      style={{
+        minHeight: "100vh",
+        background:
+          "radial-gradient(circle at top, #24113d 0%, #0d0715 40%, #07070a 100%)",
+        color: "#ffffff",
+        padding: "32px 20px",
+        fontFamily: "Arial, sans-serif",
+      }}
+    >
+      <div
+        style={{
+          maxWidth: "760px",
+          margin: "0 auto",
+        }}
+      >
+        <p
+          style={{
+            color: "#c084fc",
+            fontWeight: 700,
+            letterSpacing: "0.12em",
+            textTransform: "uppercase",
+            marginBottom: "8px",
+          }}
+        >
+          AI Image Prompt Builder
+        </p>
+
+        <h1
+          style={{
+            fontSize: "clamp(2.4rem, 8vw, 4.5rem)",
+            lineHeight: 1,
+            margin: "0 0 16px",
+          }}
+        >
+          Venice Prompt Studio
+        </h1>
+
+        <p
+          style={{
+            color: "#b8b3c2",
+            fontSize: "1.05rem",
+            lineHeight: 1.6,
+            marginBottom: "32px",
+          }}
+        >
+          Turn a simple image idea into a prompt tuned for the way you create.
+        </p>
+
+        <section
+          style={{
+            background: "rgba(255,255,255,0.06)",
+            border: "1px solid rgba(255,255,255,0.12)",
+            borderRadius: "20px",
+            padding: "22px",
+          }}
+        >
+          <label
+            style={{
+              display: "block",
+              fontWeight: 700,
+              marginBottom: "10px",
+            }}
+          >
+            Describe your image
+          </label>
+
+          <textarea
+            value={idea}
+            onChange={(e) => setIdea(e.target.value)}
+            placeholder="Example: a lone futuristic traveler walking through a neon city in the rain..."
+            style={{
+              width: "100%",
+              minHeight: "150px",
+              boxSizing: "border-box",
+              padding: "16px",
+              borderRadius: "12px",
+              border: "1px solid #43384f",
+              background: "#100d16",
+              color: "#ffffff",
+              resize: "vertical",
+              fontSize: "1rem",
+              lineHeight: 1.5,
+              outline: "none",
+            }}
+          />
+
+          <div style={{ marginTop: "22px" }}>
+            <p
+              style={{
+                fontWeight: 700,
+                marginBottom: "10px",
+              }}
+            >
+              Model
+            </p>
+
+            <div
+              style={{
+                display: "flex",
+                gap: "10px",
+                flexWrap: "wrap",
+              }}
+            >
+              {["Chroma", "Grok Imagine 2.0"].map((name) => (
+                <button
+                  key={name}
+                  onClick={() => setModel(name)}
+                  style={{
+                    padding: "12px 18px",
+                    borderRadius: "999px",
+                    border:
+                      model === name
+                        ? "1px solid #c084fc"
+                        : "1px solid #43384f",
+                    background:
+                      model === name ? "#7e22ce" : "#17121f",
+                    color: "#ffffff",
+                    fontWeight: 700,
+                    cursor: "pointer",
+                  }}
+                >
+                  {name}
+                </button>
+              ))}
+            </div>
+          </div>
+
+          <button
+            onClick={buildPrompt}
+            style={{
+              width: "100%",
+              marginTop: "24px",
+              padding: "15px 20px",
+              border: "none",
+              borderRadius: "12px",
+              background:
+                "linear-gradient(90deg, #7c3aed 0%, #c026d3 100%)",
+              color: "#ffffff",
+              fontSize: "1rem",
+              fontWeight: 800,
+              cursor: "pointer",
+            }}
+          >
+            Build Prompt
+          </button>
+        </section>
+
+        {prompt && (
+          <section
+            style={{
+              marginTop: "22px",
+              background: "#0f0c14",
+              border: "1px solid #3a3045",
+              borderRadius: "20px",
+              padding: "22px",
+            }}
+          >
+            <p
+              style={{
+                color: "#c084fc",
+                fontWeight: 700,
+                marginTop: 0,
+              }}
+            >
+              {model} Prompt
+            </p>
+
+            <p
+              style={{
+                lineHeight: 1.7,
+                color: "#e7e2ec",
+                marginBottom: 0,
+              }}
+            >
+              {prompt}
+            </p>
+          </section>
+        )}
+      </div>
     </main>
   );
 }
