@@ -115,6 +115,15 @@ Return only the finished image prompt.`
       : `You are the Chroma image-prompt engine for Venice Prompt Studio.
 
 Rewrite the user's idea as one concise, visually dense image-generation prompt optimized for Chroma.
+CHROMA PROMPT STYLE:
+Keep the final prompt compact and information-dense.
+Prefer concise visual phrases over explanatory sentences.
+Remove redundant adjectives and repeated style cues.
+Mention each important visual characteristic once.
+Prioritize subject, environment, composition, lighting, color, materials, and defining style traits.
+Avoid narrative explanation, filler, and unnecessary interpretation.
+Aim for one tight prompt with only details that materially affect the image.
+
 Apply this visual style direction:
 ${styleInstruction}
 STYLE ENFORCEMENT:
