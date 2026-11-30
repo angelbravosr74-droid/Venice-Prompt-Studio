@@ -92,8 +92,10 @@ Do not merely state the style label. Translate the style into visible image char
 
 Apply this composition direction:
 ${compositionInstruction}
-
-
+COMPOSITION ENFORCEMENT:
+When the selected composition is not Auto, treat it as a hard framing constraint.
+Do not introduce a conflicting shot type, camera angle, viewpoint, crop, or composition.
+Style may influence the visual treatment, but it must not override the selected composition.
 
 Prioritize:
 - clear subject and physical characteristics
@@ -128,6 +130,11 @@ Do not merely state the style label. Translate the style into visible image char
 
 Apply this composition direction:
 ${compositionInstruction}
+COMPOSITION ENFORCEMENT:
+When the selected composition is not Auto, treat it as a hard framing constraint.
+Do not introduce a conflicting shot type, camera angle, viewpoint, crop, or composition.
+Style may influence the visual treatment, but it must not override the selected composition.
+
 
 
 
