@@ -37,6 +37,13 @@ export async function POST(request: Request) {
   Anime: `Use an anime visual language. Emphasize expressive composition, clean character or object design, stylized but coherent lighting, purposeful color palettes, readable silhouettes, and detailed environments appropriate to the scene.`,
 
   Fantasy: `Use a richly imaginative fantasy aesthetic. Emphasize evocative environments, distinctive materials, dramatic natural or magical lighting when appropriate, atmospheric scale, layered depth, and visually coherent fantastical details.`,
+      
+  "Semi-realistic 3D": `Use a semi-realistic 3D visual style that balances believable materials, lighting, physical depth, and dimensional forms with intentional stylization. Favor polished 3D surfaces, realistic light interaction, controlled proportions, detailed textures, and cinematic depth while avoiding both extreme photorealism and exaggerated cartoon styling.`,
+
+Arcane: `Use a stylized painterly 3D aesthetic with hand-painted texture, expressive brushwork, sculpted dimensional forms, graphic shape design, dramatic directional lighting, rich color contrast, atmospheric depth, and intentionally stylized proportions. Balance detailed 3D volume with visible illustrative texture and strong cinematic visual composition.`,
+
+"Pixar-Disney Hybrid": `Use a polished animated-feature 3D aesthetic with expressive character design, appealing stylized proportions, dimensional forms, smooth but detailed materials, soft cinematic lighting, rich color harmony, atmospheric depth, and carefully designed environments. Balance warm storybook appeal with sophisticated modern 3D rendering while avoiding extreme cartoon exaggeration.`,
+
 };
 
 const styleInstruction =
