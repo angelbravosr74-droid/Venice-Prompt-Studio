@@ -6,23 +6,46 @@ export default function Home() {
   const [idea, setIdea] = useState("");
   const [model, setModel] = useState("Chroma");
   const [prompt, setPrompt] = useState("");
-
-  function buildPrompt() {
-    if (!idea.trim()) {
-      setPrompt("Describe your image idea first.");
-      return;
-    }
-
-    if (model === "Chroma") {
-      setPrompt(
-        `${idea.trim()}, cinematic composition, intentional lighting, rich color, atmospheric depth, refined visual detail`
-      );
-    } else {
-      setPrompt(
-        `${idea.trim()}, highly detailed scene, cinematic composition, expressive lighting, rich textures, atmospheric depth, intricate environmental detail, polished visual storytelling`
-      );
-    }
+  const [loading, setLoading] = useState(false);
+ async function buildPrompt() {
+  if (!idea.trim()) {
+    setPrompt("Describe your image idea first.");
+    return;
   }
+
+  setLoading(true);
+  setPrompt("");
+
+  try {
+    const response = await fetch("/api/prompt", {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+      },
+      body: JSON.stringify({
+        idea: idea.trim(),
+        model,
+      }),
+    });
+
+    const data = await response.json();
+
+    if (!response.ok) {
+      throw new Error(data.error || "Unable to build the prompt.");
+    }
+
+    setPrompt(data.prompt);
+  } catch (error) {
+    setPrompt(
+      error instanceof Error
+        ? error.message
+        : "Something went wrong while building the prompt."
+    );
+  } finally {
+    setLoading(false);
+  }
+}
+
 
   return (
     <main
@@ -154,8 +177,10 @@ export default function Home() {
           </div>
 
           <button
-            onClick={buildPrompt}
-            style={{
+  onClick={buildPrompt}
+  disabled={loading}
+  style={{
+
               width: "100%",
               marginTop: "24px",
               padding: "15px 20px",
@@ -169,7 +194,8 @@ export default function Home() {
               cursor: "pointer",
             }}
           >
-            Build Prompt
+            {loading ? "Building Prompt..." : "Build Prompt"}
+
           </button>
         </section>
 
