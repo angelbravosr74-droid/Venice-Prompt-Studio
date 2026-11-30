@@ -4,9 +4,11 @@ import { useState } from "react";
 
 export default function Home() {
   const [idea, setIdea] = useState("");
-  const [model, setModel] = useState("Chroma");
-  const [prompt, setPrompt] = useState("");
-  const [loading, setLoading] = useState(false);
+const [model, setModel] = useState("Chroma");
+const [style, setStyle] = useState("Auto");
+const [prompt, setPrompt] = useState("");
+const [loading, setLoading] = useState(false);
+
  async function buildPrompt() {
   if (!idea.trim()) {
     setPrompt("Describe your image idea first.");
@@ -18,15 +20,17 @@ export default function Home() {
 
   try {
     const response = await fetch("/api/prompt", {
-      method: "POST",
-      headers: {
-        "Content-Type": "application/json",
-      },
-      body: JSON.stringify({
-        idea: idea.trim(),
-        model,
-      }),
-    });
+  method: "POST",
+  headers: {
+    "Content-Type": "application/json",
+  },
+  body: JSON.stringify({
+    idea: idea.trim(),
+    model,
+    style,
+  }),
+});
+
 
     const data = await response.json();
 
@@ -175,6 +179,55 @@ export default function Home() {
               ))}
             </div>
           </div>
+          <div style={{ marginTop: "22px" }}>
+  <p
+    style={{
+      fontWeight: 700,
+      marginBottom: "10px",
+    }}
+  >
+    Style
+  </p>
+
+  <div
+    style={{
+      display: "flex",
+      gap: "10px",
+      flexWrap: "wrap",
+    }}
+  >
+    {[
+      "Auto",
+      "Photoreal",
+      "Cinematic",
+      "Editorial",
+      "Concept Art",
+      "Anime",
+      "Fantasy",
+    ].map((name) => (
+      <button
+        key={name}
+        onClick={() => setStyle(name)}
+        style={{
+          padding: "10px 16px",
+          borderRadius: "999px",
+          border:
+            style === name
+              ? "1px solid #c084fc"
+              : "1px solid #43384f",
+          background:
+            style === name ? "#7e22ce" : "#17121f",
+          color: "#ffffff",
+          fontWeight: 700,
+          cursor: "pointer",
+        }}
+      >
+        {name}
+      </button>
+    ))}
+  </div>
+</div>
+
 
           <button
   onClick={buildPrompt}
