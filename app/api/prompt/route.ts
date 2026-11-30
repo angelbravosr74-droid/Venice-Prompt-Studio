@@ -2,7 +2,8 @@ import { NextResponse } from "next/server";
 
 export async function POST(request: Request) {
   try {
-    const { idea, model } = await request.json();
+  const { idea, model, style } = await request.json();
+
 
     if (!idea || typeof idea !== "string") {
       return NextResponse.json(
@@ -21,11 +22,33 @@ export async function POST(request: Request) {
     }
 
     const isGrok = model === "Grok Imagine 2.0";
+    const styleInstructions: Record<string, string> = {
+  Auto: `Choose the visual treatment that best supports the user's idea. Do not force a particular medium or aesthetic.`,
+
+  Photoreal: `Treat the image as believable photography. Favor realistic materials, natural surface detail, physically plausible lighting, authentic depth, lens and camera language when useful, and restrained color treatment. Avoid illustration or painterly language unless the user explicitly requests it.`,
+
+  Cinematic: `Treat the image like a carefully designed film frame. Emphasize intentional framing, cinematic lighting, controlled contrast, atmospheric depth, motivated light sources, coherent color grading, and strong visual composition. Avoid empty words such as "cinematic masterpiece."`,
+
+  Editorial: `Use a polished editorial photography aesthetic. Emphasize intentional styling, clean composition, sophisticated lighting, controlled backgrounds, refined color relationships, and publication-ready visual direction.`,
+
+  "Concept Art": `Use a professional concept-art approach. Emphasize strong shape language, environmental design, visual hierarchy, purposeful silhouettes, material definition, atmospheric perspective, and production-design clarity.`,
+
+  Anime: `Use an anime visual language. Emphasize expressive composition, clean character or object design, stylized but coherent lighting, purposeful color palettes, readable silhouettes, and detailed environments appropriate to the scene.`,
+
+  Fantasy: `Use a richly imaginative fantasy aesthetic. Emphasize evocative environments, distinctive materials, dramatic natural or magical lighting when appropriate, atmospheric scale, layered depth, and visually coherent fantastical details.`,
+};
+
+const styleInstruction =
+  styleInstructions[style] ?? styleInstructions.Auto;
+
 
     const systemPrompt = isGrok
       ? `You are the Grok Imagine prompt engine for Venice Prompt Studio.
 
 Transform the user's simple image idea into one polished image-generation prompt.
+Apply this visual style direction:
+${styleInstruction}
+
 
 Prioritize:
 - clear subject and physical characteristics
@@ -45,6 +68,9 @@ Return only the finished image prompt.`
       : `You are the Chroma image-prompt engine for Venice Prompt Studio.
 
 Rewrite the user's idea as one concise, visually dense image-generation prompt optimized for Chroma.
+Apply this visual style direction:
+${styleInstruction}
+
 
 Preserve the user's subject and intent. Expand only with details that strengthen the visual scene.
 
