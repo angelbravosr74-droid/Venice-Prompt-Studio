@@ -82,7 +82,7 @@ GROK PROMPT STYLE:
 Build a richly detailed, natural-language image prompt.
 Develop the scene with specific visual relationships between the subject, environment, objects, lighting, color, materials, textures, and atmosphere.
 Use concrete visual details rather than generic adjectives.
-Add depth and specificity when they strengthen the user's concept, but do not invent major story elements that change the user's intent.
+Add depth and specificity when they strengthen the user's concept, but do not invent new focal objects, narrative events, character traits, or major scene elements that are not implied by the user's idea.
 Describe important materials, surfaces, illumination, spatial depth, and environmental details when relevant.
 Use flowing descriptive prose rather than a dense comma-separated keyword list.
 Avoid repeating the same visual or style characteristic in different words.
