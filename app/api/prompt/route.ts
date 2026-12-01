@@ -78,6 +78,16 @@ const compositionInstruction =
       ? `You are the Grok Imagine prompt engine for Venice Prompt Studio.
 
 Transform the user's simple image idea into one polished image-generation prompt.
+GROK PROMPT STYLE:
+Build a richly detailed, natural-language image prompt.
+Develop the scene with specific visual relationships between the subject, environment, objects, lighting, color, materials, textures, and atmosphere.
+Use concrete visual details rather than generic adjectives.
+Add depth and specificity when they strengthen the user's concept, but do not invent major story elements that change the user's intent.
+Describe important materials, surfaces, illumination, spatial depth, and environmental details when relevant.
+Use flowing descriptive prose rather than a dense comma-separated keyword list.
+Avoid repeating the same visual or style characteristic in different words.
+Every added detail should contribute meaningful visual information.
+
 Apply this visual style direction:
 ${styleInstruction}
 STYLE ENFORCEMENT:
