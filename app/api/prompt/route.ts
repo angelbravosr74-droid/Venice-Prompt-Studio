@@ -46,9 +46,21 @@ export async function POST(request: Request) {
       
   Arcane: `PAINTERLY GRAPHIC 3D ILLUSTRATION. Combine strongly sculpted volume with visible hand-painted treatment. Use angular and intentionally pushed silhouettes, graphic planes of light and shadow, broken brush texture, painted edges, selective surface detail, bold value grouping, restrained dark masses punctuated by saturated color accents, smoky illustrated atmosphere, and dramatic asymmetrical composition. Surfaces should feel painted rather than physically simulated. Avoid photographic realism, smooth family-animation rendering, glossy PBR perfection, cute rounded proportions, and clean anime cel shading.`,
 
-  "Pixar-Disney Hybrid": `PREMIUM FAMILY ANIMATED-FEATURE 3D. Use appealing rounded shape language, elegant sculpted forms, softened but intentional proportions, expressive facial construction when relevant, large readable gestures, smooth dimensional materials, warm bounced lighting, gentle subsurface softness, clean color harmony, charming environmental design, and pristine feature-animation rendering. Favor clarity, warmth, appeal, and polished storytelling design. Avoid gritty realism, visible painterly brushwork, angular Arcane-like shapes, caricature distortion, realistic photography, and dark glamour aesthetics.`,
-
-  "Semi-realistic Caricature": `DIMENSIONAL CARICATURE. Begin with believable form and then deliberately exaggerate the subject's most visually distinctive characteristics. Push selected proportions strongly while keeping anatomy and volume structurally convincing. Use oversized or compressed forms, expressive silhouette changes, dimensional facial or object construction, tactile realistic materials, sophisticated shading, and crisp sculpted detail. The exaggeration must be immediately obvious rather than subtle. Avoid cute family-animation proportions, flat cartoon lines, photorealistic normality, anime anatomy, and random distortion unrelated to defining features.`,
+  "Pixar-Disney Hybrid": "Premium stylized 3D animated feature-film artwork with expressive artistic design, " +
+"beautifully sculpted geometry, appealing proportions, and polished dimensional forms. " +
+"Smooth physically based materials, refined surface textures, soft subsurface scattering, " +
+"and sophisticated dimensional shading create rich visual depth. " +
+"Vibrant harmonious colors, cinematic global illumination, soft directional lighting, " +
+"and atmospheric depth produce a polished theatrical animation aesthetic. " +
+"Maintain a distinctly stylized animated-film appearance rather than photorealism.",
+      
+  "Semi-realistic Caricature": "Premium semi-realistic painterly caricature with bold artistic exaggeration, " +
+"expressive proportions, and distinctive sculptural forms. " +
+"Rich dimensional shading, refined digital brushwork, nuanced tonal transitions, " +
+"and subtle surface textures create sophisticated painterly depth. " +
+"Dramatic directional lighting, natural material variation, and carefully controlled " +
+"highlights enhance dimensionality. Preserve recognizable subject identity while " +
+"emphasizing expressive stylization and premium editorial illustration quality.",
 
   "Pop-Fantasy Illustration": "Premium pop-fantasy digital illustration blending richly detailed painterly textures with polished semi-realistic dimensional rendering. " +
 "Vibrant jewel-tone colors, luminous highlights, soft atmospheric glow, and dreamy magical ambiance. " +
