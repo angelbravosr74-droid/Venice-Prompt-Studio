@@ -75,8 +75,20 @@ export async function POST(request: Request) {
 "Vibrant jewel-tone colors, luminous highlights, soft atmospheric glow, and dreamy magical ambiance. " +
 "Expressive artistic stylization, intricate decorative details, sophisticated color harmony, and " +
 "beautifully blended shading create visually striking fantasy artwork with exceptional depth and imaginative appeal.",
-  "Hyper-Realistic Fantasy Glamour": `LUXURY HYPER-REAL FANTASY PORTRAITURE. Push realism toward immaculate fantasy beauty rather than ordinary photography. Use exceptionally refined skin, individual hair detail, intricate textiles, gemstones, polished metals, translucent materials, elaborate fantasy adornment, luminous beauty lighting, controlled rim highlights, pristine specular detail, rich jewel-toned color, elegant posing when relevant, shallow atmospheric separation, and immaculate high-fashion finish. Fantasy elements should appear physically tangible and exquisitely crafted. Avoid dirt, rough painterly texture, cartoon proportions, casual realism, anime language, graphic poster styling, and family-animation softness.`,
-};
+  
+      "Hyper-Realistic Fantasy Glamour": "Premium hyper-detailed fantasy glamour illustration blending sophisticated " +
+"digital painting with dimensional CGI-inspired rendering. " +
+"Luxurious painterly textures, rich jewel-tone colors, and luminous lighting " +
+"create a sophisticated artistic aesthetic. " +
+"Dramatic chiaroscuro, radiant highlights, vibrant color contrasts, and " +
+"atmospheric glow enhance visual depth. " +
+"Exceptional material definition, intricate brushwork, and polished " +
+"fantasy-editorial rendering deliver collectible-quality artwork. " +
+"Apply artistic richness to lighting, atmosphere, and rendering only. " +
+"Treat selected wardrobe descriptions as exact design specifications. " +
+"Preserve garment shape, coverage, fabric, colors, and construction. " +
+"Keep plain fabrics completely plain, without invented embroidery, " +
+"gold trim, metallic accents, patterns, ornaments, or embellishments.",
 
 const styleInstruction =
   styleInstructions[style] ?? styleInstructions.Auto;
