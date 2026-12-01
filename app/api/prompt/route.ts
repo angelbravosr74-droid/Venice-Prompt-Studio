@@ -38,8 +38,12 @@ export async function POST(request: Request) {
 
   Fantasy: `CLASSIC IMMERSIVE FANTASY. Build a believable otherworldly setting with handcrafted architecture, ancient materials, layered landscapes, meaningful costume or artifact design when relevant, naturalistic magic integrated into the environment, deep atmospheric scale, and coherent world-specific color and light. Fantastic elements should feel native to a functioning world rather than decorative additions. Avoid pop-art graphics, glamour retouching, contemporary editorial aesthetics, animation-style proportions, random glowing particles, and generic CGI language.`,
 
-  "Semi-realistic 3D": `STYLIZED REALISTIC 3D RENDER. Everything should possess clear modeled volume and three-dimensional construction. Use sculpted forms, moderately idealized proportions, physically based materials, visible roughness variation, realistic reflections, soft global illumination, contact shadows, ambient occlusion, subtle subsurface qualities when relevant, dimensional hair or fabric, and carefully modeled environmental objects. Maintain a polished premium 3D-rendered appearance. Never make the result look like a photograph, flat illustration, cel animation, caricature, or brush-painted artwork.`,
-
+  "Semi-realistic 3D": "Premium stylized semi-realistic 3D CGI with beautifully sculpted forms, " +
+"refined geometry, expressive artistic exaggeration, and convincing dimensional depth. " +
+"Physically based materials, intricate surface detail, polished reflections, " +
+"and sophisticated dimensional shading. Rich color depth, smooth tonal transitions, " +
+"and high-end CGI rendering create a distinctive balance of realism and artistic stylization.",
+      
   Arcane: `PAINTERLY GRAPHIC 3D ILLUSTRATION. Combine strongly sculpted volume with visible hand-painted treatment. Use angular and intentionally pushed silhouettes, graphic planes of light and shadow, broken brush texture, painted edges, selective surface detail, bold value grouping, restrained dark masses punctuated by saturated color accents, smoky illustrated atmosphere, and dramatic asymmetrical composition. Surfaces should feel painted rather than physically simulated. Avoid photographic realism, smooth family-animation rendering, glossy PBR perfection, cute rounded proportions, and clean anime cel shading.`,
 
   "Pixar-Disney Hybrid": `PREMIUM FAMILY ANIMATED-FEATURE 3D. Use appealing rounded shape language, elegant sculpted forms, softened but intentional proportions, expressive facial construction when relevant, large readable gestures, smooth dimensional materials, warm bounced lighting, gentle subsurface softness, clean color harmony, charming environmental design, and pristine feature-animation rendering. Favor clarity, warmth, appeal, and polished storytelling design. Avoid gritty realism, visible painterly brushwork, angular Arcane-like shapes, caricature distortion, realistic photography, and dark glamour aesthetics.`,
