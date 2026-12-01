@@ -89,6 +89,7 @@ export async function POST(request: Request) {
 "Preserve garment shape, coverage, fabric, colors, and construction. " +
 "Keep plain fabrics completely plain, without invented embroidery, " +
 "gold trim, metallic accents, patterns, ornaments, or embellishments.",
+    };
 
 const styleInstruction =
   styleInstructions[style] ?? styleInstructions.Auto;
