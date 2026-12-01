@@ -44,16 +44,17 @@ export async function POST(request: Request) {
 "and sophisticated dimensional shading. Rich color depth, smooth tonal transitions, " +
 "and high-end CGI rendering create a distinctive balance of realism and artistic stylization.",
       
-  Arcane: 
-"Premium -inspired cinematic artwork blending sculptural 3D forms with " +
-"richly hand-painted textures and sophisticated illustrative stylization. " +
-"Expressive angular geometry, layered digital brushwork, subtle pigment variation, " +
-"and carefully painted surface details create a distinctive handcrafted aesthetic. " +
-"Bold directional lighting, dramatic chiaroscuro, luminous rim highlights, " +
-"and nuanced warm-cool color transitions enhance dimensional depth. " +
-"Rich atmospheric shadows, cinematic color grading, and painterly material textures " +
-"create a cohesive, visually striking animated-series aesthetic. " +
-"Preserve dimensional form beneath the painterly finish without glossy CGI smoothness.",
+  Arcane:
+  "Premium-inspired cinematic artwork blending sculptural 3D forms with " +
+  "sophisticated hand-painted illustration. Expressive angular geometry, confident digital brushwork, " +
+  "nuanced color variation, and selective painterly detail create a distinctive handcrafted aesthetic. " +
+  "Bold directional lighting, dramatic chiaroscuro, luminous rim highlights, " +
+  "and nuanced warm-cool color transitions enhance dimensional depth. " +
+  "Rich atmospheric shadows and cinematic color grading create a visually striking animated-series aesthetic. " +
+  "Express painterly character through color, shading, brushwork, and edge treatment rather than physical surface texture. " +
+  "Preserve natural, continuous skin and material surfaces without cracks, fracture lines, crazing, mosaic patterns, etched lines, or ceramic-like artifacts. " +
+  "Preserve dimensional form beneath the painterly finish without glossy CGI smoothness.",
+
 
   "Pixar-Disney Hybrid": "Premium stylized 3D animated feature-film artwork with expressive artistic design, " +
 "beautifully sculpted geometry, appealing proportions, and polished dimensional forms. " +
