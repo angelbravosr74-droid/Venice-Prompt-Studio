@@ -338,6 +338,23 @@ const [loading, setLoading] = useState(false);
             >
               {prompt}
             </p>
+            <button
+  type="button"
+  onClick={() => navigator.clipboard.writeText(prompt)}
+  style={{
+    marginTop: "16px",
+    padding: "10px 16px",
+    border: "1px solid #3a3045",
+    borderRadius: "10px",
+    background: "#17131d",
+    color: "#c084fc",
+    fontWeight: 700,
+    cursor: "pointer",
+  }}
+>
+  Copy Prompt
+</button>
+
           </section>
         )}
       </div>
