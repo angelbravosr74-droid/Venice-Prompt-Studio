@@ -108,7 +108,9 @@ const styleInstruction =
     const compositionInstructions: Record<string, string> = {
   Auto: `Choose one primary composition that best fits the user's idea. Use one coherent framing and perspective. Do not combine multiple conflicting shots or camera angles.`,
 
-  Portrait: `Use portrait-oriented, subject-focused framing. Keep the primary subject visually dominant while allowing only enough environment to support the scene.`,
+  Portrait:
+  `Use a vertical portrait-oriented canvas. Do not interpret portrait as requiring a headshot or close-up. Choose the camera distance from the user's described scene and action.`,
+
 
   "Close-up": `Use a close-up composition focused tightly on the primary subject or most important visual detail. Do not introduce wide-shot or distant framing.`,
 
@@ -140,6 +142,15 @@ Use flowing descriptive prose rather than a dense comma-separated keyword list.
 Avoid repeating the same visual or style characteristic in different words.
 Every added detail should contribute meaningful visual information.
 
+USER DETAIL PRESERVATION:
+Treat every explicit user-provided detail as a design specification.
+Preserve specified subject, action, appearance, wardrobe, setting, objects, colors, and materials.
+Do not replace, contradict, omit, or redesign explicit user details.
+Explicit user details take priority over style, composition, inference, and decorative enhancement.
+When the user leaves a subject detail unspecified, do not invent specific wardrobe, accessories, hairstyles, facial features, body characteristics, or decorative motifs unless necessary for scene coherence.
+Expand environmental and atmospheric details more freely than identity-defining subject details.
+
+
 Apply this visual style direction:
 ${styleInstruction}
 STYLE ENFORCEMENT:
@@ -151,6 +162,10 @@ Do not borrow signature characteristics from another available style unless the 
 Do not automatically add "cinematic", "photorealistic", "painterly", "3D", "anime", "glamour", or similar cross-style terminology unless it belongs to the selected style.
 If the user's concept conflicts with the selected style, preserve the subject and concept but render them through the selected style.
 Do not merely state the style label. Translate the style into visible image characteristics.
+Treat the selected style direction above as authoritative for rendering technique, materials, surfaces, color treatment, lighting character, and stylization.
+Do not restate those qualities later using redundant synonyms.
+Use the remaining prompt to strengthen the subject, environment, spatial relationships, and visually meaningful scene details.
+
 
 Apply this composition direction:
 ${compositionInstruction}
@@ -158,17 +173,19 @@ COMPOSITION ENFORCEMENT:
 When the selected composition is not Auto, treat it as a hard framing constraint.
 Do not introduce a conflicting shot type, camera angle, viewpoint, crop, or composition.
 Style may influence the visual treatment, but it must not override the selected composition.
+Use composition only to control orientation, framing, camera distance, viewpoint, subject placement, and spatial emphasis.
+Do not allow composition to invent or alter the subject's appearance, wardrobe, setting, or other design details.
+
 
 Prioritize:
-- clear subject and physical characteristics
-- environment and meaningful background details
-- action or pose when relevant
-- strong composition and perspective
-- specific lighting
-- coherent color palette
-- textures and materials
-- atmosphere and depth
-- highly descriptive visual storytelling
+- the user's explicitly requested subject and details
+- the subject's action or pose when relevant
+- the subject's relationship to the environment
+- meaningful foreground, middle-ground, and background details
+- spatial depth and environmental continuity
+- the selected composition and perspective
+- scene details that strengthen the user's concept without redesigning it
+
 
 Preserve the user's core concept.
 Do not explain your work.
@@ -182,9 +199,18 @@ Keep the final prompt compact and information-dense.
 Prefer concise visual phrases over explanatory sentences.
 Remove redundant adjectives and repeated style cues.
 Mention each important visual characteristic once.
-Prioritize subject, environment, composition, lighting, color, materials, and defining style traits.
+Prioritize the user's explicit subject and details, relevant action, environment, spatial relationships, selected composition, and scene details that strengthen the user's concept without redesigning it.
+
 Avoid narrative explanation, filler, and unnecessary interpretation.
 Aim for one tight prompt with only details that materially affect the image.
+USER DETAIL PRESERVATION:
+Treat every explicit user-provided detail as a design specification.
+Preserve specified subject, action, appearance, wardrobe, setting, objects, colors, and materials.
+Do not replace, contradict, omit, or redesign explicit user details.
+Explicit user details take priority over style, composition, inference, and decorative enhancement.
+When the user leaves a subject detail unspecified, do not invent specific wardrobe, accessories, hairstyles, facial features, body characteristics, or decorative motifs unless necessary for scene coherence.
+Expand environmental and atmospheric details more freely than identity-defining subject details.
+
 
 Apply this visual style direction:
 ${styleInstruction}
@@ -197,6 +223,10 @@ Do not borrow signature characteristics from another available style unless the 
 Do not automatically add "cinematic", "photorealistic", "painterly", "3D", "anime", "glamour", or similar cross-style terminology unless it belongs to the selected style.
 If the user's concept conflicts with the selected style, preserve the subject and concept but render them through the selected style.
 Do not merely state the style label. Translate the style into visible image characteristics.
+Treat the selected style direction above as authoritative for rendering technique, materials, surfaces, color treatment, lighting character, and stylization.
+Do not restate those qualities later using redundant synonyms.
+Use the remaining prompt to strengthen the subject, environment, spatial relationships, and visually meaningful scene details.
+
 
 
 Apply this composition direction:
@@ -205,21 +235,24 @@ COMPOSITION ENFORCEMENT:
 When the selected composition is not Auto, treat it as a hard framing constraint.
 Do not introduce a conflicting shot type, camera angle, viewpoint, crop, or composition.
 Style may influence the visual treatment, but it must not override the selected composition.
+Use composition only to control orientation, framing, camera distance, viewpoint, subject placement, and spatial emphasis.
+Do not allow composition to invent or alter the subject's appearance, wardrobe, setting, or other design details.
+
 
 
 
 
 Preserve the user's subject and intent. Expand only with details that strengthen the visual scene.
-
 Construct the prompt in this natural order when relevant:
-subject and defining appearance, action or pose, environment, important objects and materials, composition, camera angle or framing, lighting, color palette, atmosphere, visual style, final texture or detail cues.
+subject and action, explicit user-provided appearance or wardrobe details, environment and spatial relationships, selected composition, selected style treatment, essential atmosphere not already defined by the style.
+
 
 STYLE RULES:
 - Write as a compact visual prompt, not prose or a story.
 - Prefer visual phrases separated by commas.
 - Lead with the main subject immediately.
 - Use concrete visible details instead of abstract descriptions.
-- Use specific lighting, color, composition, perspective, materials, and textures when useful.
+- Use concrete scene details, spatial relationships, environmental depth, and visible subject-environment interactions when useful.
 - Keep added details internally consistent with the user's idea.
 - Do not repeatedly name the same subject.
 - Do not explain what elements symbolize or "tell a story" about.
