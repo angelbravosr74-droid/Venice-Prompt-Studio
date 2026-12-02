@@ -56,13 +56,17 @@ export async function POST(request: Request) {
   "Preserve dimensional form beneath the painterly finish without glossy CGI smoothness.",
 
 
-  "Pixar-Disney Hybrid": "Premium stylized 3D animated feature-film artwork with expressive artistic design, " +
-"beautifully sculpted geometry, appealing proportions, and polished dimensional forms. " +
-"Smooth physically based materials, refined surface textures, soft subsurface scattering, " +
-"and sophisticated dimensional shading create rich visual depth. " +
-"Vibrant harmonious colors, cinematic global illumination, soft directional lighting, " +
-"and atmospheric depth produce a polished theatrical animation aesthetic. " +
-"Maintain a distinctly stylized animated-film appearance rather than photorealism.",
+  "Pixar-Disney Hybrid":
+  "Premium stylized 3D animated feature-film artwork with expressive character design, " +
+  "beautifully sculpted geometry, appealing proportions, and clear, readable silhouettes. " +
+  "Favor gracefully simplified forms with selective detail rather than realistic complexity. " +
+  "Use smooth physically based materials, soft subsurface scattering, controlled specular highlights, " +
+  "and gentle surface variation to create tactile dimensional forms without waxy or plastic-looking surfaces. " +
+  "Vibrant harmonious colors, cinematic global illumination, soft directional lighting, " +
+  "subtle bounce light, and atmospheric depth create a luminous theatrical animation aesthetic. " +
+  "Preserve expressive facial forms, clean shape language, and intentional stylization throughout. " +
+  "Maintain a distinctly stylized animated feature-film appearance rather than photorealism.",
+
       
   "Semi-realistic Caricature": "Premium semi-realistic painterly caricature with bold artistic exaggeration, " +
 "expressive proportions, and distinctive sculptural forms. " +
