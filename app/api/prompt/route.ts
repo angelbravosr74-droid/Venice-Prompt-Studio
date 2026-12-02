@@ -76,10 +76,17 @@ export async function POST(request: Request) {
 "highlights enhance dimensionality. Preserve recognizable subject identity while " +
 "emphasizing expressive stylization and premium editorial illustration quality.",
 
-  "Pop-Fantasy Illustration": "Premium pop-fantasy digital illustration blending richly detailed painterly textures with polished semi-realistic dimensional rendering. " +
-"Vibrant jewel-tone colors, luminous highlights, soft atmospheric glow, and dreamy magical ambiance. " +
-"Expressive artistic stylization, intricate decorative details, sophisticated color harmony, and " +
-"beautifully blended shading create visually striking fantasy artwork with exceptional depth and imaginative appeal.",
+  "Pop-Fantasy Illustration":
+  "Premium pop-fantasy digital illustration with richly painted forms, " +
+  "stylized contours, and intentionally illustrative rendering. " +
+  "Vibrant jewel-tone colors, luminous highlights, soft atmospheric glow, " +
+  "and dreamy magical ambience create a bold, contemporary fantasy aesthetic. " +
+  "Use artist-shaped color transitions, painterly edge treatment, selective simplification, " +
+  "and visible digital brush character rather than uniformly photographic detail. " +
+  "Expressive artistic stylization, intricate decorative details, sophisticated color harmony, " +
+  "and beautifully blended shading create dimensional depth while preserving a clearly illustrated appearance. " +
+  "Avoid photographic skin rendering, lens-like realism, and excessive photorealistic microdetail.",
+
   
       "Hyper-Realistic Fantasy Glamour": "Premium hyper-detailed fantasy glamour illustration blending sophisticated " +
 "digital painting with dimensional CGI-inspired rendering. " +
