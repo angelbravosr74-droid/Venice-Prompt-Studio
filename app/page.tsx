@@ -253,14 +253,15 @@ const [loading, setLoading] = useState(false);
     }}
   >
     {[
-      "Auto",
-      "Portrait",
-      "Close-up",
-      "Medium",
-      "Wide",
-      "Low Angle",
-      "High Angle",
-    ].map((name) => (
+  "Auto",
+  "Centered",
+  "Rule of Thirds",
+  "Symmetrical",
+  "Layered Depth",
+  "Leading Lines",
+  "Dynamic",
+].map((name) => (
+
       <button
         key={name}
         onClick={() => setComposition(name)}
