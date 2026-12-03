@@ -106,7 +106,8 @@ export async function POST(request: Request) {
 const styleInstruction =
   styleInstructions[style] ?? styleInstructions.Auto;
     const compositionInstructions: Record<string, string> = {
-  Auto: `Choose one primary composition that best fits the user's idea. Translate the choice into concrete spatial relationships rather than naming a composition technique. Preserve all explicit user details.`,
+  Auto: `Choose the single composition strategy that best fits the user's idea and apply it through concrete spatial relationships in the final prompt. Make at least one clear compositional decision involving subject placement, environmental framing, depth, balance, or directional geometry. Express the resulting visual arrangement rather than naming the composition technique. Prefer existing scene elements and do not invent unnecessary objects solely to create the composition. Preserve all explicit user details.`,
+
 
   Centered: `Place the primary subject or focal element deliberately near the center of the frame. Describe how existing surrounding scene elements support, frame, or balance that central placement. Express the actual spatial arrangement in the final prompt rather than merely saying "centered composition".`,
 
