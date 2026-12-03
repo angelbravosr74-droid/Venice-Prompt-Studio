@@ -235,6 +235,13 @@ When the user leaves a subject detail unspecified, do not invent identity-defini
 Do not add, remove, or change subjects or change the user's stated action.
 Style may affect rendering, texture, lighting, material treatment, and overall visual character without redesigning the subject.
 
+STYLE BOUNDARY:
+Style controls how existing subjects and scene elements are rendered, not what unspecified subjects are designed to look like.
+Rendering instructions about materials, surfaces, color, reflections, detail, or texture must not assign new physical attributes to the subject.
+If the user names a subject without specifying its appearance, wardrobe, color, material, accessories, or equipment, leave those attributes unspecified.
+Apply stylistic material and surface qualities only where doing so does not define or redesign an unspecified subject attribute.
+
+
 CREATIVE ENHANCEMENT:
 Enhance the image primarily through lighting, atmosphere, texture, depth, color treatment, material rendering, and spatial relationships.
 Environmental additions should be restrained, visually supportive, and natural to the stated setting.
