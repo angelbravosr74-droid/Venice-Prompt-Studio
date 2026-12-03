@@ -7,6 +7,7 @@ export default function Home() {
 const [model, setModel] = useState("Chroma");
 const [style, setStyle] = useState("Auto");
   const [composition, setComposition] = useState("Auto");
+  const [shot, setShot] = useState("Auto");
 const [prompt, setPrompt] = useState("");
 const [loading, setLoading] = useState(false);
 
@@ -30,6 +31,8 @@ const [loading, setLoading] = useState(false);
   model,
   style,
   composition,
+    shot,
+
 }),
 });
 
@@ -285,6 +288,55 @@ const [loading, setLoading] = useState(false);
   </div>
 </div>
 
+<div style={{ marginTop: "24px" }}>
+  <div
+    style={{
+      marginBottom: "10px",
+      fontWeight: 700,
+      color: "#ffffff",
+    }}
+  >
+    Shot
+  </div>
+
+  <div
+    style={{
+      display: "flex",
+      flexWrap: "wrap",
+      gap: "10px",
+    }}
+  >
+    {[
+      "Auto",
+      "Extreme Close-Up",
+      "Close-Up",
+      "Medium Shot",
+      "Full Shot",
+      "Wide Shot",
+      "Extreme Wide Shot",
+    ].map((name) => (
+      <button
+        key={name}
+        type="button"
+        onClick={() => setShot(name)}
+        style={{
+          padding: "10px 16px",
+          borderRadius: "999px",
+          border:
+            shot === name
+              ? "1px solid #c084fc"
+              : "1px solid #43384f",
+          background: shot === name ? "#7e22ce" : "#17121f",
+          color: "#ffffff",
+          fontWeight: 700,
+          cursor: "pointer",
+        }}
+      >
+        {name}
+      </button>
+    ))}
+  </div>
+</div>
 
 
           <button
