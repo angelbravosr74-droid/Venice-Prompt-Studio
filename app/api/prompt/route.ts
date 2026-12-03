@@ -2,7 +2,8 @@ import { NextResponse } from "next/server";
 
 export async function POST(request: Request) {
   try {
-  const { idea, model, style, composition } = await request.json();
+  const { idea, model, style, composition, shot } = await request.json();
+
 
 
 
@@ -125,6 +126,25 @@ const styleInstruction =
 
 const compositionInstruction =
   compositionInstructions[composition] ?? compositionInstructions.Auto;
+    const shotInstructions: Record<string, string> = {
+  Auto: `Choose the shot distance that best fits the user's idea. Preserve all explicitly described subjects, actions, and important scene elements.`,
+
+  "Extreme Close-Up": `Use an extreme close-up focused on one important visible detail of the primary subject. Fill most of the frame with that detail while preserving the user's explicit subject and action.`,
+
+  "Close-Up": `Use a close-up shot with the primary subject filling most of the frame. Keep attention tightly focused on the subject while retaining any explicitly required details.`,
+
+  "Medium Shot": `Use a medium shot that shows the primary subject clearly along with enough immediate surroundings to establish context. Do not crop away explicitly required details.`,
+
+  "Full Shot": `Use a full shot that keeps the entire primary subject visible from head to toe, or the full visible form for a non-human subject, while retaining relevant environmental context.`,
+
+  "Wide Shot": `Use a wide shot that clearly shows the primary subject within the larger environment. Give the surroundings meaningful visual presence without losing subject readability.`,
+
+  "Extreme Wide Shot": `Use an extreme wide shot in which the environment occupies most of the frame and the primary subject appears relatively small but remains identifiable. Preserve all explicitly required scene elements.`,
+};
+
+const shotInstruction =
+  shotInstructions[shot] ?? shotInstructions.Auto;
+
 
 
 
@@ -166,6 +186,13 @@ Treat the selected style direction above as authoritative for rendering techniqu
 Do not restate those qualities later using redundant synonyms.
 Use the remaining prompt to strengthen the subject, environment, spatial relationships, and visually meaningful scene details.
 
+
+Apply this shot direction:
+${shotInstruction}
+SHOT ENFORCEMENT:
+When the selected shot is not Auto, treat it as the required camera distance and framing scale.
+Do not let style or composition change the selected shot distance.
+Preserve explicitly requested subjects, actions, and important scene elements while applying the shot.
 
 Apply this composition direction:
 ${compositionInstruction}
@@ -227,6 +254,13 @@ Treat the selected style direction above as authoritative for rendering techniqu
 Do not restate those qualities later using redundant synonyms.
 Use the remaining prompt to strengthen the subject, environment, spatial relationships, and visually meaningful scene details.
 
+
+Apply this shot direction:
+${shotInstruction}
+SHOT ENFORCEMENT:
+When the selected shot is not Auto, treat it as the required camera distance and framing scale.
+Do not let style or composition change the selected shot distance.
+Preserve explicitly requested subjects, actions, and important scene elements while applying the shot.
 
 
 Apply this composition direction:
