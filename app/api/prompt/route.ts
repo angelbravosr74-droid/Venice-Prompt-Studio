@@ -116,7 +116,8 @@ const styleInstruction =
 
   "Layered Depth": `Build clear spatial depth by assigning existing scene elements to distinct foreground, midground, and background layers. State which visible elements occupy each layer in the final prompt. Keep the primary subject clearly readable and do not invent unnecessary objects merely to fill a layer.`,
 
-  "Leading Lines": `Use existing lines, shapes, perspective, architecture, landscape features, or environmental geometry to direct attention toward the primary subject or focal element. State what creates the visual path and where that path leads. Do not merely say "leading lines".`,
+  "Leading Lines": `Use existing lines, edges, perspective, architecture, landscape features, or environmental geometry to create a clear visual path toward the primary subject or focal element. In the final prompt, explicitly identify which existing scene element forms the leading line and state that it visually directs or converges toward the primary subject. Prefer scene elements already provided or naturally inherent to the setting. Do not invent unnecessary objects just to create leading lines, and do not merely use the phrase "leading lines".`,
+
 
   Dynamic: `Create an energetic spatial arrangement using purposeful asymmetry, diagonals, directional movement, varied visual weight, or spatial tension appropriate to the existing scene. Describe the actual placement and directional relationship of the subject and environment rather than merely saying "dynamic composition". Preserve the user's explicit action and scene details.`,
 };
