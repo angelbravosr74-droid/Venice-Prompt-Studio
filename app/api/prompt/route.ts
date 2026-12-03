@@ -106,25 +106,22 @@ export async function POST(request: Request) {
 const styleInstruction =
   styleInstructions[style] ?? styleInstructions.Auto;
     const compositionInstructions: Record<string, string> = {
-  Auto: `Choose the single composition strategy that best fits the user's idea and apply it through concrete spatial relationships in the final prompt. Make at least one clear compositional decision involving subject placement, environmental framing, depth, balance, or directional geometry. Express the resulting visual arrangement rather than naming the composition technique. Prefer existing scene elements and do not invent unnecessary objects solely to create the composition. Preserve all explicit user details.`,
+  Auto: `Choose one primary composition that best fits the user's idea. Use one coherent framing and perspective. Do not combine multiple conflicting shots or camera angles.`,
+
+  Portrait:
+  `Use a vertical portrait-oriented canvas. Do not interpret portrait as requiring a headshot or close-up. Choose the camera distance from the user's described scene and action.`,
 
 
-  Centered: `Place the primary subject or focal element deliberately near the center of the frame. Describe how existing surrounding scene elements support, frame, or balance that central placement. Express the actual spatial arrangement in the final prompt rather than merely saying "centered composition".`,
+  "Close-up": `Use a close-up composition focused tightly on the primary subject or most important visual detail. Do not introduce wide-shot or distant framing.`,
 
-  "Rule of Thirds": `Place the primary subject or focal element along a specific left or right third of the frame, choosing the side that best fits the scene. Describe how existing environmental elements occupy or balance the remaining visual space. State the actual placement in the final prompt rather than merely saying "rule-of-thirds composition".`,
+  Medium: `Use a medium composition that balances the primary subject with relevant surrounding context. Keep the framing coherent and avoid switching to close-up or wide-shot language.`,
 
-  Symmetrical: `Create a clear central visual axis through the primary subject or focal element. Arrange existing architecture, environmental features, or other scene elements with deliberate visual balance on both sides of that axis. In the final prompt, explicitly state what forms the symmetry and what is balanced on either side of the primary subject. Prefer elements already provided or naturally inherent to the setting. Do not invent unnecessary objects just to create symmetry, and do not merely say "symmetrical composition".`,
+  Wide: `Use a wide composition that clearly establishes the subject within the larger environment. Emphasize spatial relationships, scale, foreground, middle ground, and background when useful.`,
 
+  "Low Angle": `Use one low-angle viewpoint looking upward toward the primary subject. Reinforce scale and perspective without introducing other competing camera angles.`,
 
-  "Layered Depth": `Build clear spatial depth by assigning existing scene elements to distinct foreground, midground, and background layers. State which visible elements occupy each layer in the final prompt. Keep the primary subject clearly readable and do not invent unnecessary objects merely to fill a layer.`,
-
-  "Leading Lines": `Use existing lines, edges, perspective, architecture, landscape features, or environmental geometry to create a clear visual path toward the primary subject or focal element. In the final prompt, explicitly identify which existing scene element forms the leading line and state that it visually directs or converges toward the primary subject. Prefer scene elements already provided or naturally inherent to the setting. Do not invent unnecessary objects just to create leading lines, and do not merely use the phrase "leading lines".`,
-
-
-  Dynamic: `Create an energetic spatial arrangement using purposeful asymmetry, diagonals, directional movement, varied visual weight, or spatial tension appropriate to the existing scene. Describe the actual placement and directional relationship of the subject and environment rather than merely saying "dynamic composition". Preserve the user's explicit action and scene details.`,
+  "High Angle": `Use one high-angle viewpoint looking downward toward the primary subject or scene. Keep this perspective consistent throughout the prompt.`,
 };
-
-
 
 const compositionInstruction =
   compositionInstructions[composition] ?? compositionInstructions.Auto;
@@ -147,29 +144,11 @@ Every added detail should contribute meaningful visual information.
 
 USER DETAIL PRESERVATION:
 Treat every explicit user-provided detail as a design specification.
-Preserve specified subject, action, appearance, wardrobe, setting, objects, colors, materials, quantities, and relationships.
+Preserve specified subject, action, appearance, wardrobe, setting, objects, colors, and materials.
 Do not replace, contradict, omit, or redesign explicit user details.
 Explicit user details take priority over style, composition, inference, and decorative enhancement.
-
-SUBJECT PROTECTION:
-When the user leaves a subject detail unspecified, do not invent identity-defining or design-defining attributes such as clothing style, clothing color, accessories, hairstyle, facial features, body characteristics, age, or distinctive equipment.
-Do not add, remove, or change subjects or change the user's stated action.
-Style may affect rendering, texture, lighting, material treatment, and overall visual character without redesigning the subject.
-
-CREATIVE ENHANCEMENT:
-Enhance the image primarily through lighting, atmosphere, texture, depth, color treatment, material rendering, and spatial relationships.
-Environmental additions should be restrained, visually supportive, and natural to the stated setting.
-Do not add new focal objects, narrative events, signage, props, or decorative objects merely to make the prompt more detailed.
-When additional detail is not necessary to strengthen the user's concept, leave it unspecified.
-
-
-COMPOSITION:
-When a composition is selected, translate it into concrete spatial relationships in the final prompt.
-Describe where the primary subject or focal element sits within the frame and how the surrounding scene supports that placement.
-Do not merely name the composition technique.
-Do not stop at phrases such as "rule-of-thirds composition", "centered composition", "leading lines", "symmetrical composition", or similar labels.
-Express the visual arrangement itself using natural, image-generative language.
-Preserve the user's explicit subject, action, setting, and scene details while applying the composition.
+When the user leaves a subject detail unspecified, do not invent specific wardrobe, accessories, hairstyles, facial features, body characteristics, or decorative motifs unless necessary for scene coherence.
+Expand environmental and atmospheric details more freely than identity-defining subject details.
 
 
 Apply this visual style direction:
@@ -226,28 +205,11 @@ Avoid narrative explanation, filler, and unnecessary interpretation.
 Aim for one tight prompt with only details that materially affect the image.
 USER DETAIL PRESERVATION:
 Treat every explicit user-provided detail as a design specification.
-Preserve specified subject, action, appearance, wardrobe, setting, objects, colors, materials, quantities, and relationships.
+Preserve specified subject, action, appearance, wardrobe, setting, objects, colors, and materials.
 Do not replace, contradict, omit, or redesign explicit user details.
 Explicit user details take priority over style, composition, inference, and decorative enhancement.
-
-SUBJECT PROTECTION:
-When the user leaves a subject detail unspecified, do not invent identity-defining or design-defining attributes such as clothing style, clothing color, accessories, hairstyle, facial features, body characteristics, age, or distinctive equipment.
-Do not add, remove, or change subjects or change the user's stated action.
-Style may affect rendering, texture, lighting, material treatment, and overall visual character without redesigning the subject.
-
-STYLE BOUNDARY:
-Style controls how existing subjects and scene elements are rendered, not what unspecified subjects are designed to look like.
-Rendering instructions about materials, surfaces, color, reflections, detail, or texture must not assign new physical attributes to the subject.
-If the user names a subject without specifying its appearance, wardrobe, color, material, accessories, or equipment, leave those attributes unspecified.
-Apply stylistic material and surface qualities only where doing so does not define or redesign an unspecified subject attribute.
-
-
-CREATIVE ENHANCEMENT:
-Enhance the image primarily through lighting, atmosphere, texture, depth, color treatment, material rendering, and spatial relationships.
-Environmental additions should be restrained, visually supportive, and natural to the stated setting.
-Do not add new focal objects, narrative events, signage, props, or decorative objects merely to make the prompt more detailed.
-When additional detail is not necessary to strengthen the user's concept, leave it unspecified.
-
+When the user leaves a subject detail unspecified, do not invent specific wardrobe, accessories, hairstyles, facial features, body characteristics, or decorative motifs unless necessary for scene coherence.
+Expand environmental and atmospheric details more freely than identity-defining subject details.
 
 
 Apply this visual style direction:
@@ -280,8 +242,7 @@ Do not allow composition to invent or alter the subject's appearance, wardrobe, 
 
 
 
-Preserve the user's subject, intent, and stated scene content. Add specificity primarily by describing how existing user-provided elements look, interact with light, occupy space, and relate visually to one another. Do not create new subject attributes, props, objects, signage, narrative elements, or environmental features merely to increase detail.
-
+Preserve the user's subject and intent. Expand only with details that strengthen the visual scene.
 Construct the prompt in this natural order when relevant:
 subject and action, explicit user-provided appearance or wardrobe details, environment and spatial relationships, selected composition, selected style treatment, essential atmosphere not already defined by the style.
 
@@ -290,8 +251,7 @@ STYLE RULES:
 - Write as a compact visual prompt, not prose or a story.
 - Prefer visual phrases separated by commas.
 - Lead with the main subject immediately.
-- Make existing scene elements concrete through spatial relationships, environmental depth, lighting, texture, surfaces, and visible material treatment. Do not invent additional scene elements solely for specificity.
-
+- Use concrete visible details instead of abstract descriptions.
 - Use concrete scene details, spatial relationships, environmental depth, and visible subject-environment interactions when useful.
 - Keep added details internally consistent with the user's idea.
 - Do not repeatedly name the same subject.
@@ -314,8 +274,6 @@ STYLE RULES:
         },
         body: JSON.stringify({
           model: "venice-uncensored",
-
-
           messages: [
             {
               role: "system",
