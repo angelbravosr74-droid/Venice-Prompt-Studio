@@ -149,6 +149,14 @@ Explicit user details take priority over style, composition, inference, and deco
 When the user leaves a subject detail unspecified, do not invent specific wardrobe, accessories, hairstyles, facial features, body characteristics, or decorative motifs unless necessary for scene coherence.
 Expand environmental and atmospheric details more freely than identity-defining subject details.
 
+COMPOSITION:
+When a composition is selected, translate it into concrete spatial relationships in the final prompt.
+Describe where the primary subject or focal element sits within the frame and how the surrounding scene supports that placement.
+Do not merely name the composition technique.
+Do not stop at phrases such as "rule-of-thirds composition", "centered composition", "leading lines", "symmetrical composition", or similar labels.
+Express the visual arrangement itself using natural, image-generative language.
+Preserve the user's explicit subject, action, setting, and scene details while applying the composition.
+
 
 Apply this visual style direction:
 ${styleInstruction}
