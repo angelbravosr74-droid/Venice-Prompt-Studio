@@ -112,7 +112,8 @@ const styleInstruction =
 
   "Rule of Thirds": `Place the primary subject or focal element along a specific left or right third of the frame, choosing the side that best fits the scene. Describe how existing environmental elements occupy or balance the remaining visual space. State the actual placement in the final prompt rather than merely saying "rule-of-thirds composition".`,
 
-  Symmetrical: `Arrange existing scene elements around a clear central axis using deliberate visual balance. Describe what creates the symmetry and where the primary subject sits in relation to that axis. Express the actual balanced arrangement rather than merely saying "symmetrical composition".`,
+  Symmetrical: `Create a clear central visual axis through the primary subject or focal element. Arrange existing architecture, environmental features, or other scene elements with deliberate visual balance on both sides of that axis. In the final prompt, explicitly state what forms the symmetry and what is balanced on either side of the primary subject. Prefer elements already provided or naturally inherent to the setting. Do not invent unnecessary objects just to create symmetry, and do not merely say "symmetrical composition".`,
+
 
   "Layered Depth": `Build clear spatial depth by assigning existing scene elements to distinct foreground, midground, and background layers. State which visible elements occupy each layer in the final prompt. Keep the primary subject clearly readable and do not invent unnecessary objects merely to fill a layer.`,
 
