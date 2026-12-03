@@ -273,7 +273,8 @@ Do not allow composition to invent or alter the subject's appearance, wardrobe, 
 
 
 
-Preserve the user's subject and intent. Expand only with details that strengthen the visual scene.
+Preserve the user's subject, intent, and stated scene content. Add specificity primarily by describing how existing user-provided elements look, interact with light, occupy space, and relate visually to one another. Do not create new subject attributes, props, objects, signage, narrative elements, or environmental features merely to increase detail.
+
 Construct the prompt in this natural order when relevant:
 subject and action, explicit user-provided appearance or wardrobe details, environment and spatial relationships, selected composition, selected style treatment, essential atmosphere not already defined by the style.
 
@@ -282,7 +283,8 @@ STYLE RULES:
 - Write as a compact visual prompt, not prose or a story.
 - Prefer visual phrases separated by commas.
 - Lead with the main subject immediately.
-- Use concrete visible details instead of abstract descriptions.
+- Make existing scene elements concrete through spatial relationships, environmental depth, lighting, texture, surfaces, and visible material treatment. Do not invent additional scene elements solely for specificity.
+
 - Use concrete scene details, spatial relationships, environmental depth, and visible subject-environment interactions when useful.
 - Keep added details internally consistent with the user's idea.
 - Do not repeatedly name the same subject.
