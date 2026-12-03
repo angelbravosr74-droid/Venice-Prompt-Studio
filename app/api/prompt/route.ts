@@ -106,20 +106,21 @@ export async function POST(request: Request) {
 const styleInstruction =
   styleInstructions[style] ?? styleInstructions.Auto;
     const compositionInstructions: Record<string, string> = {
-  Auto: `Choose one primary composition that best fits the user's idea. Use one coherent framing strategy and preserve all explicit user details.`,
+  Auto: `Choose one primary composition that best fits the user's idea. Translate the choice into concrete spatial relationships rather than naming a composition technique. Preserve all explicit user details.`,
 
-  Centered: `Use a centered composition with the primary visual interest deliberately positioned near the center of the frame. Organize supporting elements around it without introducing unnecessary symmetry or new focal subjects.`,
+  Centered: `Place the primary subject or focal element deliberately near the center of the frame. Describe how existing surrounding scene elements support, frame, or balance that central placement. Express the actual spatial arrangement in the final prompt rather than merely saying "centered composition".`,
 
-  "Rule of Thirds": `Use a rule-of-thirds composition. Place the primary visual interest along a strong third or intersection point, and balance the remaining frame with relevant environmental or supporting elements.`,
+  "Rule of Thirds": `Place the primary subject or focal element along a specific left or right third of the frame, choosing the side that best fits the scene. Describe how existing environmental elements occupy or balance the remaining visual space. State the actual placement in the final prompt rather than merely saying "rule-of-thirds composition".`,
 
-  Symmetrical: `Use a deliberately symmetrical composition with strong visual balance across the frame. Favor clear structural, architectural, or spatial symmetry where appropriate without altering explicit user details.`,
+  Symmetrical: `Arrange existing scene elements around a clear central axis using deliberate visual balance. Describe what creates the symmetry and where the primary subject sits in relation to that axis. Express the actual balanced arrangement rather than merely saying "symmetrical composition".`,
 
-  "Layered Depth": `Build clear spatial depth through meaningful foreground, midground, and background relationships. Keep the primary subject visually readable while using existing scene elements to create dimensional separation.`,
+  "Layered Depth": `Build clear spatial depth by assigning existing scene elements to distinct foreground, midground, and background layers. State which visible elements occupy each layer in the final prompt. Keep the primary subject clearly readable and do not invent unnecessary objects merely to fill a layer.`,
 
-  "Leading Lines": `Use visible lines, shapes, perspective, or environmental geometry to guide the eye toward the primary visual interest. Keep the directional structure natural to the user's scene rather than inventing unnecessary objects.`,
+  "Leading Lines": `Use existing lines, shapes, perspective, architecture, landscape features, or environmental geometry to direct attention toward the primary subject or focal element. State what creates the visual path and where that path leads. Do not merely say "leading lines".`,
 
-  Dynamic: `Use an energetic, intentionally unbalanced composition with diagonals, directional movement, varied visual weight, or strong spatial tension. Preserve subject clarity and do not change the user's explicit action or scene details.`,
+  Dynamic: `Create an energetic spatial arrangement using purposeful asymmetry, diagonals, directional movement, varied visual weight, or spatial tension appropriate to the existing scene. Describe the actual placement and directional relationship of the subject and environment rather than merely saying "dynamic composition". Preserve the user's explicit action and scene details.`,
 };
+
 
 
 const compositionInstruction =
