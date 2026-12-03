@@ -303,6 +303,26 @@ STYLE RULES:
 - Use only one primary framing and camera perspective. Never combine contradictory compositions in one prompt.
 - Return only the finished prompt.`;
 
+    const traitsResponse = await fetch(
+  "https://api.venice.ai/api/v1/models/traits?type=text",
+  {
+    headers: {
+      Authorization: `Bearer ${apiKey}`,
+    },
+  }
+);
+
+if (!traitsResponse.ok) {
+  throw new Error("Could not retrieve Venice model traits.");
+}
+
+const traitsData = await traitsResponse.json();
+const promptModel = traitsData?.data?.default;
+
+if (!promptModel) {
+  throw new Error("Venice did not return a default text model.");
+}
+
 
     const response = await fetch(
       "https://api.venice.ai/api/v1/chat/completions",
@@ -313,7 +333,8 @@ STYLE RULES:
           "Content-Type": "application/json",
         },
         body: JSON.stringify({
-          model: "venice-uncensored",
+          model: promptModel,
+
           messages: [
             {
               role: "system",
