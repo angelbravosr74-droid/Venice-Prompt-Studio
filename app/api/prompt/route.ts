@@ -203,7 +203,14 @@ Style may influence the visual treatment, but it must not override the selected 
 Use composition only to control subject placement, balance, spatial relationships, and organization within the frame.
 Do not allow composition to invent or alter the subject's appearance, wardrobe, setting, or other explicit details.
 
-
+CONTROL CHECK:
+Before returning the final prompt, verify that every explicitly selected non-Auto control is visibly expressed.
+When both Shot and Composition are selected, satisfy both simultaneously.
+Shot controls camera distance and framing scale.
+Composition controls subject placement and spatial organization within that shot.
+Style controls visual treatment and must remain clearly expressed.
+If any selected control is missing or contradicted, revise the prompt before returning it.
+Do not describe this verification in the output.
 
 Prioritize:
 - the user's explicitly requested subject and details
@@ -272,6 +279,15 @@ Do not let composition override the selected shot distance.
 Style may influence the visual treatment, but it must not override the selected composition.
 Use composition only to control subject placement, balance, spatial relationships, and organization within the frame.
 Do not allow composition to invent or alter the subject's appearance, wardrobe, setting, or other explicit details.
+
+CONTROL CHECK:
+Before returning the final prompt, verify that every explicitly selected non-Auto control is visibly expressed.
+When both Shot and Composition are selected, satisfy both simultaneously.
+Shot controls camera distance and framing scale.
+Composition controls subject placement and spatial organization within that shot.
+Style controls visual treatment and must remain clearly expressed.
+If any selected control is missing or contradicted, revise the prompt before returning it.
+Do not describe this verification in the output.
 
 
 
