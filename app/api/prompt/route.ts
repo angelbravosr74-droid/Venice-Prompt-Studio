@@ -197,11 +197,12 @@ Preserve explicitly requested subjects, actions, and important scene elements wh
 Apply this composition direction:
 ${compositionInstruction}
 COMPOSITION ENFORCEMENT:
-When the selected composition is not Auto, treat it as a hard framing constraint.
-Do not introduce a conflicting shot type, camera angle, viewpoint, crop, or composition.
+When the selected composition is not Auto, treat it as a spatial arrangement constraint.
+Do not let composition override the selected shot distance.
 Style may influence the visual treatment, but it must not override the selected composition.
-Use composition only to control orientation, framing, camera distance, viewpoint, subject placement, and spatial emphasis.
-Do not allow composition to invent or alter the subject's appearance, wardrobe, setting, or other design details.
+Use composition only to control subject placement, balance, spatial relationships, and organization within the frame.
+Do not allow composition to invent or alter the subject's appearance, wardrobe, setting, or other explicit details.
+
 
 
 Prioritize:
@@ -266,13 +267,11 @@ Preserve explicitly requested subjects, actions, and important scene elements wh
 Apply this composition direction:
 ${compositionInstruction}
 COMPOSITION ENFORCEMENT:
-When the selected composition is not Auto, treat it as a hard framing constraint.
-Do not introduce a conflicting shot type, camera angle, viewpoint, crop, or composition.
+When the selected composition is not Auto, treat it as a spatial arrangement constraint.
+Do not let composition override the selected shot distance.
 Style may influence the visual treatment, but it must not override the selected composition.
-Use composition only to control orientation, framing, camera distance, viewpoint, subject placement, and spatial emphasis.
-Do not allow composition to invent or alter the subject's appearance, wardrobe, setting, or other design details.
-
-
+Use composition only to control subject placement, balance, spatial relationships, and organization within the frame.
+Do not allow composition to invent or alter the subject's appearance, wardrobe, setting, or other explicit details.
 
 
 
