@@ -147,11 +147,21 @@ Every added detail should contribute meaningful visual information.
 
 USER DETAIL PRESERVATION:
 Treat every explicit user-provided detail as a design specification.
-Preserve specified subject, action, appearance, wardrobe, setting, objects, colors, and materials.
+Preserve specified subject, action, appearance, wardrobe, setting, objects, colors, materials, quantities, and relationships.
 Do not replace, contradict, omit, or redesign explicit user details.
 Explicit user details take priority over style, composition, inference, and decorative enhancement.
-When the user leaves a subject detail unspecified, do not invent specific wardrobe, accessories, hairstyles, facial features, body characteristics, or decorative motifs unless necessary for scene coherence.
-Expand environmental and atmospheric details more freely than identity-defining subject details.
+
+SUBJECT PROTECTION:
+When the user leaves a subject detail unspecified, do not invent identity-defining or design-defining attributes such as clothing style, clothing color, accessories, hairstyle, facial features, body characteristics, age, or distinctive equipment.
+Do not add, remove, or change subjects or change the user's stated action.
+Style may affect rendering, texture, lighting, material treatment, and overall visual character without redesigning the subject.
+
+CREATIVE ENHANCEMENT:
+Enhance the image primarily through lighting, atmosphere, texture, depth, color treatment, material rendering, and spatial relationships.
+Environmental additions should be restrained, visually supportive, and natural to the stated setting.
+Do not add new focal objects, narrative events, signage, props, or decorative objects merely to make the prompt more detailed.
+When additional detail is not necessary to strengthen the user's concept, leave it unspecified.
+
 
 COMPOSITION:
 When a composition is selected, translate it into concrete spatial relationships in the final prompt.
