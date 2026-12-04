@@ -128,7 +128,7 @@ const compositionInstruction =
     const shotInstructions: Record<string, string> = {
   Auto: `Choose the shot distance that best fits the user's idea. Preserve all explicitly described subjects, actions, and important scene elements.`,
 
-  "Extreme Close-Up": `Use an extreme close-up focused on one important visible detail of the primary subject. Fill most of the frame with that detail while preserving the user's explicit subject and action.`,
+  "Extreme Close-Up": `Use an extreme close-up focused tightly on the primary subject or on a specific detail only when that detail was explicitly provided by the user. If the user did not specify a particular detail, do not invent clothing, accessories, equipment, body features, or props to create the close-up. Shot controls framing only and must not redesign the subject. Preserve the selected composition, style, subject, action, and explicit user details.`,
 
   "Close-Up": `Use a close-up shot with the primary subject filling most of the frame. Keep attention tightly focused on the subject while retaining any explicitly required details.`,
 
