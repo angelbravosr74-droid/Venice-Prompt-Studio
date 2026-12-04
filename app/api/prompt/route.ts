@@ -204,9 +204,11 @@ Do not allow composition to invent or alter the subject's appearance, wardrobe, 
 
 CONTROL CHECK:
 Before returning the final prompt, verify that every explicitly selected non-Auto control is visibly expressed.
-When both Shot and Composition are selected, satisfy both simultaneously.
-Shot controls camera distance and framing scale.
-Composition controls subject placement and spatial organization within that shot.
+Shot has authority over camera distance and framing scale.
+Composition must be applied within the selected shot and controls subject placement and spatial organization.
+Applying Composition must never remove, replace, or weaken an explicitly selected Shot.
+When Shot is not Auto, the final prompt must explicitly state the selected shot.
+When Composition is not Auto, the final prompt must explicitly express the selected spatial arrangement.
 Style controls visual treatment and must remain clearly expressed.
 If any selected control is missing or contradicted, revise the prompt before returning it.
 Do not describe this verification in the output.
@@ -281,12 +283,15 @@ Do not allow composition to invent or alter the subject's appearance, wardrobe, 
 
 CONTROL CHECK:
 Before returning the final prompt, verify that every explicitly selected non-Auto control is visibly expressed.
-When both Shot and Composition are selected, satisfy both simultaneously.
-Shot controls camera distance and framing scale.
-Composition controls subject placement and spatial organization within that shot.
+Shot has authority over camera distance and framing scale.
+Composition must be applied within the selected shot and controls subject placement and spatial organization.
+Applying Composition must never remove, replace, or weaken an explicitly selected Shot.
+When Shot is not Auto, the final prompt must explicitly state the selected shot.
+When Composition is not Auto, the final prompt must explicitly express the selected spatial arrangement.
 Style controls visual treatment and must remain clearly expressed.
 If any selected control is missing or contradicted, revise the prompt before returning it.
 Do not describe this verification in the output.
+
 
 
 
