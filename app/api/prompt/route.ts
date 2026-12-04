@@ -2,7 +2,8 @@ import { NextResponse } from "next/server";
 
 export async function POST(request: Request) {
   try {
-  const { idea, model, style, composition, shot } = await request.json();
+  const { idea, model, style, composition, shot, angle } = await request.json();
+
 
 
 
@@ -144,6 +145,24 @@ const compositionInstruction =
 const shotInstruction =
   shotInstructions[shot] ?? shotInstructions.Auto;
 
+const angleInstructions: Record<string, string> = {
+  Auto: `Choose the camera angle that best supports the user's idea. Keep the viewpoint natural and compatible with the selected shot, composition, and style.`,
+
+  "Eye Level": `Position the camera at approximately the subject's eye level for a neutral, direct viewpoint. Avoid noticeably looking up or down at the subject. Preserve the selected shot, composition, and style.`,
+
+  "Low Angle": `Position the camera below the primary subject and look upward toward it. Make the upward perspective visually clear through the subject and surrounding environment. Preserve the selected shot, composition, and style.`,
+
+  "High Angle": `Position the camera above the primary subject and look downward toward it. Make the downward viewpoint visually clear without turning it into an overhead view. Preserve the selected shot, composition, and style.`,
+
+  Overhead: `Position the camera directly or nearly directly above the scene, looking downward. Use a clearly top-down viewpoint rather than a conventional high-angle view. Preserve the selected shot, composition, and style.`,
+
+  "Dutch Angle": `Tilt the camera so the horizon and major vertical lines run diagonally through the frame. Make the intentional camera tilt clearly visible while preserving the selected shot, composition, and style.`,
+
+  "Ground Level": `Position the camera extremely close to ground level, viewing the subject and environment from near the surface. Make the very low camera position visually apparent without changing the selected shot distance. Preserve the selected composition and style.`,
+};
+
+const angleInstruction =
+  angleInstructions[angle] ?? angleInstructions.Auto;
 
 
 
@@ -192,6 +211,16 @@ SHOT ENFORCEMENT:
 When the selected shot is not Auto, treat it as the required camera distance and framing scale.
 Do not let style or composition change the selected shot distance.
 Preserve explicitly requested subjects, actions, and important scene elements while applying the shot.
+Apply this camera angle direction:
+
+${angleInstruction}
+ANGLE ENFORCEMENT:
+When the selected camera angle is not Auto, treat it as the required camera viewpoint.
+Camera Angle controls the camera's vertical position, viewing direction, or intentional tilt.
+Do not let Style, Composition, or Shot replace or contradict the selected camera angle.
+Apply the selected angle within the selected Shot and Composition.
+Preserve the user's explicit subject, action, setting, and scene details while applying the angle.
+
 
 Apply this composition direction:
 ${compositionInstruction}
@@ -205,9 +234,12 @@ Do not allow composition to invent or alter the subject's appearance, wardrobe, 
 CONTROL CHECK:
 Before returning the final prompt, verify that every explicitly selected non-Auto control is visibly expressed.
 Shot has authority over camera distance and framing scale.
+Camera Angle has authority over camera viewpoint, viewing direction, and intentional tilt, and must be applied within the selected Shot and Composition.
 Composition must be applied within the selected shot and controls subject placement and spatial organization.
 Applying Composition must never remove, replace, or weaken an explicitly selected Shot.
 When Shot is not Auto, the final prompt must clearly express the selected shot through concrete framing and crop language, without requiring the shot name to appear in any fixed position.
+When Camera Angle is not Auto, the final prompt must clearly express the selected viewpoint through concrete camera-position or perspective language.
+
 When Composition is not Auto, the final prompt must explicitly express the selected spatial arrangement.
 Style controls visual treatment and must remain clearly expressed.
 If any selected control is missing or contradicted, revise the prompt before returning it.
@@ -271,6 +303,15 @@ When the selected shot is not Auto, treat it as the required camera distance and
 Do not let style or composition change the selected shot distance.
 Preserve explicitly requested subjects, actions, and important scene elements while applying the shot.
 
+Apply this camera angle direction:
+${angleInstruction}
+ANGLE ENFORCEMENT:
+When the selected camera angle is not Auto, treat it as the required camera viewpoint.
+Camera Angle controls the camera's vertical position, viewing direction, or intentional tilt.
+Do not let Style, Composition, or Shot replace or contradict the selected camera angle.
+Apply the selected angle within the selected Shot and Composition.
+Preserve the user's explicit subject, action, setting, and scene details while applying the angle.
+
 
 Apply this composition direction:
 ${compositionInstruction}
@@ -284,9 +325,11 @@ Do not allow composition to invent or alter the subject's appearance, wardrobe, 
 CONTROL CHECK:
 Before returning the final prompt, verify that every explicitly selected non-Auto control is visibly expressed.
 Shot has authority over camera distance and framing scale.
+Camera Angle has authority over camera viewpoint, viewing direction, and intentional tilt, and must be applied within the selected Shot and Composition.
 Composition must be applied within the selected shot and controls subject placement and spatial organization.
 Applying Composition must never remove, replace, or weaken an explicitly selected Shot.
 When Shot is not Auto, the final prompt must clearly express the selected shot through concrete framing and crop language, without requiring the shot name to appear in any fixed position.
+When Camera Angle is not Auto, the final prompt must clearly express the selected viewpoint through concrete camera-position or perspective language.
 When Composition is not Auto, the final prompt must explicitly express the selected spatial arrangement.
 Style controls visual treatment and must remain clearly expressed.
 If any selected control is missing or contradicted, revise the prompt before returning it.
