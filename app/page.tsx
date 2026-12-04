@@ -390,6 +390,55 @@ useEffect(() => {
   </div>
 </div>
 
+<div style={{ marginTop: "24px" }}>
+  <div
+    style={{
+      marginBottom: "10px",
+      fontWeight: 700,
+      color: "#ffffff",
+    }}
+  >
+    Camera Angle
+  </div>
+
+  <div
+    style={{
+      display: "flex",
+      flexWrap: "wrap",
+      gap: "10px",
+    }}
+  >
+    {[
+      "Auto",
+      "Eye Level",
+      "Low Angle",
+      "High Angle",
+      "Overhead",
+      "Dutch Angle",
+      "Ground Level",
+    ].map((name) => (
+      <button
+        key={name}
+        type="button"
+        onClick={() => setAngle(name)}
+        style={{
+          padding: "10px 16px",
+          borderRadius: "999px",
+          border:
+            angle === name
+              ? "1px solid #c084fc"
+              : "1px solid #43384f",
+          background: angle === name ? "#7e22ce" : "#17121f",
+          color: "#ffffff",
+          fontWeight: 700,
+          cursor: "pointer",
+        }}
+      >
+        {name}
+      </button>
+    ))}
+  </div>
+</div>
 
           <button
   onClick={buildPrompt}
