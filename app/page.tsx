@@ -1,6 +1,8 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
+
+
 
 export default function Home() {
   const [idea, setIdea] = useState("");
@@ -10,6 +12,31 @@ const [style, setStyle] = useState("Auto");
   const [shot, setShot] = useState("Auto");
 const [prompt, setPrompt] = useState("");
 const [loading, setLoading] = useState(false);
+  const ideaLoaded = useRef(false);
+
+  useEffect(() => {
+  const savedIdea = localStorage.getItem("venice-prompt-studio-idea");
+
+  if (savedIdea) {
+    setIdea(savedIdea);
+  }
+
+  ideaLoaded.current = true;
+}, []);
+
+useEffect(() => {
+  if (!ideaLoaded.current) return;
+
+  localStorage.setItem("venice-prompt-studio-idea", idea);
+}, [idea]);
+
+
+  function clearIdea() {
+  setIdea("");
+  setPrompt("");
+  localStorage.removeItem("venice-prompt-studio-idea");
+}
+
 
  async function buildPrompt() {
   if (!idea.trim()) {
@@ -143,6 +170,31 @@ const [loading, setLoading] = useState(false);
               outline: "none",
             }}
           />
+          <div
+  style={{
+    display: "flex",
+    justifyContent: "flex-end",
+    marginTop: "10px",
+  }}
+>
+  <button
+    type="button"
+    onClick={clearIdea}
+    disabled={!idea}
+    style={{
+      padding: "8px 14px",
+      borderRadius: "10px",
+      border: "1px solid #43384f",
+      background: "#17121f",
+      color: idea ? "#c084fc" : "#6b6470",
+      fontWeight: 700,
+      cursor: idea ? "pointer" : "default",
+    }}
+  >
+    Clear
+  </button>
+</div>
+
 
           <div style={{ marginTop: "22px" }}>
             <p
