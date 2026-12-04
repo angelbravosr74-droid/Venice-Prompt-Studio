@@ -10,6 +10,7 @@ const [model, setModel] = useState("Chroma");
 const [style, setStyle] = useState("Auto");
   const [composition, setComposition] = useState("Auto");
   const [shot, setShot] = useState("Auto");
+  const [angle, setAngle] = useState("Auto");
 const [prompt, setPrompt] = useState("");
 const [loading, setLoading] = useState(false);
   const ideaLoaded = useRef(false);
