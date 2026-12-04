@@ -128,7 +128,7 @@ const compositionInstruction =
     const shotInstructions: Record<string, string> = {
   Auto: `Choose the shot distance and framing scale that best supports the user's idea. Make a deliberate framing decision while preserving the selected composition, style, subject, action, and explicit user details. Do not invent subject attributes or scene elements merely to define the shot.`,
 
-  "Extreme Close-Up": `Use a true extreme close-up in which only a small portion of the primary subject fills the frame. The final prompt must explicitly state both "extreme close-up" and what visible part of the subject dominates the frame. It must also describe a severe crop: the complete face, head, body, or overall form must not be fully visible, and portions of the subject should extend beyond the frame edges. If the user explicitly specifies a detail, use that detail as the focal area. If no detail is specified, choose a naturally visible part of the existing subject that does not require inventing new attributes, clothing, accessories, equipment, or props. Do not describe a normal head-and-shoulders portrait or a complete face as an extreme close-up. Shot controls framing only and must not redesign the subject. Preserve the selected composition, style, subject, action, and explicit user details.`,
+  "Extreme Close-Up": `Use a true extreme close-up in which only a small portion of the primary subject fills the frame. Express this naturally through an unmistakably tight crop: identify the visible focal area, make it dominate the frame, and describe portions of the overall subject extending beyond the frame edges. The complete face, head, body, or overall form must not be fully visible. If the user explicitly specifies a detail, use that detail as the focal area. If no detail is specified, choose a naturally visible part of the existing subject without inventing new attributes, clothing, accessories, equipment, or props. Do not describe a normal head-and-shoulders portrait or a complete face as an extreme close-up. Do not require the words "extreme close-up" to appear at the beginning of the final prompt or in any fixed position. Shot controls framing only and must not redesign the subject. Preserve the selected composition, style, subject, action, and explicit user details.`,
 
 "Close-Up": `Use a close-up shot in which the primary subject's face, head, or equivalent main form fills most of the frame. For a human subject, the complete face may remain visible and limited shoulders or immediate surroundings may appear. Do not turn the shot into an extreme close-up of a single feature or detail. Do not invent appearance, wardrobe, accessories, equipment, or props to create the framing. The final prompt must explicitly state "close-up shot". Preserve the selected composition, style, subject, action, and explicit user details.`,
 
@@ -208,7 +208,7 @@ Before returning the final prompt, verify that every explicitly selected non-Aut
 Shot has authority over camera distance and framing scale.
 Composition must be applied within the selected shot and controls subject placement and spatial organization.
 Applying Composition must never remove, replace, or weaken an explicitly selected Shot.
-When Shot is not Auto, the final prompt must explicitly state the selected shot.
+When Shot is not Auto, the final prompt must clearly express the selected shot through concrete framing and crop language, without requiring the shot name to appear in any fixed position.
 When Composition is not Auto, the final prompt must explicitly express the selected spatial arrangement.
 Style controls visual treatment and must remain clearly expressed.
 If any selected control is missing or contradicted, revise the prompt before returning it.
@@ -287,7 +287,7 @@ Before returning the final prompt, verify that every explicitly selected non-Aut
 Shot has authority over camera distance and framing scale.
 Composition must be applied within the selected shot and controls subject placement and spatial organization.
 Applying Composition must never remove, replace, or weaken an explicitly selected Shot.
-When Shot is not Auto, the final prompt must explicitly state the selected shot.
+When Shot is not Auto, the final prompt must clearly express the selected shot through concrete framing and crop language, without requiring the shot name to appear in any fixed position.
 When Composition is not Auto, the final prompt must explicitly express the selected spatial arrangement.
 Style controls visual treatment and must remain clearly expressed.
 If any selected control is missing or contradicted, revise the prompt before returning it.
