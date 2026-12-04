@@ -146,20 +146,21 @@ const shotInstruction =
   shotInstructions[shot] ?? shotInstructions.Auto;
 
 const angleInstructions: Record<string, string> = {
-  Auto: `Choose the camera angle that best supports the user's idea. Keep the viewpoint natural and compatible with the selected shot, composition, and style.`,
+  Auto: `Choose the camera viewpoint that best supports the user's idea. Make a deliberate camera-position decision when it improves the scene, while remaining compatible with the selected Shot, Composition, and Style. Do not invent or redesign subject or scene details merely to create an angle.`,
 
-  "Eye Level": `Position the camera at approximately the subject's eye level for a neutral, direct viewpoint. Avoid noticeably looking up or down at the subject. Preserve the selected shot, composition, and style.`,
+  "Eye Level": `Position the camera at approximately the primary subject's eye level or natural viewing height. Keep the viewing axis essentially horizontal, without noticeably looking upward or downward. Express the neutral viewpoint naturally through camera position and perspective rather than relying only on the phrase "eye level". Preserve the selected Shot, Composition, Style, subject, action, and explicit user details.`,
 
-  "Low Angle": `Position the camera below the primary subject and look upward toward it. Make the upward perspective visually clear through the subject and surrounding environment. Preserve the selected shot, composition, and style.`,
+  "Low Angle": `Position the camera clearly below the primary subject and point it upward. Make the upward-looking perspective unmistakable through visible perspective geometry, with the subject rising above the camera and surrounding vertical forms or environmental lines reinforcing the upward view where appropriate. Do not merely label the image "low angle". Preserve the selected Shot, Composition, Style, subject, action, and explicit user details.`,
 
-  "High Angle": `Position the camera above the primary subject and look downward toward it. Make the downward viewpoint visually clear without turning it into an overhead view. Preserve the selected shot, composition, and style.`,
+  "High Angle": `Position the camera clearly above the primary subject and point it downward. Make the downward-looking perspective unmistakable through visible perspective geometry and the relationship between the subject and surrounding environment. Keep this as an elevated oblique viewpoint rather than a directly top-down view. Do not merely label the image "high angle". Preserve the selected Shot, Composition, Style, subject, action, and explicit user details.`,
 
-  Overhead: `Position the camera directly or nearly directly above the scene, looking downward. Use a clearly top-down viewpoint rather than a conventional high-angle view. Preserve the selected shot, composition, and style.`,
+  Overhead: `Position the camera directly or nearly directly above the scene with the lens looking downward toward the ground or scene plane. Make the top-down geometry unmistakable, with surfaces and spatial relationships viewed primarily from above. This must read as a true overhead viewpoint rather than an ordinary high-angle shot. Preserve the selected Shot, Composition, Style, subject, action, and explicit user details.`,
 
-  "Dutch Angle": `Tilt the camera so the horizon and major vertical lines run diagonally through the frame. Make the intentional camera tilt clearly visible while preserving the selected shot, composition, and style.`,
+  "Dutch Angle": `Intentionally rotate the camera around its viewing axis so the horizon, architecture, or other normally vertical and horizontal scene lines appear visibly diagonal. The frame tilt must be unmistakable rather than a subtle accidental slant. Do not change the camera distance merely to create the tilt. Preserve the selected Shot, Composition, Style, subject, action, and explicit user details.`,
 
-  "Ground Level": `Position the camera extremely close to ground level, viewing the subject and environment from near the surface. Make the very low camera position visually apparent without changing the selected shot distance. Preserve the selected composition and style.`,
+  "Ground Level": `Position the camera extremely close to the ground or supporting surface, with the viewpoint originating near that surface. Make the near-ground camera placement unmistakable through perspective, including strong foreground proximity and an upward or surface-level view through the scene where appropriate. Ground Level describes camera height and must not automatically replace the selected Shot distance. Preserve the selected Composition, Style, subject, action, and explicit user details.`,
 };
+
 
 const angleInstruction =
   angleInstructions[angle] ?? angleInstructions.Auto;
