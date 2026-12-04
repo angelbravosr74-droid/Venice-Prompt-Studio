@@ -107,22 +107,21 @@ export async function POST(request: Request) {
 const styleInstruction =
   styleInstructions[style] ?? styleInstructions.Auto;
     const compositionInstructions: Record<string, string> = {
-  Auto: `Choose one primary composition that best fits the user's idea. Use one coherent framing and perspective. Do not combine multiple conflicting shots or camera angles.`,
+  Auto: `Choose one primary composition that best fits the user's idea. Use a coherent spatial arrangement while preserving the selected shot distance and all explicit user details.`,
 
-  Portrait:
-  `Use a vertical portrait-oriented canvas. Do not interpret portrait as requiring a headshot or close-up. Choose the camera distance from the user's described scene and action.`,
+  Centered: `Place the primary subject or focal element deliberately near the center of the frame. Organize existing surrounding scene elements to support and balance that central placement. Do not change the selected shot distance.`,
 
+  "Rule of Thirds": `Use a rule-of-thirds composition. Place the primary subject explicitly on either the left third or right third of the frame, choosing whichever best supports the user's scene. The final prompt must state that placement directly, such as "subject positioned on the left third of the frame" or "subject positioned on the right third of the frame". Use the remaining frame to support the environment and visual balance. Do not change the selected shot distance, style, subject, or action.`,
 
-  "Close-up": `Use a close-up composition focused tightly on the primary subject or most important visual detail. Do not introduce wide-shot or distant framing.`,
+  Symmetrical: `Create a clear central visual axis through the primary subject or focal element. Arrange existing scene elements with deliberate visual balance on both sides of that axis. Describe what creates the symmetry without changing the selected shot distance.`,
 
-  Medium: `Use a medium composition that balances the primary subject with relevant surrounding context. Keep the framing coherent and avoid switching to close-up or wide-shot language.`,
+  "Layered Depth": `Build clear spatial depth using existing scene elements in meaningful foreground, midground, and background relationships. Keep the primary subject clearly readable and preserve the selected shot distance.`,
 
-  Wide: `Use a wide composition that clearly establishes the subject within the larger environment. Emphasize spatial relationships, scale, foreground, middle ground, and background when useful.`,
+  "Leading Lines": `Use existing lines, edges, perspective, architecture, landscape features, or environmental geometry to create a clear visual path toward the primary subject or focal element. State what creates that visual path without changing the selected shot distance.`,
 
-  "Low Angle": `Use one low-angle viewpoint looking upward toward the primary subject. Reinforce scale and perspective without introducing other competing camera angles.`,
-
-  "High Angle": `Use one high-angle viewpoint looking downward toward the primary subject or scene. Keep this perspective consistent throughout the prompt.`,
+  Dynamic: `Create an energetic spatial arrangement using purposeful asymmetry, diagonals, directional movement, varied visual weight, or spatial tension appropriate to the existing scene. Preserve the selected shot distance, style, subject, and action.`,
 };
+
 
 const compositionInstruction =
   compositionInstructions[composition] ?? compositionInstructions.Auto;
