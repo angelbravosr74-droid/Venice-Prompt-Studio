@@ -126,20 +126,21 @@ const styleInstruction =
 const compositionInstruction =
   compositionInstructions[composition] ?? compositionInstructions.Auto;
     const shotInstructions: Record<string, string> = {
-  Auto: `Choose the shot distance that best fits the user's idea. Preserve all explicitly described subjects, actions, and important scene elements.`,
+  Auto: `Choose the shot distance and framing scale that best supports the user's idea. Make a deliberate framing decision while preserving the selected composition, style, subject, action, and explicit user details. Do not invent subject attributes or scene elements merely to define the shot.`,
 
-  "Extreme Close-Up": `Use an extreme close-up focused tightly on the primary subject or on a specific detail only when that detail was explicitly provided by the user. If the user did not specify a particular detail, do not invent clothing, accessories, equipment, body features, or props to create the close-up. Shot controls framing only and must not redesign the subject. Preserve the selected composition, style, subject, action, and explicit user details.`,
+  "Extreme Close-Up": `Use an extreme close-up focused tightly on the primary subject or on a specific detail only when that detail was explicitly provided by the user. The selected focal area should dominate the frame with minimal surrounding environment visible. If the user did not specify a particular detail, do not invent clothing, accessories, equipment, body features, or props to create the close-up. Shot controls framing only and must not redesign the subject. The final prompt must explicitly state "extreme close-up". Preserve the selected composition and style.`,
 
-  "Close-Up": `Use a close-up shot with the primary subject filling most of the frame. Keep attention tightly focused on the subject while retaining any explicitly required details.`,
+  "Close-Up": `Use a close-up shot with the primary subject filling most of the frame and only limited immediate surroundings visible. Keep attention concentrated on the subject without inventing new appearance, wardrobe, accessories, equipment, or props. The final prompt must explicitly state "close-up shot". Preserve the selected composition, style, subject, action, and explicit user details.`,
 
-  "Medium Shot": `Use a medium shot that shows the primary subject clearly along with enough immediate surroundings to establish context. Do not crop away explicitly required details.`,
+  "Medium Shot": `Use a medium shot that frames the primary subject at a moderate distance while retaining enough immediate environment to establish context. For a human subject, favor approximately waist-up framing when appropriate, unless the user's description requires otherwise. Do not crop away explicitly required details. The final prompt must explicitly state "medium shot". Preserve the selected composition and style.`,
 
-  "Full Shot": `Use a full shot that keeps the entire primary subject visible from head to toe, or the full visible form for a non-human subject, while retaining relevant environmental context.`,
+  "Full Shot": `Use a full shot that keeps the complete primary subject visible within the frame while also showing meaningful surrounding environment. For a human subject, keep the full figure visible from head to toe when appropriate. Do not crop the primary subject or remove explicitly required scene elements. The final prompt must explicitly state "full shot". Preserve the selected composition and style.`,
 
-  "Wide Shot": `Use a wide shot that clearly shows the primary subject within the larger environment. Give the surroundings meaningful visual presence without losing subject readability.`,
+  "Wide Shot": `Use a wide shot in which the primary subject remains clearly readable while the surrounding environment occupies substantial visual space and establishes location, scale, and spatial context. Do not allow the environment to erase the importance of the primary subject. The final prompt must explicitly state "wide shot". Preserve the selected composition and style.`,
 
-  "Extreme Wide Shot": `Use an extreme wide shot in which the environment occupies most of the frame and the primary subject appears relatively small but remains identifiable. Preserve all explicitly required scene elements.`,
+  "Extreme Wide Shot": `Use an extreme wide shot in which the environment dominates the frame and establishes strong scale and spatial context, while the primary subject appears relatively small but remains identifiable. Do not invent additional environmental objects merely to fill the larger frame. The final prompt must explicitly state "extreme wide shot". Preserve the selected composition, style, subject, action, and explicit user details.`,
 };
+
 
 const shotInstruction =
   shotInstructions[shot] ?? shotInstructions.Auto;
