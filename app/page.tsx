@@ -2,87 +2,81 @@
 
 import { useEffect, useRef, useState } from "react";
 
-
-
 export default function Home() {
   const [idea, setIdea] = useState("");
-const [model, setModel] = useState("Chroma");
-const [style, setStyle] = useState("Auto");
+  const [model, setModel] = useState("Chroma");
+  const [style, setStyle] = useState("Auto");
   const [composition, setComposition] = useState("Auto");
   const [shot, setShot] = useState("Auto");
   const [angle, setAngle] = useState("Auto");
-const [prompt, setPrompt] = useState("");
-const [loading, setLoading] = useState(false);
+  const [prompt, setPrompt] = useState("");
+  const [loading, setLoading] = useState(false);
   const ideaLoaded = useRef(false);
 
   useEffect(() => {
-  const savedIdea = localStorage.getItem("venice-prompt-studio-idea");
+    const savedIdea = localStorage.getItem("venice-prompt-studio-idea");
 
-  if (savedIdea) {
-    setIdea(savedIdea);
-  }
-
-  ideaLoaded.current = true;
-}, []);
-
-useEffect(() => {
-  if (!ideaLoaded.current) return;
-
-  localStorage.setItem("venice-prompt-studio-idea", idea);
-}, [idea]);
-
-
-  function clearIdea() {
-  setIdea("");
-  setPrompt("");
-  localStorage.removeItem("venice-prompt-studio-idea");
-}
-
-
- async function buildPrompt() {
-  if (!idea.trim()) {
-    setPrompt("Describe your image idea first.");
-    return;
-  }
-
-  setLoading(true);
-  setPrompt("");
-
-  try {
-    const response = await fetch("/api/prompt", {
-  method: "POST",
-  headers: {
-    "Content-Type": "application/json",
-  },
-  body: JSON.stringify({
-  idea: idea.trim(),
-  model,
-  style,
-  composition,
-    shot,
-
-}),
-});
-
-
-    const data = await response.json();
-
-    if (!response.ok) {
-      throw new Error(data.error || "Unable to build the prompt.");
+    if (savedIdea) {
+      setIdea(savedIdea);
     }
 
-    setPrompt(data.prompt);
-  } catch (error) {
-    setPrompt(
-      error instanceof Error
-        ? error.message
-        : "Something went wrong while building the prompt."
-    );
-  } finally {
-    setLoading(false);
-  }
-}
+    ideaLoaded.current = true;
+  }, []);
 
+  useEffect(() => {
+    if (!ideaLoaded.current) return;
+
+    localStorage.setItem("venice-prompt-studio-idea", idea);
+  }, [idea]);
+
+  function clearIdea() {
+    setIdea("");
+    setPrompt("");
+    localStorage.removeItem("venice-prompt-studio-idea");
+  }
+
+  async function buildPrompt() {
+    if (!idea.trim()) {
+      setPrompt("Describe your image idea first.");
+      return;
+    }
+
+    setLoading(true);
+    setPrompt("");
+
+    try {
+      const response = await fetch("/api/generate-prompt", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+        },
+        body: JSON.stringify({
+          idea: idea.trim(),
+          model,
+          style,
+          composition,
+          shot,
+          angle,
+        }),
+      });
+
+      const data = await response.json();
+
+      if (!response.ok) {
+        throw new Error(data.error || "Unable to build the prompt.");
+      }
+
+      setPrompt(data.prompt);
+    } catch (error) {
+      setPrompt(
+        error instanceof Error
+          ? error.message
+          : "Something went wrong while building the prompt."
+      );
+    } finally {
+      setLoading(false);
+    }
+  }
 
   return (
     <main
@@ -171,31 +165,31 @@ useEffect(() => {
               outline: "none",
             }}
           />
-          <div
-  style={{
-    display: "flex",
-    justifyContent: "flex-end",
-    marginTop: "10px",
-  }}
->
-  <button
-    type="button"
-    onClick={clearIdea}
-    disabled={!idea}
-    style={{
-      padding: "8px 14px",
-      borderRadius: "10px",
-      border: "1px solid #43384f",
-      background: "#17121f",
-      color: idea ? "#c084fc" : "#6b6470",
-      fontWeight: 700,
-      cursor: idea ? "pointer" : "default",
-    }}
-  >
-    Clear
-  </button>
-</div>
 
+          <div
+            style={{
+              display: "flex",
+              justifyContent: "flex-end",
+              marginTop: "10px",
+            }}
+          >
+            <button
+              type="button"
+              onClick={clearIdea}
+              disabled={!idea}
+              style={{
+                padding: "8px 14px",
+                borderRadius: "10px",
+                border: "1px solid #43384f",
+                background: "#17121f",
+                color: idea ? "#c084fc" : "#6b6470",
+                fontWeight: 700,
+                cursor: idea ? "pointer" : "default",
+              }}
+            >
+              Clear
+            </button>
+          </div>
 
           <div style={{ marginTop: "22px" }}>
             <p
@@ -217,6 +211,7 @@ useEffect(() => {
               {["Chroma", "Grok Imagine 2.0"].map((name) => (
                 <button
                   key={name}
+                  type="button"
                   onClick={() => setModel(name)}
                   style={{
                     padding: "12px 18px",
@@ -225,8 +220,7 @@ useEffect(() => {
                       model === name
                         ? "1px solid #c084fc"
                         : "1px solid #43384f",
-                    background:
-                      model === name ? "#7e22ce" : "#17121f",
+                    background: model === name ? "#7e22ce" : "#17121f",
                     color: "#ffffff",
                     fontWeight: 700,
                     cursor: "pointer",
@@ -237,215 +231,217 @@ useEffect(() => {
               ))}
             </div>
           </div>
+
           <div style={{ marginTop: "22px" }}>
-  <p
-    style={{
-      fontWeight: 700,
-      marginBottom: "10px",
-    }}
-  >
-    Style
-  </p>
+            <p
+              style={{
+                fontWeight: 700,
+                marginBottom: "10px",
+              }}
+            >
+              Style
+            </p>
 
-  <div
-    style={{
-      display: "flex",
-      gap: "10px",
-      flexWrap: "wrap",
-    }}
-  >
-    {[
-  "Auto",
-  "Photoreal",
-  "Cinematic",
-  "Editorial",
-  "Concept Art",
-  "Anime",
-  "Fantasy",
-"Semi-realistic 3D",
-"Arcane",
-"Pixar-Disney Hybrid",
-"Semi-realistic Caricature",
-"Pop-Fantasy Illustration",
-"Hyper-Realistic Fantasy Glamour",
-].map((name) => (
- <button
-        key={name}
-        onClick={() => setStyle(name)}
-        style={{
-          padding: "10px 16px",
-          borderRadius: "999px",
-          border:
-            style === name
-              ? "1px solid #c084fc"
-              : "1px solid #43384f",
-          background:
-            style === name ? "#7e22ce" : "#17121f",
-          color: "#ffffff",
-          fontWeight: 700,
-          cursor: "pointer",
-        }}
-      >
-        {name}
-      </button>
-    ))}
-  </div>
-</div>
+            <div
+              style={{
+                display: "flex",
+                gap: "10px",
+                flexWrap: "wrap",
+              }}
+            >
+              {[
+                "Auto",
+                "Photoreal",
+                "Cinematic",
+                "Editorial",
+                "Concept Art",
+                "Anime",
+                "Fantasy",
+                "Semi-realistic 3D",
+                "Arcane",
+                "Pixar-Disney Hybrid",
+                "Semi-realistic Caricature",
+                "Pop-Fantasy Illustration",
+                "Hyper-Realistic Fantasy Glamour",
+              ].map((name) => (
+                <button
+                  key={name}
+                  type="button"
+                  onClick={() => setStyle(name)}
+                  style={{
+                    padding: "10px 16px",
+                    borderRadius: "999px",
+                    border:
+                      style === name
+                        ? "1px solid #c084fc"
+                        : "1px solid #43384f",
+                    background: style === name ? "#7e22ce" : "#17121f",
+                    color: "#ffffff",
+                    fontWeight: 700,
+                    cursor: "pointer",
+                  }}
+                >
+                  {name}
+                </button>
+              ))}
+            </div>
+          </div>
+
           <div style={{ marginTop: "22px" }}>
-  <p
-    style={{
-      fontWeight: 700,
-      marginBottom: "10px",
-    }}
-  >
-    Composition
-  </p>
+            <p
+              style={{
+                fontWeight: 700,
+                marginBottom: "10px",
+              }}
+            >
+              Composition
+            </p>
 
-  <div
-    style={{
-      display: "flex",
-      gap: "10px",
-      flexWrap: "wrap",
-    }}
-  >
-    {[
-  "Auto",
-  "Centered",
-  "Rule of Thirds",
-  "Symmetrical",
-  "Layered Depth",
-  "Leading Lines",
-  "Dynamic",
-].map((name) => (
+            <div
+              style={{
+                display: "flex",
+                gap: "10px",
+                flexWrap: "wrap",
+              }}
+            >
+              {[
+                "Auto",
+                "Centered",
+                "Rule of Thirds",
+                "Symmetrical",
+                "Layered Depth",
+                "Leading Lines",
+                "Dynamic",
+              ].map((name) => (
+                <button
+                  key={name}
+                  type="button"
+                  onClick={() => setComposition(name)}
+                  style={{
+                    padding: "10px 16px",
+                    borderRadius: "999px",
+                    border:
+                      composition === name
+                        ? "1px solid #c084fc"
+                        : "1px solid #43384f",
+                    background:
+                      composition === name ? "#7e22ce" : "#17121f",
+                    color: "#ffffff",
+                    fontWeight: 700,
+                    cursor: "pointer",
+                  }}
+                >
+                  {name}
+                </button>
+              ))}
+            </div>
+          </div>
 
-      <button
-        key={name}
-        onClick={() => setComposition(name)}
-        style={{
-          padding: "10px 16px",
-          borderRadius: "999px",
-          border:
-            composition === name
-              ? "1px solid #c084fc"
-              : "1px solid #43384f",
-          background:
-            composition === name ? "#7e22ce" : "#17121f",
-          color: "#ffffff",
-          fontWeight: 700,
-          cursor: "pointer",
-        }}
-      >
-        {name}
-      </button>
-    ))}
-  </div>
-</div>
+          <div style={{ marginTop: "24px" }}>
+            <div
+              style={{
+                marginBottom: "10px",
+                fontWeight: 700,
+                color: "#ffffff",
+              }}
+            >
+              Shot
+            </div>
 
-<div style={{ marginTop: "24px" }}>
-  <div
-    style={{
-      marginBottom: "10px",
-      fontWeight: 700,
-      color: "#ffffff",
-    }}
-  >
-    Shot
-  </div>
+            <div
+              style={{
+                display: "flex",
+                flexWrap: "wrap",
+                gap: "10px",
+              }}
+            >
+              {[
+                "Auto",
+                "Extreme Close-Up",
+                "Close-Up",
+                "Medium Shot",
+                "Full Shot",
+                "Wide Shot",
+                "Extreme Wide Shot",
+              ].map((name) => (
+                <button
+                  key={name}
+                  type="button"
+                  onClick={() => setShot(name)}
+                  style={{
+                    padding: "10px 16px",
+                    borderRadius: "999px",
+                    border:
+                      shot === name
+                        ? "1px solid #c084fc"
+                        : "1px solid #43384f",
+                    background: shot === name ? "#7e22ce" : "#17121f",
+                    color: "#ffffff",
+                    fontWeight: 700,
+                    cursor: "pointer",
+                  }}
+                >
+                  {name}
+                </button>
+              ))}
+            </div>
+          </div>
 
-  <div
-    style={{
-      display: "flex",
-      flexWrap: "wrap",
-      gap: "10px",
-    }}
-  >
-    {[
-      "Auto",
-      "Extreme Close-Up",
-      "Close-Up",
-      "Medium Shot",
-      "Full Shot",
-      "Wide Shot",
-      "Extreme Wide Shot",
-    ].map((name) => (
-      <button
-        key={name}
-        type="button"
-        onClick={() => setShot(name)}
-        style={{
-          padding: "10px 16px",
-          borderRadius: "999px",
-          border:
-            shot === name
-              ? "1px solid #c084fc"
-              : "1px solid #43384f",
-          background: shot === name ? "#7e22ce" : "#17121f",
-          color: "#ffffff",
-          fontWeight: 700,
-          cursor: "pointer",
-        }}
-      >
-        {name}
-      </button>
-    ))}
-  </div>
-</div>
+          <div style={{ marginTop: "24px" }}>
+            <div
+              style={{
+                marginBottom: "10px",
+                fontWeight: 700,
+                color: "#ffffff",
+              }}
+            >
+              Camera Angle
+            </div>
 
-<div style={{ marginTop: "24px" }}>
-  <div
-    style={{
-      marginBottom: "10px",
-      fontWeight: 700,
-      color: "#ffffff",
-    }}
-  >
-    Camera Angle
-  </div>
-
-  <div
-    style={{
-      display: "flex",
-      flexWrap: "wrap",
-      gap: "10px",
-    }}
-  >
-    {[
-      "Auto",
-      "Eye Level",
-      "Low Angle",
-      "High Angle",
-      "Overhead",
-      "Dutch Angle",
-      "Ground Level",
-    ].map((name) => (
-      <button
-        key={name}
-        type="button"
-        onClick={() => setAngle(name)}
-        style={{
-          padding: "10px 16px",
-          borderRadius: "999px",
-          border:
-            angle === name
-              ? "1px solid #c084fc"
-              : "1px solid #43384f",
-          background: angle === name ? "#7e22ce" : "#17121f",
-          color: "#ffffff",
-          fontWeight: 700,
-          cursor: "pointer",
-        }}
-      >
-        {name}
-      </button>
-    ))}
-  </div>
-</div>
+            <div
+              style={{
+                display: "flex",
+                flexWrap: "wrap",
+                gap: "10px",
+              }}
+            >
+              {[
+                "Auto",
+                "Eye Level",
+                "Low Angle",
+                "High Angle",
+                "Overhead",
+                "Dutch Angle",
+                "Ground Level",
+              ].map((name) => (
+                <button
+                  key={name}
+                  type="button"
+                  onClick={() => setAngle(name)}
+                  style={{
+                    padding: "10px 16px",
+                    borderRadius: "999px",
+                    border:
+                      angle === name
+                        ? "1px solid #c084fc"
+                        : "1px solid #43384f",
+                    background: angle === name ? "#7e22ce" : "#17121f",
+                    color: "#ffffff",
+                    fontWeight: 700,
+                    cursor: "pointer",
+                  }}
+                >
+                  {name}
+                </button>
+              ))}
+            </div>
+          </div>
 
           <button
-  onClick={buildPrompt}
-  disabled={loading}
-  style={{
-
+            type="button"
+            onClick={buildPrompt}
+            disabled={loading}
+            style={{
               width: "100%",
               marginTop: "24px",
               padding: "15px 20px",
@@ -460,7 +456,6 @@ useEffect(() => {
             }}
           >
             {loading ? "Building Prompt..." : "Build Prompt"}
-
           </button>
         </section>
 
@@ -493,23 +488,23 @@ useEffect(() => {
             >
               {prompt}
             </p>
-            <button
-  type="button"
-  onClick={() => navigator.clipboard.writeText(prompt)}
-  style={{
-    marginTop: "16px",
-    padding: "10px 16px",
-    border: "1px solid #3a3045",
-    borderRadius: "10px",
-    background: "#17131d",
-    color: "#c084fc",
-    fontWeight: 700,
-    cursor: "pointer",
-  }}
->
-  Copy Prompt
-</button>
 
+            <button
+              type="button"
+              onClick={() => navigator.clipboard.writeText(prompt)}
+              style={{
+                marginTop: "16px",
+                padding: "10px 16px",
+                border: "1px solid #3a3045",
+                borderRadius: "10px",
+                background: "#17131d",
+                color: "#c084fc",
+                fontWeight: 700,
+                cursor: "pointer",
+              }}
+            >
+              Copy Prompt
+            </button>
           </section>
         )}
       </div>
