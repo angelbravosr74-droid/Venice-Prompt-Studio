@@ -145,17 +145,17 @@ export async function POST(request: Request) {
     const angleInstructions: Record<string, string> = {
       Auto: `Choose the camera viewpoint that best supports the user's idea. Make a deliberate camera-position decision when it improves the scene, while remaining compatible with the selected Shot, Composition, and Style. Do not invent or redesign subject or scene details merely to create an angle.`,
 
-      "Eye Level": `EYE-LEVEL VIEWPOINT: Camera positioned level with the subject's eyes on a horizontal, level viewing axis with no upward or downward tilt. Keep the horizontal horizon/eye-line alignment clear while preserving the selected Shot, Composition, Style, subject, action, and explicit user details.`,
+      "Eye Level": `EYE-LEVEL VIEWPOINT: Camera positioned strictly level with the subject's eyes on a horizontal, flat viewing axis with zero upward or downward tilt. Keep a level horizon line at eye height, neutral chin and brow alignment, and straight parallel verticals without upward or downward foreshortening.`,
 
-      "Low Angle": `LOW-ANGLE VIEWPOINT: Camera placed low and angled upward toward the subject, creating an upward-looking perspective with vertical convergence or rising background lines where present. Do not merely write the words "low angle"—describe the upward viewing perspective and spatial relationship clearly while preserving the selected Shot, Composition, Style, subject, action, and explicit user details.`,
+      "Low Angle": `DRAMATIC LOW-ANGLE VIEWPOINT: Camera placed low below chest or waist height and angled sharply upward toward the subject. Express clear upward perspective through strong upward foreshortening, visible underside of the chin and jawline, towering vertical posture, a low horizon line, and background walls, trees, or architectural lines converging steeply upward overhead.`,
 
-      "High Angle": `HIGH-ANGLE VIEWPOINT: Camera placed above the subject and angled downward at an oblique tilt, showing downward perspective and top/upper surfaces of the subject or immediate surroundings without becoming a 90-degree top-down overhead shot. Describe the downward-looking perspective clearly while preserving the selected Shot, Composition, Style, subject, action, and explicit user details.`,
+      "High Angle": `DRAMATIC HIGH-ANGLE VIEWPOINT: Camera positioned high above the subject's head and angled steeply downward at an oblique tilt. Express clear downward perspective through foreshortened lower body and limbs, prominent view of the crown of the head and top of the shoulders, an elevated horizon line, and the floor or ground plane sloping visibly upward behind the subject.`,
 
-      Overhead: `OVERHEAD TOP-DOWN VIEWPOINT: Camera positioned directly or nearly directly above the scene pointing straight down toward the ground plane, with top-down spatial layout and downward viewing geometry clearly expressed. Keep it distinct from an oblique high angle while preserving the selected Shot, Composition, Style, subject, action, and explicit user details.`,
+      Overhead: `OVERHEAD 90-DEGREE TOP-DOWN VIEWPOINT: Camera suspended directly above the scene pointing straight down vertically toward the ground plane (bird's-eye top-down view). Show the top of the subject's head and shoulders from directly above with the floor, ground, or surface filling the background flatly beneath them—completely distinct from an angled high shot.`,
 
-      "Dutch Angle": `DUTCH ANGLE (TILTED FRAME): Camera rolled around its lens axis so the frame and horizontal/vertical lines slant diagonally. Make the diagonal frame tilt clearly visible without changing camera distance or inventing new objects, while preserving the selected Shot, Composition, Style, subject, action, and explicit user details.`,
+      "Dutch Angle": `PRONOUNCED DUTCH ANGLE (CANTED TILTED FRAME): Camera deliberately rolled 20 to 30 degrees on its lens axis so the entire frame tilts diagonally. Make the slanted horizon line, diagonally leaning vertical walls or background lines, and off-kilter canted framing unmistakably visible without changing shot distance.`,
 
-      "Ground Level": `GROUND-LEVEL VIEWPOINT: Camera positioned very low right near the ground or floor surface, emphasizing near-ground perspective and surface proximity while keeping the selected Shot distance and preserving the selected Composition, Style, subject, action, and explicit user details.`,
+      "Ground Level": `EXTREME GROUND-LEVEL VIEWPOINT: Camera lens resting virtually flush on the floor or ground surface looking forward and slightly upward across the ground plane. Emphasize immediate foreground floor/ground texture right in front of the lens with the subject rising dramatically from the ground plane.`,
     };
 
     const angleInstruction = angleInstructions[angle] ?? angleInstructions.Auto;
@@ -188,9 +188,9 @@ export async function POST(request: Request) {
       expressionInstructions[expression] ?? expressionInstructions.Auto;
 
     const sharedAngleRules = `CAMERA ANGLE & FRAMING INTEGRATION:
-When Camera Angle is not Auto, the selected camera angle is mandatory and must appear explicitly in the generated prompt using clear perspective and viewpoint language (not just a bare label).
-Even when Shot is Close-Up or Extreme Close-Up, keep the selected camera angle active through head/camera alignment, jawline/brow or horizon tilt, and visible background perspective cues without breaking the selected shot distance.
-Never drop or replace a non-Auto Camera Angle with a different angle.`;
+When Camera Angle is not Auto, the selected camera angle is mandatory and MUST be translated into concrete spatial, foreshortening, horizon, and head/camera alignment cues in the generated prompt—never just a bare label like "from high angle" or "low angle".
+Even when Shot is Close-Up or Extreme Close-Up, keep the selected camera angle unmistakable through jawline/underside-of-chin tilt (Low Angle), crown-of-head/downward-gaze perspective (High Angle), top-down head/shoulder view (Overhead), or visibly slanted diagonal framing (Dutch Angle), without breaking the selected shot distance.
+Never drop, soften, or replace a non-Auto Camera Angle with a neutral eye-level view.`;
 
     const sharedExpressionRules = `EXPRESSION INTEGRATION:
 When Expression is not Auto and the scene includes a face or character, translate the selected expression's specific eye, brow, cheek, and mouth cues directly into visible descriptive phrases in the prompt rather than relying on a bare label alone.
@@ -244,10 +244,10 @@ Preserve explicitly requested subjects, actions, and important scene elements wh
 Apply this camera angle direction:
 ${angleInstruction}
 ANGLE ENFORCEMENT:
-When the selected camera angle is not Auto, treat it as the required camera viewpoint.
-Camera Angle controls the camera's vertical position, viewing direction, or intentional tilt.
-Do not let Style, Composition, or Shot replace or contradict the selected camera angle.
-Apply the selected angle within the selected Shot and Composition.
+When the selected camera angle is not Auto, treat it as a hard geometric perspective constraint.
+Camera Angle controls the camera's vertical position, viewing direction, foreshortening, horizon placement, or intentional frame tilt.
+Do not let Style, Composition, or Shot replace, weaken, or neutralize the selected camera angle.
+Apply the selected angle with unmistakable visual perspective cues within the selected Shot and Composition.
 Preserve the user's explicit subject, action, setting, and scene details while applying the angle.
 ${sharedAngleRules}
 
@@ -268,12 +268,12 @@ CONTROL CHECK:
 Before returning the final prompt, verify that every single detail from the user's Image Idea AND every explicitly selected non-Auto control listed in Active Selections is visibly expressed in the prompt.
 Never cut or drop parts of the user's Image Idea to shorten the prompt.
 Shot has authority over camera distance and framing scale.
-Camera Angle has authority over camera viewpoint, viewing direction, and intentional tilt, and must be applied within the selected Shot and Composition.
+Camera Angle has authority over camera viewpoint, viewing direction, foreshortening, and intentional tilt, and must be expressed with concrete visual geometry cues rather than a bare label alone.
 Expression must be applied naturally to visible facial features when Expression is not Auto.
 Composition must be applied within the selected shot and controls subject placement and spatial organization.
 Applying Composition must never remove, replace, or weaken an explicitly selected Shot.
 When Shot is not Auto, the final prompt must clearly express the selected shot through concrete framing and crop language, without requiring the shot name to appear in any fixed position.
-When Camera Angle is not Auto, the final prompt must clearly express the selected viewpoint through concrete camera-position or perspective language.
+When Camera Angle is not Auto, the final prompt must clearly express the selected viewpoint through concrete camera-position, foreshortening, horizon, or tilt language.
 When Composition is not Auto, the final prompt must explicitly express the selected spatial arrangement.
 Style controls visual treatment and must remain clearly expressed.
 If any detail from the user's Image Idea or any selected control is missing or contradicted, revise the prompt before returning it.
@@ -337,10 +337,10 @@ Preserve explicitly requested subjects, actions, and important scene elements wh
 Apply this camera angle direction:
 ${angleInstruction}
 ANGLE ENFORCEMENT:
-When the selected camera angle is not Auto, treat it as the required camera viewpoint.
-Camera Angle controls the camera's vertical position, viewing direction, or intentional tilt.
-Do not let Style, Composition, or Shot replace or contradict the selected camera angle.
-Apply the selected angle within the selected Shot and Composition.
+When the selected camera angle is not Auto, treat it as a hard geometric perspective constraint.
+Camera Angle controls the camera's vertical position, viewing direction, foreshortening, horizon placement, or intentional frame tilt.
+Do not let Style, Composition, or Shot replace, weaken, or neutralize the selected camera angle.
+Apply the selected angle with unmistakable visual perspective cues within the selected Shot and Composition.
 Preserve the user's explicit subject, action, setting, and scene details while applying the angle.
 ${sharedAngleRules}
 
@@ -361,12 +361,12 @@ CONTROL CHECK:
 Before returning the final prompt, verify that every single detail from the user's Image Idea AND every explicitly selected non-Auto control listed in Active Selections is visibly expressed in the prompt.
 Never cut or drop parts of the user's Image Idea to hit a short length.
 Shot has authority over camera distance and framing scale.
-Camera Angle has authority over camera viewpoint, viewing direction, and intentional tilt, and must be applied within the selected Shot and Composition.
+Camera Angle has authority over camera viewpoint, viewing direction, foreshortening, and intentional tilt, and must be expressed with concrete visual geometry cues rather than a bare label alone.
 Expression must be applied naturally to visible facial features when Expression is not Auto.
 Composition must be applied within the selected shot and controls subject placement and spatial organization.
 Applying Composition must never remove, replace, or weaken an explicitly selected Shot.
 When Shot is not Auto, the final prompt must clearly express the selected shot through concrete framing and crop language, without requiring the shot name to appear in any fixed position.
-When Camera Angle is not Auto, the final prompt must clearly express the selected viewpoint through concrete camera-position or perspective language.
+When Camera Angle is not Auto, the final prompt must clearly express the selected viewpoint through concrete camera-position, foreshortening, horizon, or tilt language.
 When Composition is not Auto, the final prompt must explicitly express the selected spatial arrangement.
 Style controls visual treatment and must remain clearly expressed.
 If any detail from the user's Image Idea or any selected control is missing or contradicted, revise the prompt before returning it.
