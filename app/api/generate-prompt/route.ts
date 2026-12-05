@@ -163,19 +163,25 @@ export async function POST(request: Request) {
     const expressionInstructions: Record<string, string> = {
       Auto: `Choose a natural facial expression or emotional tone that fits the subject, action, and mood of the scene without inventing unrequested details.`,
 
-      Neutral: `NEUTRAL EXPRESSION: Relaxed unforced brow, calm steady eyes, soft even lips, relaxed jaw, composed and natural facial expression.`,
+      Neutral: `NEUTRAL EXPRESSION: Completely relaxed unforced brow, smooth forehead, steady level gaze, soft closed even lips with no smile or frown, relaxed jaw and cheek muscles, calm composed face.`,
 
-      "Subtle Smile": `SUBTLE SMILE: Gentle lift at the corners of the mouth, soft relaxed cheeks, slight warmth in the eyes, understated calm smile rather than a wide grin.`,
+      "Subtle Smile": `SUBTLE SMILE: Gentle upward lift at both corners of the mouth, soft relaxed cheeks with slight upward fullness, subtle warmth and crinkle around the outer eyes, relaxed jaw, understated calm smile rather than a broad grin.`,
 
-      Smirk: `CONFIDENT SMIRK: Slight asymmetric lift on one side of the mouth, poised chin, steady focused gaze, subtle knowing edge without exaggeration.`,
+      Smirk: `CONFIDENT SMIRK: Distinct asymmetric lift on one corner of the mouth with the opposite corner relaxed or slightly down, subtle one-sided cheek lift, slightly arched or steady brow, focused knowing gaze, poised chin and set jaw.`,
 
-      Serious: `SERIOUS EXPRESSION: Level or slightly drawn brow, focused intent gaze, relaxed yet firm lips and jaw, composed earnest expression.`,
+      Serious: `SERIOUS EXPRESSION: Level or slightly drawn-together brow, focused locked-in eyes with minimal eyelid tension, lips closed and resting firmly without smiling, set jaw, composed intense expression.`,
 
-      Surprised: `SURPRISED EXPRESSION: Raised brows, widened eyes, slightly lifted cheeks or gently parted lips conveying sudden surprise without distorting facial structure.`,
+      Surprised: `SURPRISED EXPRESSION: Visibly raised eyebrows with subtle horizontal forehead creases, widened eyes showing more sclera or bright open lids, slightly lifted cheeks, lips softly parted or in a small surprised 'O', catching a sudden moment.`,
 
-      Wistful: `WISTFUL EXPRESSION: Softly lowered or distant gaze, gentle brow relaxation, slightly parted or soft neutral lips conveying quiet longing or reflection.`,
+      Wistful: `WISTFUL EXPRESSION: Softly lowered or distant off-camera gaze, gentle unforced brow with slight inner lift, lips softly relaxed or slightly parted, quiet reflective tension in the face suggesting longing or memory.`,
 
-      Playful: `PLAYFUL EXPRESSION: Bright expressive eyes, lively natural smile or gentle laugh, lifted cheeks, energetic and approachable facial demeanor.`,
+      Playful: `PLAYFUL EXPRESSION: Bright lively eyes with crinkled outer corners, lifted cheeks, open natural smile or light laugh showing teeth or joyful mouth curve, energetic animated facial expression.`,
+
+      Wink: `WINK EXPRESSION: One eye squeezed shut or tightly winking with crinkled crow's-feet and subtle nose-bridge or cheek crease on that side, opposite eye open and bright with an active or raised brow, paired with a grin or upbeat smiling mouth.`,
+
+      "Tongue Out": `TONGUE-OUT EXPRESSION: Playful tongue tip or tongue peeking out past slightly parted or smiling lips, lively expressive eyes, raised cheeks or teasing brow, fun-loving and expressive facial attitude.`,
+
+      Mischievous: `MISCHIEVOUS EXPRESSION: Sly, cheeky, and bratty attitude with an upward or sideways glance, asymmetric grin or smirk, slightly raised or angled brow, and crinkled eye corners suggesting playful trouble or secret amusement.`,
     };
 
     const expressionInstruction =
@@ -187,7 +193,7 @@ Even when Shot is Close-Up or Extreme Close-Up, keep the selected camera angle a
 Never drop or replace a non-Auto Camera Angle with a different angle.`;
 
     const sharedExpressionRules = `EXPRESSION INTEGRATION:
-When Expression is not Auto and the scene includes a face or character, express the selected facial expression clearly through concrete facial and eye/mouth cues.
+When Expression is not Auto and the scene includes a face or character, translate the selected expression's specific eye, brow, cheek, and mouth cues directly into visible descriptive phrases in the prompt rather than relying on a bare label alone.
 Do not override explicit facial expressions or actions already specified by the user unless they directly conflict.
 If the framing is too distant or cropped to show facial features clearly (such as an Extreme Wide Shot or cropped back/hand detail), keep the tone natural without forcing facial features that aren't visible.`;
 
