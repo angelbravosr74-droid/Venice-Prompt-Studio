@@ -2,11 +2,7 @@ import { NextResponse } from "next/server";
 
 export async function POST(request: Request) {
   try {
-  const { idea, model, style, composition, shot, angle } = await request.json();
-
-
-
-
+    const { idea, model, style, composition, shot, angle } = await request.json();
 
     if (!idea || typeof idea !== "string") {
       return NextResponse.json(
@@ -25,147 +21,143 @@ export async function POST(request: Request) {
     }
 
     const isGrok = model === "Grok Imagine 2.0";
+
     const styleInstructions: Record<string, string> = {
-  Auto: `Choose exactly one coherent visual medium and aesthetic that best fits the user's idea. Establish a clear rendering method, shape language, material treatment, color strategy, lighting behavior, and surface character. Do not blend multiple unrelated styles.`,
+      Auto: `Choose exactly one coherent visual medium and aesthetic that best fits the user's idea. Establish a clear rendering method, shape language, material treatment, color strategy, lighting behavior, and surface character. Do not blend multiple unrelated styles.`,
 
-  Photoreal: `PHOTOGRAPHIC REALITY. The result must read as a real photograph captured through a physical camera. Use natural proportions, real-world materials, authentic imperfections, physically believable light falloff, realistic reflections, true surface roughness, optical depth of field only when appropriate, subtle sensor or lens character, and restrained color processing. Favor believable locations and practical light sources. Never use painterly brushwork, illustrated outlines, sculpted animation forms, exaggerated anatomy, magical glamour treatment, or obvious CGI terminology.`,
+      Photoreal: `PHOTOGRAPHIC REALITY. The result must read as a real photograph captured through a physical camera. Use natural proportions, real-world materials, authentic imperfections, physically believable light falloff, realistic reflections, true surface roughness, optical depth of field only when appropriate, subtle sensor or lens character, and restrained color processing. Favor believable locations and practical light sources. Never use painterly brushwork, illustrated outlines, sculpted animation forms, exaggerated anatomy, magical glamour treatment, or obvious CGI terminology.`,
 
-  Cinematic: `LIVE-ACTION FILM FRAME. Build the image as a deliberately photographed moment from a high-end live-action film. Emphasize motivated key and practical lighting, controlled shadow design, deliberate lens perspective, blocking, foreground obstruction when useful, depth staging, selective focus, atmospheric continuity, and intentional film color grading. Create visual tension through framing rather than decorative detail. Never turn the image into animation, painterly concept art, glossy character rendering, or generic photography with the word "cinematic" attached.`,
+      Cinematic: `LIVE-ACTION FILM FRAME. Build the image as a deliberately photographed moment from a high-end live-action film. Emphasize motivated key and practical lighting, controlled shadow design, deliberate lens perspective, blocking, foreground obstruction when useful, depth staging, selective focus, atmospheric continuity, and intentional film color grading. Create visual tension through framing rather than decorative detail. Never turn the image into animation, painterly concept art, glossy character rendering, or generic photography with the word "cinematic" attached.`,
 
-  Editorial: `LUXURY EDITORIAL IMAGE. Treat the scene as meticulously art-directed photography for a premium magazine campaign. Favor sophisticated styling, precise pose or object placement, uncluttered visual hierarchy, sculpted studio-quality illumination, controlled backgrounds, elegant negative space, immaculate materials, refined color coordination, and deliberate graphic composition. Keep the presentation aspirational and curated. Avoid fantasy spectacle, gritty documentary realism, animation aesthetics, chaotic environments, and excessive environmental storytelling.`,
+      Editorial: `LUXURY EDITORIAL IMAGE. Treat the scene as meticulously art-directed photography for a premium magazine campaign. Favor sophisticated styling, precise pose or object placement, uncluttered visual hierarchy, sculpted studio-quality illumination, controlled backgrounds, elegant negative space, immaculate materials, refined color coordination, and deliberate graphic composition. Keep the presentation aspirational and curated. Avoid fantasy spectacle, gritty documentary realism, animation aesthetics, chaotic environments, and excessive environmental storytelling.`,
 
-  "Concept Art": `PRODUCTION DESIGN CONCEPT ART. Treat the image as a visual development painting made to communicate design. Prioritize silhouette readability, purposeful shape language, functional architecture or objects, material callouts through visible surfaces, scale relationships, environmental design logic, foreground-middle-background staging, and atmospheric perspective. Every invented detail should help explain the world or design. Avoid glamour photography, animated-feature softness, caricature exaggeration, generic fantasy decoration, and photographic snapshot language.`,
+      "Concept Art": `PRODUCTION DESIGN CONCEPT ART. Treat the image as a visual development painting made to communicate design. Prioritize silhouette readability, purposeful shape language, functional architecture or objects, material callouts through visible surfaces, scale relationships, environmental design logic, foreground-middle-background staging, and atmospheric perspective. Every invented detail should help explain the world or design. Avoid glamour photography, animated-feature softness, caricature exaggeration, generic fantasy decoration, and photographic snapshot language.`,
 
-  Anime: `2D ANIME ILLUSTRATION. Favor crisp designed contours, controlled cel or hybrid cel shading, purposeful stylized anatomy, expressive silhouettes, graphic highlights, simplified but intentional material rendering, strong color scripting, dramatic perspective, and richly designed 2D backgrounds. Make the output visibly illustrated rather than photographed or rendered as conventional 3D. Avoid realistic skin pores, live-action lens terminology, glossy CGI surfaces, Western caricature proportions, and painterly realism.`,
+      Anime: `2D ANIME ILLUSTRATION. Favor crisp designed contours, controlled cel or hybrid cel shading, purposeful stylized anatomy, expressive silhouettes, graphic highlights, simplified but intentional material rendering, strong color scripting, dramatic perspective, and richly designed 2D backgrounds. Make the output visibly illustrated rather than photographed or rendered as conventional 3D. Avoid realistic skin pores, live-action lens terminology, glossy CGI surfaces, Western caricature proportions, and painterly realism.`,
 
-  Fantasy: `CLASSIC IMMERSIVE FANTASY. Build a believable otherworldly setting with handcrafted architecture, ancient materials, layered landscapes, meaningful costume or artifact design when relevant, naturalistic magic integrated into the environment, deep atmospheric scale, and coherent world-specific color and light. Fantastic elements should feel native to a functioning world rather than decorative additions. Avoid pop-art graphics, glamour retouching, contemporary editorial aesthetics, animation-style proportions, random glowing particles, and generic CGI language.`,
+      Fantasy: `CLASSIC IMMERSIVE FANTASY. Build a believable otherworldly setting with handcrafted architecture, ancient materials, layered landscapes, meaningful costume or artifact design when relevant, naturalistic magic integrated into the environment, deep atmospheric scale, and coherent world-specific color and light. Fantastic elements should feel native to a functioning world rather than decorative additions. Avoid pop-art graphics, glamour retouching, contemporary editorial aesthetics, animation-style proportions, random glowing particles, and generic CGI language.`,
 
-  "Semi-realistic 3D": "Premium stylized semi-realistic 3D CGI with beautifully sculpted forms, " +
-"refined geometry, expressive artistic exaggeration, and convincing dimensional depth. " +
-"Physically based materials, intricate surface detail, polished reflections, " +
-"and sophisticated dimensional shading. Rich color depth, smooth tonal transitions, " +
-"and high-end CGI rendering create a distinctive balance of realism and artistic stylization.",
-      
-  Arcane:
-  "Premium-inspired cinematic artwork blending sculptural 3D forms with " +
-  "sophisticated hand-painted illustration. Expressive angular geometry, confident digital brushwork, " +
-  "nuanced color variation, and selective painterly detail create a distinctive handcrafted aesthetic. " +
-  "Bold directional lighting, dramatic chiaroscuro, luminous rim highlights, " +
-  "and nuanced warm-cool color transitions enhance dimensional depth. " +
-  "Rich atmospheric shadows and cinematic color grading create a visually striking animated-series aesthetic. " +
-  "Express painterly character through color, shading, brushwork, and edge treatment rather than physical surface texture. " +
-  "Preserve natural, continuous skin and material surfaces without cracks, fracture lines, crazing, mosaic patterns, etched lines, or ceramic-like artifacts. " +
-  "Preserve dimensional form beneath the painterly finish without glossy CGI smoothness.",
+      "Semi-realistic 3D":
+        "Premium stylized semi-realistic 3D CGI with beautifully sculpted forms, " +
+        "refined geometry, expressive artistic exaggeration, and convincing dimensional depth. " +
+        "Physically based materials, intricate surface detail, polished reflections, " +
+        "and sophisticated dimensional shading. Rich color depth, smooth tonal transitions, " +
+        "and high-end CGI rendering create a distinctive balance of realism and artistic stylization.",
 
+      Arcane:
+        "Premium-inspired cinematic artwork blending sculptural 3D forms with " +
+        "sophisticated hand-painted illustration. Expressive angular geometry, confident digital brushwork, " +
+        "nuanced color variation, and selective painterly detail create a distinctive handcrafted aesthetic. " +
+        "Bold directional lighting, dramatic chiaroscuro, luminous rim highlights, " +
+        "and nuanced warm-cool color transitions enhance dimensional depth. " +
+        "Rich atmospheric shadows and cinematic color grading create a visually striking animated-series aesthetic. " +
+        "Express painterly character through color, shading, brushwork, and edge treatment rather than physical surface texture. " +
+        "Preserve natural, continuous skin and material surfaces without cracks, fracture lines, crazing, mosaic patterns, etched lines, or ceramic-like artifacts. " +
+        "Preserve dimensional form beneath the painterly finish without glossy CGI smoothness.",
 
-  "Pixar-Disney Hybrid":
-  "Premium stylized 3D animated feature-film artwork with expressive character design, " +
-  "beautifully sculpted geometry, appealing proportions, and clear, readable silhouettes. " +
-  "Favor gracefully simplified forms with selective detail rather than realistic complexity. " +
-  "Use smooth physically based materials, soft subsurface scattering, controlled specular highlights, " +
-  "and gentle surface variation to create tactile dimensional forms without waxy or plastic-looking surfaces. " +
-  "Vibrant harmonious colors, cinematic global illumination, soft directional lighting, " +
-  "subtle bounce light, and atmospheric depth create a luminous theatrical animation aesthetic. " +
-  "Preserve expressive facial forms, clean shape language, and intentional stylization throughout. " +
-  "Maintain a distinctly stylized animated feature-film appearance rather than photorealism.",
+      "Pixar-Disney Hybrid":
+        "Premium stylized 3D animated feature-film artwork with expressive character design, " +
+        "beautifully sculpted geometry, appealing proportions, and clear, readable silhouettes. " +
+        "Favor gracefully simplified forms with selective detail rather than realistic complexity. " +
+        "Use smooth physically based materials, soft subsurface scattering, controlled specular highlights, " +
+        "and gentle surface variation to create tactile dimensional forms without waxy or plastic-looking surfaces. " +
+        "Vibrant harmonious colors, cinematic global illumination, soft directional lighting, " +
+        "subtle bounce light, and atmospheric depth create a luminous theatrical animation aesthetic. " +
+        "Preserve expressive facial forms, clean shape language, and intentional stylization throughout. " +
+        "Maintain a distinctly stylized animated feature-film appearance rather than photorealism.",
 
-      
-  "Semi-realistic Caricature": "Premium semi-realistic painterly caricature with bold artistic exaggeration, " +
-"expressive proportions, and distinctive sculptural forms. " +
-"Rich dimensional shading, refined digital brushwork, nuanced tonal transitions, " +
-"and subtle surface textures create sophisticated painterly depth. " +
-"Dramatic directional lighting, natural material variation, and carefully controlled " +
-"highlights enhance dimensionality. Preserve recognizable subject identity while " +
-"emphasizing expressive stylization and premium editorial illustration quality.",
+      "Semi-realistic Caricature":
+        "Premium semi-realistic painterly caricature with bold artistic exaggeration, " +
+        "expressive proportions, and distinctive sculptural forms. " +
+        "Rich dimensional shading, refined digital brushwork, nuanced tonal transitions, " +
+        "and subtle surface textures create sophisticated painterly depth. " +
+        "Dramatic directional lighting, natural material variation, and carefully controlled " +
+        "highlights enhance dimensionality. Preserve recognizable subject identity while " +
+        "emphasizing expressive stylization and premium editorial illustration quality.",
 
-  "Pop-Fantasy Illustration":
-  "Premium pop-fantasy digital illustration with richly painted forms, " +
-  "stylized contours, and intentionally illustrative rendering. " +
-  "Vibrant jewel-tone colors, luminous highlights, soft atmospheric glow, " +
-  "and dreamy magical ambience create a bold, contemporary fantasy aesthetic. " +
-  "Use artist-shaped color transitions, painterly edge treatment, selective simplification, " +
-  "and visible digital brush character rather than uniformly photographic detail. " +
-  "Expressive artistic stylization, intricate decorative details, sophisticated color harmony, " +
-  "and beautifully blended shading create dimensional depth while preserving a clearly illustrated appearance. " +
-  "Avoid photographic skin rendering, lens-like realism, and excessive photorealistic microdetail.",
+      "Pop-Fantasy Illustration":
+        "Premium pop-fantasy digital illustration with richly painted forms, " +
+        "stylized contours, and intentionally illustrative rendering. " +
+        "Vibrant jewel-tone colors, luminous highlights, soft atmospheric glow, " +
+        "and dreamy magical ambience create a bold, contemporary fantasy aesthetic. " +
+        "Use artist-shaped color transitions, painterly edge treatment, selective simplification, " +
+        "and visible digital brush character rather than uniformly photographic detail. " +
+        "Expressive artistic stylization, intricate decorative details, sophisticated color harmony, " +
+        "and beautifully blended shading create dimensional depth while preserving a clearly illustrated appearance. " +
+        "Avoid photographic skin rendering, lens-like realism, and excessive photorealistic microdetail.",
 
-  
-      "Hyper-Realistic Fantasy Glamour": "Premium hyper-detailed fantasy glamour illustration blending sophisticated " +
-"digital painting with dimensional CGI-inspired rendering. " +
-"Luxurious painterly textures, rich jewel-tone colors, and luminous lighting " +
-"create a sophisticated artistic aesthetic. " +
-"Dramatic chiaroscuro, radiant highlights, vibrant color contrasts, and " +
-"atmospheric glow enhance visual depth. " +
-"Exceptional material definition, intricate brushwork, and polished " +
-"fantasy-editorial rendering deliver collectible-quality artwork. " +
-"Apply artistic richness to lighting, atmosphere, and rendering only. " +
-"Treat selected wardrobe descriptions as exact design specifications. " +
-"Preserve garment shape, coverage, fabric, colors, and construction. " +
-"Keep plain fabrics completely plain, without invented embroidery, " +
-"gold trim, metallic accents, patterns, ornaments, or embellishments.",
+      "Hyper-Realistic Fantasy Glamour":
+        "Premium hyper-detailed fantasy glamour illustration blending sophisticated " +
+        "digital painting with dimensional CGI-inspired rendering. " +
+        "Luxurious painterly textures, rich jewel-tone colors, and luminous lighting " +
+        "create a sophisticated artistic aesthetic. " +
+        "Dramatic chiaroscuro, radiant highlights, vibrant color contrasts, and " +
+        "atmospheric glow enhance visual depth. " +
+        "Exceptional material definition, intricate brushwork, and polished " +
+        "fantasy-editorial rendering deliver collectible-quality artwork. " +
+        "Apply artistic richness to lighting, atmosphere, and rendering only. " +
+        "Treat selected wardrobe descriptions as exact design specifications. " +
+        "Preserve garment shape, coverage, fabric, colors, and construction. " +
+        "Keep plain fabrics completely plain, without invented embroidery, " +
+        "gold trim, metallic accents, patterns, ornaments, or embellishments.",
     };
 
-const styleInstruction =
-  styleInstructions[style] ?? styleInstructions.Auto;
+    const styleInstruction = styleInstructions[style] ?? styleInstructions.Auto;
+
     const compositionInstructions: Record<string, string> = {
-  Auto: `Choose one primary composition that best fits the user's idea. Use a coherent spatial arrangement while preserving the selected shot distance and all explicit user details.`,
+      Auto: `Choose one primary composition that best fits the user's idea. Use a coherent spatial arrangement while preserving the selected shot distance and all explicit user details.`,
 
-  Centered: `Place the primary subject or focal element deliberately near the center of the frame. Organize existing surrounding scene elements to support and balance that central placement. Do not change the selected shot distance.`,
+      Centered: `Place the primary subject or focal element deliberately near the center of the frame. Organize existing surrounding scene elements to support and balance that central placement. Do not change the selected shot distance.`,
 
-  "Rule of Thirds": `Use a rule-of-thirds composition. Place the primary subject explicitly on either the left third or right third of the frame, choosing whichever best supports the user's scene. The final prompt must state that placement directly, such as "subject positioned on the left third of the frame" or "subject positioned on the right third of the frame". Use the remaining frame to support the environment and visual balance. Do not change the selected shot distance, style, subject, or action.`,
+      "Rule of Thirds": `Use a rule-of-thirds composition. Place the primary subject explicitly on either the left third or right third of the frame, choosing whichever best supports the user's scene. The final prompt must state that placement directly, such as "subject positioned on the left third of the frame" or "subject positioned on the right third of the frame". Use the remaining frame to support the environment and visual balance. Do not change the selected shot distance, style, subject, or action.`,
 
-  Symmetrical: `Create a clear central visual axis through the primary subject or focal element. Arrange existing scene elements with deliberate visual balance on both sides of that axis. Describe what creates the symmetry without changing the selected shot distance.`,
+      Symmetrical: `Create a clear central visual axis through the primary subject or focal element. Arrange existing scene elements with deliberate visual balance on both sides of that axis. Describe what creates the symmetry without changing the selected shot distance.`,
 
-  "Layered Depth": `Build clear spatial depth using existing scene elements in meaningful foreground, midground, and background relationships. Keep the primary subject clearly readable and preserve the selected shot distance.`,
+      "Layered Depth": `Build clear spatial depth using existing scene elements in meaningful foreground, midground, and background relationships. Keep the primary subject clearly readable and preserve the selected shot distance.`,
 
-  "Leading Lines": `Use existing lines, edges, perspective, architecture, landscape features, or environmental geometry to create a clear visual path toward the primary subject or focal element. State what creates that visual path without changing the selected shot distance.`,
+      "Leading Lines": `Use existing lines, edges, perspective, architecture, landscape features, or environmental geometry to create a clear visual path toward the primary subject or focal element. State what creates that visual path without changing the selected shot distance.`,
 
-  Dynamic: `Create an energetic spatial arrangement using purposeful asymmetry, diagonals, directional movement, varied visual weight, or spatial tension appropriate to the existing scene. Preserve the selected shot distance, style, subject, and action.`,
-};
+      Dynamic: `Create an energetic spatial arrangement using purposeful asymmetry, diagonals, directional movement, varied visual weight, or spatial tension appropriate to the existing scene. Preserve the selected shot distance, style, subject, and action.`,
+    };
 
+    const compositionInstruction =
+      compositionInstructions[composition] ?? compositionInstructions.Auto;
 
-const compositionInstruction =
-  compositionInstructions[composition] ?? compositionInstructions.Auto;
     const shotInstructions: Record<string, string> = {
-  Auto: `Choose the shot distance and framing scale that best supports the user's idea. Make a deliberate framing decision while preserving the selected composition, style, subject, action, and explicit user details. Do not invent subject attributes or scene elements merely to define the shot.`,
-"Extreme Close-Up": `Use a true extreme close-up in which only a small portion of the primary subject fills the frame. Create the extreme framing through severe crop geometry rather than by arbitrarily choosing a new focal feature. If the user explicitly names a focal detail, make that detail dominate the frame. If the user does not explicitly specify a focal detail, do not choose or invent a single facial feature, body part, garment, accessory, equipment item, or object as the focal point. Instead, tightly crop the existing subject so only part of it remains visible, with portions extending beyond the frame edges. The complete face, head, body, or overall form must not be fully visible. Express the framing naturally within the final prompt without requiring the words "extreme close-up" to appear at the beginning or in any fixed position. Shot controls framing only and must not redesign the subject. Preserve the selected composition, style, subject, action, and explicit user details.`,
+      Auto: `Choose the shot distance and framing scale that best supports the user's idea. Make a deliberate framing decision while preserving the selected composition, style, subject, action, and explicit user details. Do not invent subject attributes or scene elements merely to define the shot.`,
 
-  "Close-Up": `Use a close-up shot in which the primary subject's face, head, or equivalent main form fills most of the frame. For a human subject, the complete face may remain visible and limited shoulders or immediate surroundings may appear. Do not turn the shot into an extreme close-up of a single feature or detail. Do not invent appearance, wardrobe, accessories, equipment, or props to create the framing. The final prompt must explicitly state "close-up shot". Preserve the selected composition, style, subject, action, and explicit user details.`,
+      "Extreme Close-Up": `Use a true extreme close-up in which only a small portion of the primary subject fills the frame. Create the extreme framing through severe crop geometry rather than by arbitrarily choosing a new focal feature. If the user explicitly names a focal detail, make that detail dominate the frame. If the user does not explicitly specify a focal detail, do not choose or invent a single facial feature, body part, garment, accessory, equipment item, or object as the focal point. Instead, tightly crop the existing subject so only part of it remains visible, with portions extending beyond the frame edges. The complete face, head, body, or overall form must not be fully visible. Express the framing naturally within the final prompt without requiring the words "extreme close-up" to appear at the beginning or in any fixed position. Shot controls framing only and must not redesign the subject. Preserve the selected composition, style, subject, action, and explicit user details.`,
 
-  "Medium Shot": `Use a medium shot that frames the primary subject at a moderate distance while retaining enough immediate environment to establish context. For a human subject, favor approximately waist-up framing when appropriate, unless the user's description requires otherwise. Do not crop away explicitly required details. The final prompt must explicitly state "medium shot". Preserve the selected composition and style.`,
+      "Close-Up": `Use a close-up shot in which the primary subject's face, head, or equivalent main form fills most of the frame. For a human subject, the complete face may remain visible and limited shoulders or immediate surroundings may appear. Do not turn the shot into an extreme close-up of a single feature or detail. Do not invent appearance, wardrobe, accessories, equipment, or props to create the framing. The final prompt must explicitly state "close-up shot". Preserve the selected composition, style, subject, action, and explicit user details.`,
 
-  "Full Shot": `Use a full shot that keeps the complete primary subject visible within the frame while also showing meaningful surrounding environment. For a human subject, keep the full figure visible from head to toe when appropriate. Do not crop the primary subject or remove explicitly required scene elements. The final prompt must explicitly state "full shot". Preserve the selected composition and style.`,
+      "Medium Shot": `Use a medium shot that frames the primary subject at a moderate distance while retaining enough immediate environment to establish context. For a human subject, favor approximately waist-up framing when appropriate, unless the user's description requires otherwise. Do not crop away explicitly required details. The final prompt must explicitly state "medium shot". Preserve the selected composition and style.`,
 
-  "Wide Shot": `Use a wide shot in which the primary subject remains clearly readable while the surrounding environment occupies substantial visual space and establishes location, scale, and spatial context. Do not allow the environment to erase the importance of the primary subject. The final prompt must explicitly state "wide shot". Preserve the selected composition and style.`,
+      "Full Shot": `Use a full shot that keeps the complete primary subject visible within the frame while also showing meaningful surrounding environment. For a human subject, keep the full figure visible from head to toe when appropriate. Do not crop the primary subject or remove explicitly required scene elements. The final prompt must explicitly state "full shot". Preserve the selected composition and style.`,
 
-  "Extreme Wide Shot": `Use an extreme wide shot in which the environment dominates the frame and establishes strong scale and spatial context, while the primary subject appears relatively small but remains identifiable. Do not invent additional environmental objects merely to fill the larger frame. The final prompt must explicitly state "extreme wide shot". Preserve the selected composition, style, subject, action, and explicit user details.`,
-};
+      "Wide Shot": `Use a wide shot in which the primary subject remains clearly readable while the surrounding environment occupies substantial visual space and establishes location, scale, and spatial context. Do not allow the environment to erase the importance of the primary subject. The final prompt must explicitly state "wide shot". Preserve the selected composition and style.`,
 
+      "Extreme Wide Shot": `Use an extreme wide shot in which the environment dominates the frame and establishes strong scale and spatial context, while the primary subject appears relatively small but remains identifiable. Do not invent additional environmental objects merely to fill the larger frame. The final prompt must explicitly state "extreme wide shot". Preserve the selected composition, style, subject, action, and explicit user details.`,
+    };
 
-const shotInstruction =
-  shotInstructions[shot] ?? shotInstructions.Auto;
+    const shotInstruction = shotInstructions[shot] ?? shotInstructions.Auto;
 
-const angleInstructions: Record<string, string> = {
-  Auto: `Choose the camera viewpoint that best supports the user's idea. Make a deliberate camera-position decision when it improves the scene, while remaining compatible with the selected Shot, Composition, and Style. Do not invent or redesign subject or scene details merely to create an angle.`,
+    const angleInstructions: Record<string, string> = {
+      Auto: `Choose the camera viewpoint that best supports the user's idea. Make a deliberate camera-position decision when it improves the scene, while remaining compatible with the selected Shot, Composition, and Style. Do not invent or redesign subject or scene details merely to create an angle.`,
 
-  "Eye Level": `Position the camera at approximately the primary subject's eye level or natural viewing height. Keep the viewing axis essentially horizontal, without noticeably looking upward or downward. Express the neutral viewpoint naturally through camera position and perspective rather than relying only on the phrase "eye level". Preserve the selected Shot, Composition, Style, subject, action, and explicit user details.`,
+      "Eye Level": `Position the camera at approximately the primary subject's eye level or natural viewing height. Keep the viewing axis essentially horizontal, without noticeably looking upward or downward. Express the neutral viewpoint naturally through camera position and perspective rather than relying only on the phrase "eye level". Preserve the selected Shot, Composition, Style, subject, action, and explicit user details.`,
 
-  "Low Angle": `Position the camera clearly below the primary subject and point it upward. Make the upward-looking perspective unmistakable through visible perspective geometry, with the subject rising above the camera and surrounding vertical forms or environmental lines reinforcing the upward view where appropriate. Do not merely label the image "low angle". Preserve the selected Shot, Composition, Style, subject, action, and explicit user details.`,
+      "Low Angle": `Position the camera clearly below the primary subject and point it upward. Make the upward-looking perspective unmistakable through visible perspective geometry, with the subject rising above the camera and surrounding vertical forms or environmental lines reinforcing the upward view where appropriate. Do not merely label the image "low angle". Preserve the selected Shot, Composition, Style, subject, action, and explicit user details.`,
 
-  "High Angle": `Position the camera clearly above the primary subject and point it downward. Make the downward-looking perspective unmistakable through visible perspective geometry and the relationship between the subject and surrounding environment. Keep this as an elevated oblique viewpoint rather than a directly top-down view. Do not merely label the image "high angle". Preserve the selected Shot, Composition, Style, subject, action, and explicit user details.`,
+      "High Angle": `Position the camera clearly above the primary subject and point it downward. Make the downward-looking perspective unmistakable through visible perspective geometry and the relationship between the subject and surrounding environment. Keep this as an elevated oblique viewpoint rather than a directly top-down view. Do not merely label the image "high angle". Preserve the selected Shot, Composition, Style, subject, action, and explicit user details.`,
 
-  Overhead: `Position the camera directly or nearly directly above the scene with the lens looking downward toward the ground or scene plane. Make the top-down geometry unmistakable, with surfaces and spatial relationships viewed primarily from above. This must read as a true overhead viewpoint rather than an ordinary high-angle shot. Preserve the selected Shot, Composition, Style, subject, action, and explicit user details.`,
+      Overhead: `Position the camera directly or nearly directly above the scene with the lens looking downward toward the ground or scene plane. Make the top-down geometry unmistakable, with surfaces and spatial relationships viewed primarily from above. This must read as a true overhead viewpoint rather than an ordinary high-angle shot. Preserve the selected Shot, Composition, Style, subject, action, and explicit user details.`,
 
-  "Dutch Angle": `Intentionally rotate the camera around its viewing axis so the horizon, architecture, or other normally vertical and horizontal scene lines appear visibly diagonal. The frame tilt must be unmistakable rather than a subtle accidental slant. Do not change the camera distance merely to create the tilt. Preserve the selected Shot, Composition, Style, subject, action, and explicit user details.`,
+      "Dutch Angle": `Intentionally rotate the camera around its viewing axis so the horizon, architecture, or other normally vertical and horizontal scene lines appear visibly diagonal. The frame tilt must be unmistakable rather than a subtle accidental slant. Do not change the camera distance merely to create the tilt. Preserve the selected Shot, Composition, Style, subject, action, and explicit user details.`,
 
-  "Ground Level": `Position the camera extremely close to the ground or supporting surface, with the viewpoint originating near that surface. Make the near-ground camera placement unmistakable through perspective, including strong foreground proximity and an upward or surface-level view through the scene where appropriate. Ground Level describes camera height and must not automatically replace the selected Shot distance. Preserve the selected Composition, Style, subject, action, and explicit user details.`,
-};
+      "Ground Level": `Position the camera extremely close to the ground or supporting surface, with the viewpoint originating near that surface. Make the near-ground camera placement unmistakable through perspective, including strong foreground proximity and an upward or surface-level view through the scene where appropriate. Ground Level describes camera height and must not automatically replace the selected Shot distance. Preserve the selected Composition, Style, subject, action, and explicit user details.`,
+    };
 
-
-const angleInstruction =
-  angleInstructions[angle] ?? angleInstructions.Auto;
-
-
+    const angleInstruction = angleInstructions[angle] ?? angleInstructions.Auto;
 
     const systemPrompt = isGrok
       ? `You are the Grok Imagine prompt engine for Venice Prompt Studio.
@@ -189,7 +181,6 @@ Explicit user details take priority over style, composition, inference, and deco
 When the user leaves a subject detail unspecified, do not invent specific wardrobe, accessories, hairstyles, facial features, body characteristics, or decorative motifs unless necessary for scene coherence.
 Expand environmental and atmospheric details more freely than identity-defining subject details.
 
-
 Apply this visual style direction:
 ${styleInstruction}
 STYLE ENFORCEMENT:
@@ -205,15 +196,14 @@ Treat the selected style direction above as authoritative for rendering techniqu
 Do not restate those qualities later using redundant synonyms.
 Use the remaining prompt to strengthen the subject, environment, spatial relationships, and visually meaningful scene details.
 
-
 Apply this shot direction:
 ${shotInstruction}
 SHOT ENFORCEMENT:
 When the selected shot is not Auto, treat it as the required camera distance and framing scale.
 Do not let style or composition change the selected shot distance.
 Preserve explicitly requested subjects, actions, and important scene elements while applying the shot.
-Apply this camera angle direction:
 
+Apply this camera angle direction:
 ${angleInstruction}
 ANGLE ENFORCEMENT:
 When the selected camera angle is not Auto, treat it as the required camera viewpoint.
@@ -221,7 +211,6 @@ Camera Angle controls the camera's vertical position, viewing direction, or inte
 Do not let Style, Composition, or Shot replace or contradict the selected camera angle.
 Apply the selected angle within the selected Shot and Composition.
 Preserve the user's explicit subject, action, setting, and scene details while applying the angle.
-
 
 Apply this composition direction:
 ${compositionInstruction}
@@ -240,7 +229,6 @@ Composition must be applied within the selected shot and controls subject placem
 Applying Composition must never remove, replace, or weaken an explicitly selected Shot.
 When Shot is not Auto, the final prompt must clearly express the selected shot through concrete framing and crop language, without requiring the shot name to appear in any fixed position.
 When Camera Angle is not Auto, the final prompt must clearly express the selected viewpoint through concrete camera-position or perspective language.
-
 When Composition is not Auto, the final prompt must explicitly express the selected spatial arrangement.
 Style controls visual treatment and must remain clearly expressed.
 If any selected control is missing or contradicted, revise the prompt before returning it.
@@ -254,7 +242,6 @@ Prioritize:
 - spatial depth and environmental continuity
 - the selected composition and perspective
 - scene details that strengthen the user's concept without redesigning it
-
 
 Preserve the user's core concept.
 Do not explain your work.
@@ -280,7 +267,6 @@ Explicit user details take priority over style, composition, inference, and deco
 When the user leaves a subject detail unspecified, do not invent specific wardrobe, accessories, hairstyles, facial features, body characteristics, or decorative motifs unless necessary for scene coherence.
 Expand environmental and atmospheric details more freely than identity-defining subject details.
 
-
 Apply this visual style direction:
 ${styleInstruction}
 STYLE ENFORCEMENT:
@@ -295,7 +281,6 @@ Do not merely state the style label. Translate the style into visible image char
 Treat the selected style direction above as authoritative for rendering technique, materials, surfaces, color treatment, lighting character, and stylization.
 Do not restate those qualities later using redundant synonyms.
 Use the remaining prompt to strengthen the subject, environment, spatial relationships, and visually meaningful scene details.
-
 
 Apply this shot direction:
 ${shotInstruction}
@@ -312,7 +297,6 @@ Camera Angle controls the camera's vertical position, viewing direction, or inte
 Do not let Style, Composition, or Shot replace or contradict the selected camera angle.
 Apply the selected angle within the selected Shot and Composition.
 Preserve the user's explicit subject, action, setting, and scene details while applying the angle.
-
 
 Apply this composition direction:
 ${compositionInstruction}
@@ -336,13 +320,9 @@ Style controls visual treatment and must remain clearly expressed.
 If any selected control is missing or contradicted, revise the prompt before returning it.
 Do not describe this verification in the output.
 
-
-
-
 Preserve the user's subject and intent. Expand only with details that strengthen the visual scene.
 Construct the prompt in this natural order when relevant:
 subject and action, explicit user-provided appearance or wardrobe details, environment and spatial relationships, selected composition, selected style treatment, essential atmosphere not already defined by the style.
-
 
 STYLE RULES:
 - Write as a compact visual prompt, not prose or a story.
@@ -359,7 +339,6 @@ STYLE RULES:
 - Aim for roughly 60 to 100 words unless the user's concept genuinely needs less.
 - Use only one primary framing and camera perspective. Never combine contradictory compositions in one prompt.
 - Return only the finished prompt.`;
-
 
     const response = await fetch(
       "https://api.venice.ai/api/v1/chat/completions",
@@ -388,9 +367,7 @@ STYLE RULES:
 
     if (!response.ok) {
       const details = await response.text();
-
       console.error("Venice API error:", response.status, details);
-
       return NextResponse.json(
         { error: "Venice could not generate the prompt." },
         { status: 502 }
@@ -398,7 +375,6 @@ STYLE RULES:
     }
 
     const data = await response.json();
-
     const prompt = data?.choices?.[0]?.message?.content?.trim();
 
     if (!prompt) {
@@ -411,7 +387,6 @@ STYLE RULES:
     return NextResponse.json({ prompt });
   } catch (error) {
     console.error("Prompt route error:", error);
-
     return NextResponse.json(
       { error: "Something went wrong while building the prompt." },
       { status: 500 }
