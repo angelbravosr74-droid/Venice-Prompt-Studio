@@ -144,20 +144,25 @@ export async function POST(request: Request) {
     const angleInstructions: Record<string, string> = {
       Auto: `Choose the camera viewpoint that best supports the user's idea. Make a deliberate camera-position decision when it improves the scene, while remaining compatible with the selected Shot, Composition, and Style. Do not invent or redesign subject or scene details merely to create an angle.`,
 
-      "Eye Level": `Position the camera at approximately the primary subject's eye level or natural viewing height. Keep the viewing axis essentially horizontal, without noticeably looking upward or downward. Express the neutral viewpoint naturally through camera position and perspective rather than relying only on the phrase "eye level". Preserve the selected Shot, Composition, Style, subject, action, and explicit user details.`,
+      "Eye Level": `EYE-LEVEL VIEWPOINT: Camera positioned level with the subject's eyes on a horizontal, level viewing axis with no upward or downward tilt. Keep the horizontal horizon/eye-line alignment clear while preserving the selected Shot, Composition, Style, subject, action, and explicit user details.`,
 
-      "Low Angle": `Position the camera clearly below the primary subject and point it upward. Make the upward-looking perspective unmistakable through visible perspective geometry, with the subject rising above the camera and surrounding vertical forms or environmental lines reinforcing the upward view where appropriate. Do not merely label the image "low angle". Preserve the selected Shot, Composition, Style, subject, action, and explicit user details.`,
+      "Low Angle": `LOW-ANGLE VIEWPOINT: Camera placed low and angled upward toward the subject, creating an upward-looking perspective with vertical convergence or rising background lines where present. Do not merely write the words "low angle"—describe the upward viewing perspective and spatial relationship clearly while preserving the selected Shot, Composition, Style, subject, action, and explicit user details.`,
 
-      "High Angle": `Position the camera clearly above the primary subject and point it downward. Make the downward-looking perspective unmistakable through visible perspective geometry and the relationship between the subject and surrounding environment. Keep this as an elevated oblique viewpoint rather than a directly top-down view. Do not merely label the image "high angle". Preserve the selected Shot, Composition, Style, subject, action, and explicit user details.`,
+      "High Angle": `HIGH-ANGLE VIEWPOINT: Camera placed above the subject and angled downward at an oblique tilt, showing downward perspective and top/upper surfaces of the subject or immediate surroundings without becoming a 90-degree top-down overhead shot. Describe the downward-looking perspective clearly while preserving the selected Shot, Composition, Style, subject, action, and explicit user details.`,
 
-      Overhead: `Position the camera directly or nearly directly above the scene with the lens looking downward toward the ground or scene plane. Make the top-down geometry unmistakable, with surfaces and spatial relationships viewed primarily from above. This must read as a true overhead viewpoint rather than an ordinary high-angle shot. Preserve the selected Shot, Composition, Style, subject, action, and explicit user details.`,
+      Overhead: `OVERHEAD TOP-DOWN VIEWPOINT: Camera positioned directly or nearly directly above the scene pointing straight down toward the ground plane, with top-down spatial layout and downward viewing geometry clearly expressed. Keep it distinct from an oblique high angle while preserving the selected Shot, Composition, Style, subject, action, and explicit user details.`,
 
-      "Dutch Angle": `Intentionally rotate the camera around its viewing axis so the horizon, architecture, or other normally vertical and horizontal scene lines appear visibly diagonal. The frame tilt must be unmistakable rather than a subtle accidental slant. Do not change the camera distance merely to create the tilt. Preserve the selected Shot, Composition, Style, subject, action, and explicit user details.`,
+      "Dutch Angle": `DUTCH ANGLE (TILTED FRAME): Camera rolled around its lens axis so the frame and horizontal/vertical lines slant diagonally. Make the diagonal frame tilt clearly visible without changing camera distance or inventing new objects, while preserving the selected Shot, Composition, Style, subject, action, and explicit user details.`,
 
-      "Ground Level": `Position the camera extremely close to the ground or supporting surface, with the viewpoint originating near that surface. Make the near-ground camera placement unmistakable through perspective, including strong foreground proximity and an upward or surface-level view through the scene where appropriate. Ground Level describes camera height and must not automatically replace the selected Shot distance. Preserve the selected Composition, Style, subject, action, and explicit user details.`,
+      "Ground Level": `GROUND-LEVEL VIEWPOINT: Camera positioned very low right near the ground or floor surface, emphasizing near-ground perspective and surface proximity while keeping the selected Shot distance and preserving the selected Composition, Style, subject, action, and explicit user details.`,
     };
 
     const angleInstruction = angleInstructions[angle] ?? angleInstructions.Auto;
+
+    const sharedAngleRules = `CAMERA ANGLE & FRAMING INTEGRATION:
+When Camera Angle is not Auto, the selected camera angle is mandatory and must appear explicitly in the generated prompt using clear perspective and viewpoint language (not just a bare label).
+Even when Shot is Close-Up or Extreme Close-Up, keep the selected camera angle active through head/camera alignment, jawline/brow or horizon tilt, and visible background perspective cues without breaking the selected shot distance.
+Never drop or replace a non-Auto Camera Angle with a different angle.`;
 
     const systemPrompt = isGrok
       ? `You are the Grok Imagine prompt engine for Venice Prompt Studio.
@@ -211,6 +216,7 @@ Camera Angle controls the camera's vertical position, viewing direction, or inte
 Do not let Style, Composition, or Shot replace or contradict the selected camera angle.
 Apply the selected angle within the selected Shot and Composition.
 Preserve the user's explicit subject, action, setting, and scene details while applying the angle.
+${sharedAngleRules}
 
 Apply this composition direction:
 ${compositionInstruction}
@@ -255,7 +261,7 @@ Keep the final prompt compact and information-dense.
 Prefer concise visual phrases over explanatory sentences.
 Remove redundant adjectives and repeated style cues.
 Mention each important visual characteristic once.
-Prioritize the user's explicit subject and details, relevant action, environment, spatial relationships, selected composition, and scene details that strengthen the user's concept without redesigning it.
+Prioritize the user's explicit subject and details, relevant action, environment, spatial relationships, selected camera angle and composition, and scene details that strengthen the user's concept without redesigning it.
 
 Avoid narrative explanation, filler, and unnecessary interpretation.
 Aim for one tight prompt with only details that materially affect the image.
@@ -297,6 +303,7 @@ Camera Angle controls the camera's vertical position, viewing direction, or inte
 Do not let Style, Composition, or Shot replace or contradict the selected camera angle.
 Apply the selected angle within the selected Shot and Composition.
 Preserve the user's explicit subject, action, setting, and scene details while applying the angle.
+${sharedAngleRules}
 
 Apply this composition direction:
 ${compositionInstruction}
@@ -322,7 +329,7 @@ Do not describe this verification in the output.
 
 Preserve the user's subject and intent. Expand only with details that strengthen the visual scene.
 Construct the prompt in this natural order when relevant:
-subject and action, explicit user-provided appearance or wardrobe details, environment and spatial relationships, selected composition, selected style treatment, essential atmosphere not already defined by the style.
+subject and action, explicit user-provided appearance or wardrobe details, environment and spatial relationships, selected camera angle and composition, selected style treatment, essential atmosphere not already defined by the style.
 
 STYLE RULES:
 - Write as a compact visual prompt, not prose or a story.
@@ -337,7 +344,7 @@ STYLE RULES:
 - Do not add headings, bullet points, quotation marks, commentary, or explanations.
 - Do not mention Chroma or Venice Prompt Studio in the output.
 - Aim for roughly 60 to 100 words unless the user's concept genuinely needs less.
-- Use only one primary framing and camera perspective. Never combine contradictory compositions in one prompt.
+- Keep the selected camera angle and shot framing consistent rather than dropping either one.
 - Return only the finished prompt.`;
 
     const response = await fetch(
