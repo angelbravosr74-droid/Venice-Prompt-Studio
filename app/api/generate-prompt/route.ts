@@ -2,7 +2,8 @@ import { NextResponse } from "next/server";
 
 export async function POST(request: Request) {
   try {
-    const { idea, model, style, composition, shot, angle } = await request.json();
+    const { idea, model, style, composition, shot, angle, expression } =
+      await request.json();
 
     if (!idea || typeof idea !== "string") {
       return NextResponse.json(
@@ -159,10 +160,36 @@ export async function POST(request: Request) {
 
     const angleInstruction = angleInstructions[angle] ?? angleInstructions.Auto;
 
+    const expressionInstructions: Record<string, string> = {
+      Auto: `Choose a natural facial expression or emotional tone that fits the subject, action, and mood of the scene without inventing unrequested details.`,
+
+      Neutral: `NEUTRAL EXPRESSION: Relaxed unforced brow, calm steady eyes, soft even lips, relaxed jaw, composed and natural facial expression.`,
+
+      "Subtle Smile": `SUBTLE SMILE: Gentle lift at the corners of the mouth, soft relaxed cheeks, slight warmth in the eyes, understated calm smile rather than a wide grin.`,
+
+      Smirk: `CONFIDENT SMIRK: Slight asymmetric lift on one side of the mouth, poised chin, steady focused gaze, subtle knowing edge without exaggeration.`,
+
+      Serious: `SERIOUS EXPRESSION: Level or slightly drawn brow, focused intent gaze, relaxed yet firm lips and jaw, composed earnest expression.`,
+
+      Surprised: `SURPRISED EXPRESSION: Raised brows, widened eyes, slightly lifted cheeks or gently parted lips conveying sudden surprise without distorting facial structure.`,
+
+      Wistful: `WISTFUL EXPRESSION: Softly lowered or distant gaze, gentle brow relaxation, slightly parted or soft neutral lips conveying quiet longing or reflection.`,
+
+      Playful: `PLAYFUL EXPRESSION: Bright expressive eyes, lively natural smile or gentle laugh, lifted cheeks, energetic and approachable facial demeanor.`,
+    };
+
+    const expressionInstruction =
+      expressionInstructions[expression] ?? expressionInstructions.Auto;
+
     const sharedAngleRules = `CAMERA ANGLE & FRAMING INTEGRATION:
 When Camera Angle is not Auto, the selected camera angle is mandatory and must appear explicitly in the generated prompt using clear perspective and viewpoint language (not just a bare label).
 Even when Shot is Close-Up or Extreme Close-Up, keep the selected camera angle active through head/camera alignment, jawline/brow or horizon tilt, and visible background perspective cues without breaking the selected shot distance.
 Never drop or replace a non-Auto Camera Angle with a different angle.`;
+
+    const sharedExpressionRules = `EXPRESSION INTEGRATION:
+When Expression is not Auto and the scene includes a face or character, express the selected facial expression clearly through concrete facial and eye/mouth cues.
+Do not override explicit facial expressions or actions already specified by the user unless they directly conflict.
+If the framing is too distant or cropped to show facial features clearly (such as an Extreme Wide Shot or cropped back/hand detail), keep the tone natural without forcing facial features that aren't visible.`;
 
     const systemPrompt = isGrok
       ? `You are the Grok Imagine prompt engine for Venice Prompt Studio.
@@ -218,6 +245,10 @@ Apply the selected angle within the selected Shot and Composition.
 Preserve the user's explicit subject, action, setting, and scene details while applying the angle.
 ${sharedAngleRules}
 
+Apply this expression direction:
+${expressionInstruction}
+${sharedExpressionRules}
+
 Apply this composition direction:
 ${compositionInstruction}
 COMPOSITION ENFORCEMENT:
@@ -231,6 +262,7 @@ CONTROL CHECK:
 Before returning the final prompt, verify that every explicitly selected non-Auto control is visibly expressed.
 Shot has authority over camera distance and framing scale.
 Camera Angle has authority over camera viewpoint, viewing direction, and intentional tilt, and must be applied within the selected Shot and Composition.
+Expression must be applied naturally to visible facial features when Expression is not Auto.
 Composition must be applied within the selected shot and controls subject placement and spatial organization.
 Applying Composition must never remove, replace, or weaken an explicitly selected Shot.
 When Shot is not Auto, the final prompt must clearly express the selected shot through concrete framing and crop language, without requiring the shot name to appear in any fixed position.
@@ -242,7 +274,7 @@ Do not describe this verification in the output.
 
 Prioritize:
 - the user's explicitly requested subject and details
-- the subject's action or pose when relevant
+- the subject's action, pose, and expression when relevant
 - the subject's relationship to the environment
 - meaningful foreground, middle-ground, and background details
 - spatial depth and environmental continuity
@@ -261,7 +293,7 @@ Keep the final prompt compact and information-dense.
 Prefer concise visual phrases over explanatory sentences.
 Remove redundant adjectives and repeated style cues.
 Mention each important visual characteristic once.
-Prioritize the user's explicit subject and details, relevant action, environment, spatial relationships, selected camera angle and composition, and scene details that strengthen the user's concept without redesigning it.
+Prioritize the user's explicit subject and details, relevant action and expression, environment, spatial relationships, selected camera angle and composition, and scene details that strengthen the user's concept without redesigning it.
 
 Avoid narrative explanation, filler, and unnecessary interpretation.
 Aim for one tight prompt with only details that materially affect the image.
@@ -305,6 +337,10 @@ Apply the selected angle within the selected Shot and Composition.
 Preserve the user's explicit subject, action, setting, and scene details while applying the angle.
 ${sharedAngleRules}
 
+Apply this expression direction:
+${expressionInstruction}
+${sharedExpressionRules}
+
 Apply this composition direction:
 ${compositionInstruction}
 COMPOSITION ENFORCEMENT:
@@ -318,6 +354,7 @@ CONTROL CHECK:
 Before returning the final prompt, verify that every explicitly selected non-Auto control is visibly expressed.
 Shot has authority over camera distance and framing scale.
 Camera Angle has authority over camera viewpoint, viewing direction, and intentional tilt, and must be applied within the selected Shot and Composition.
+Expression must be applied naturally to visible facial features when Expression is not Auto.
 Composition must be applied within the selected shot and controls subject placement and spatial organization.
 Applying Composition must never remove, replace, or weaken an explicitly selected Shot.
 When Shot is not Auto, the final prompt must clearly express the selected shot through concrete framing and crop language, without requiring the shot name to appear in any fixed position.
