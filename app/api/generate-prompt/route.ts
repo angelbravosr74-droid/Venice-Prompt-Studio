@@ -153,7 +153,7 @@ export async function POST(request: Request) {
 
       Overhead: `OVERHEAD 90-DEGREE TOP-DOWN VIEWPOINT: Camera suspended directly above the scene pointing straight down vertically toward the ground plane (bird's-eye top-down view). Show the top of the subject's head and shoulders from directly above with the floor, ground, or surface filling the background flatly beneath them—completely distinct from an angled high shot.`,
 
-      "Dutch Angle": `PRONOUNCED DUTCH ANGLE (CANTED TILTED FRAME): Camera deliberately rolled 20 to 30 degrees on its lens axis so the entire frame tilts diagonally. Make the slanted horizon line, diagonally leaning vertical walls or background lines, and off-kilter canted framing unmistakably visible without changing shot distance.`,
+      "Dutch Angle": `PRONOUNCED DUTCH ANGLE (CANTED TILTED FRAME): Camera deliberately rolled 20 to 30 degrees on its lens axis so the frame tilts diagonally. Make the slanted horizon line, diagonally leaning vertical walls or background lines, and off-kilter canted framing unmistakably visible without changing shot distance.`,
 
       "Ground Level": `EXTREME GROUND-LEVEL VIEWPOINT: Camera lens resting virtually flush on the floor or ground surface looking forward and slightly upward across the ground plane. Emphasize immediate foreground floor/ground texture right in front of the lens with the subject rising dramatically from the ground plane.`,
     };
@@ -182,6 +182,18 @@ export async function POST(request: Request) {
       "Tongue Out": `TONGUE-OUT EXPRESSION: Playful tongue tip or tongue peeking out past slightly parted or smiling lips, lively expressive eyes, raised cheeks or teasing brow, fun-loving and expressive facial attitude.`,
 
       Mischievous: `MISCHIEVOUS EXPRESSION: Sly, cheeky, and bratty attitude with an upward or sideways glance, asymmetric grin or smirk, slightly raised or angled brow, and crinkled eye corners suggesting playful trouble or secret amusement.`,
+
+      Sultry: `SULTRY EXPRESSION: Heavy-lidded alluring gaze with relaxed upper eyelids, softly parted full lips with relaxed jaw, slightly tilted chin, languid confident poise, and smoldering eye contact.`,
+
+      Fierce: `FIERCE EXPRESSION: Narrowed intense eyes locked forward, sharply angled and knitted brows, tensed jaw and poised chin, bold commanding stare radiating strength and defiance.`,
+
+      Pouty: `POUTY EXPRESSION: Softly pushed-out lower lip with pressed or slightly turned-down mouth corners, subtly furrowed inner brows, large expressive eyes, coy or petulant facial attitude.`,
+
+      Laughing: `LAUGHING EXPRESSION: Genuine open-mouthed laugh showing upper teeth, eyes squinted into joyful crescents with pronounced outer crinkles, high lifted cheeks, and energetic radiant expression.`,
+
+      Shy: `SHY EXPRESSION: Downcast or sideways-glancing eyes peeking under lashes, soft bashful closed-lip smile, slightly tucked chin, gentle unforced brow, and tender vulnerable poise.`,
+
+      Confident: `CONFIDENT EXPRESSION: Direct steady eye contact, subtly raised chin, composed self-assured half-smile, relaxed poised brows, and calm commanding presence.`,
     };
 
     const expressionInstruction =
