@@ -177,7 +177,7 @@ export async function POST(request: Request) {
 
       Playful: `PLAYFUL EXPRESSION: Bright lively eyes with crinkled outer corners, lifted cheeks, open natural smile or light laugh showing teeth or joyful mouth curve, energetic animated facial expression.`,
 
-      Wink: `WINK EXPRESSION: One eye squeezed shut or tightly winking with crinkled crow's-feet and subtle nose-bridge or cheek crease on that side, opposite eye open and bright with an active or raised brow, paired with a grin or upbeat smiling mouth.`,
+      Wink: `WINK EXPRESSION: One eye squeezed shut or tightly winking with crinkled crow's-feet and slight nose-bridge or cheek crease on that side, opposite eye open and bright with an active or raised brow, paired with a grin or upbeat smiling mouth.`,
 
       "Tongue Out": `TONGUE-OUT EXPRESSION: Playful tongue tip or tongue peeking out past slightly parted or smiling lips, lively expressive eyes, raised cheeks or teasing brow, fun-loving and expressive facial attitude.`,
 
@@ -265,7 +265,7 @@ Use composition only to control subject placement, balance, spatial relationship
 Do not allow composition to invent or alter the subject's appearance, wardrobe, setting, or other explicit details.
 
 CONTROL CHECK:
-Before returning the final prompt, verify that every explicitly selected non-Auto control is visibly expressed.
+Before returning the final prompt, verify that every explicitly selected non-Auto control listed in Active Selections is visibly expressed in the prompt.
 Shot has authority over camera distance and framing scale.
 Camera Angle has authority over camera viewpoint, viewing direction, and intentional tilt, and must be applied within the selected Shot and Composition.
 Expression must be applied naturally to visible facial features when Expression is not Auto.
@@ -357,7 +357,7 @@ Use composition only to control subject placement, balance, spatial relationship
 Do not allow composition to invent or alter the subject's appearance, wardrobe, setting, or other explicit details.
 
 CONTROL CHECK:
-Before returning the final prompt, verify that every explicitly selected non-Auto control is visibly expressed.
+Before returning the final prompt, verify that every explicitly selected non-Auto control listed in Active Selections is visibly expressed in the prompt.
 Shot has authority over camera distance and framing scale.
 Camera Angle has authority over camera viewpoint, viewing direction, and intentional tilt, and must be applied within the selected Shot and Composition.
 Expression must be applied naturally to visible facial features when Expression is not Auto.
@@ -390,6 +390,23 @@ STYLE RULES:
 - Keep the selected camera angle and shot framing consistent rather than dropping either one.
 - Return only the finished prompt.`;
 
+    const activeSelections = [
+      style && style !== "Auto" ? `Style: ${style}` : null,
+      composition && composition !== "Auto"
+        ? `Composition: ${composition}`
+        : null,
+      shot && shot !== "Auto" ? `Shot: ${shot}` : null,
+      angle && angle !== "Auto" ? `Camera Angle: ${angle}` : null,
+      expression && expression !== "Auto"
+        ? `Expression: ${expression}`
+        : null,
+    ].filter(Boolean);
+
+    const userMessage =
+      activeSelections.length > 0
+        ? `Image Idea: ${idea.trim()}\nActive Selections (must all be included): ${activeSelections.join(" | ")}`
+        : idea.trim();
+
     const response = await fetch(
       "https://api.venice.ai/api/v1/chat/completions",
       {
@@ -407,7 +424,7 @@ STYLE RULES:
             },
             {
               role: "user",
-              content: idea.trim(),
+              content: userMessage,
             },
           ],
           temperature: 0.7,
