@@ -2,8 +2,16 @@ import { NextResponse } from "next/server";
 
 export async function POST(request: Request) {
   try {
-    const { idea, model, style, composition, shot, angle, expression } =
-      await request.json();
+    const {
+      idea,
+      model,
+      style,
+      composition,
+      shot,
+      angle,
+      expression,
+      intensity,
+    } = await request.json();
 
     if (!idea || typeof idea !== "string") {
       return NextResponse.json(
@@ -92,9 +100,9 @@ export async function POST(request: Request) {
         "digital painting with dimensional CGI-inspired rendering. " +
         "Luxurious painterly textures, rich jewel-tone colors, and luminous lighting " +
         "create a sophisticated artistic aesthetic. " +
-        "Dramatic chiaroscuro, radiant highlights, vibrant color contrasts, and " +
+        "Dramatic chiaroscuro, radiant highlights, vibrant color contrasts, and "
         "atmospheric glow enhance visual depth. " +
-        "Exceptional material definition, intricate brushwork, and polished " +
+        "Exceptional material definition, intricate brushwork, and polished "
         "fantasy-editorial rendering deliver collectible-quality artwork. " +
         "Apply artistic richness to lighting, atmosphere, and rendering only. " +
         "Treat selected wardrobe descriptions as exact design specifications. " +
@@ -199,13 +207,34 @@ export async function POST(request: Request) {
     const expressionInstruction =
       expressionInstructions[expression] ?? expressionInstructions.Auto;
 
+    const numericIntensity =
+      typeof intensity === "number" && !Number.isNaN(intensity)
+        ? Math.min(10, Math.max(1, Math.round(intensity)))
+        : 5;
+
+    const intensityTier =
+      numericIntensity <= 3
+        ? "Subtle"
+        : numericIntensity <= 7
+          ? "Balanced"
+          : "Hilarious";
+
+    const intensityInstruction =
+      expression && expression !== "Auto"
+        ? intensityTier === "Subtle"
+          ? `EXPRESSION INTENSITY (${numericIntensity}/10 — SUBTLE): Tone down and restrain the "${expression}" expression so it reads as an understated, light, subtle version (for example, a gentle chuckled laugh rather than a loud open laugh). Soften muscle tension, keep eye/brow/mouth cues delicate and restrained, and avoid over-exaggeration.`
+          : intensityTier === "Hilarious"
+            ? `EXPRESSION INTENSITY (${numericIntensity}/10 — HILARIOUS): Push the "${expression}" expression to an over-the-top, uninhibited, hilarious peak (for example, full-blown cracking-up laughter with eyes crinkled or squeezed, wide open laugh, slightly tilted/thrown-back head, and lively expressive energy). Maximize the signature facial and head/shoulder cues of "${expression}" while keeping anatomy natural.`
+            : `EXPRESSION INTENSITY (${numericIntensity}/10 — BALANCED): Render the "${expression}" expression at a natural, true-to-life middle intensity—clear and unmistakable without being understated or overly exaggerated.`
+        : "";
+
     const sharedAngleRules = `CAMERA ANGLE & FRAMING INTEGRATION:
 When Camera Angle is not Auto, the selected camera angle is mandatory and MUST be translated into concrete spatial, foreshortening, horizon, and head/camera alignment cues in the generated prompt—never just a bare label like "from high angle" or "low angle".
 Even when Shot is Close-Up or Extreme Close-Up, keep the selected camera angle unmistakable through jawline/underside-of-chin tilt (Low Angle), crown-of-head/downward-gaze perspective (High Angle), top-down head/shoulder view (Overhead), or visibly slanted diagonal framing (Dutch Angle), without breaking the selected shot distance.
 Never drop, soften, or replace a non-Auto Camera Angle with a neutral eye-level view.`;
 
     const sharedExpressionRules = `EXPRESSION INTEGRATION:
-When Expression is not Auto and the scene includes a face or character, translate the selected expression's specific eye, brow, cheek, and mouth cues directly into visible descriptive phrases in the prompt rather than relying on a bare label alone.
+When Expression is not Auto and the scene includes a face or character, translate the selected expression's specific eye, brow, cheek, and mouth cues directly into visible descriptive phrases in the prompt rather than relying on a bare label alone, scaled to the selected Expression Intensity.
 Do not override explicit facial expressions or actions already specified by the user unless they directly conflict.
 If the framing is too distant or cropped to show facial features clearly (such as an Extreme Wide Shot or cropped back/hand detail), keep the tone natural without forcing facial features that aren't visible.`;
 
@@ -265,6 +294,7 @@ ${sharedAngleRules}
 
 Apply this expression direction:
 ${expressionInstruction}
+${intensityInstruction ? `\n${intensityInstruction}` : ""}
 ${sharedExpressionRules}
 
 Apply this composition direction:
@@ -281,7 +311,7 @@ Before returning the final prompt, verify that every single detail from the user
 Never cut or drop parts of the user's Image Idea to shorten the prompt.
 Shot has authority over camera distance and framing scale.
 Camera Angle has authority over camera viewpoint, viewing direction, foreshortening, and intentional tilt, and must be expressed with concrete visual geometry cues rather than a bare label alone.
-Expression must be applied naturally to visible facial features when Expression is not Auto.
+Expression must be applied naturally to visible facial features when Expression is not Auto, matching the requested Expression Intensity level.
 Composition must be applied within the selected shot and controls subject placement and spatial organization.
 Applying Composition must never remove, replace, or weaken an explicitly selected Shot.
 When Shot is not Auto, the final prompt must clearly express the selected shot through concrete framing and crop language, without requiring the shot name to appear in any fixed position.
@@ -358,6 +388,7 @@ ${sharedAngleRules}
 
 Apply this expression direction:
 ${expressionInstruction}
+${intensityInstruction ? `\n${intensityInstruction}` : ""}
 ${sharedExpressionRules}
 
 Apply this composition direction:
@@ -374,7 +405,7 @@ Before returning the final prompt, verify that every single detail from the user
 Never cut or drop parts of the user's Image Idea to hit a short length.
 Shot has authority over camera distance and framing scale.
 Camera Angle has authority over camera viewpoint, viewing direction, foreshortening, and intentional tilt, and must be expressed with concrete visual geometry cues rather than a bare label alone.
-Expression must be applied naturally to visible facial features when Expression is not Auto.
+Expression must be applied naturally to visible facial features when Expression is not Auto, matching the requested Expression Intensity level.
 Composition must be applied within the selected shot and controls subject placement and spatial organization.
 Applying Composition must never remove, replace, or weaken an explicitly selected Shot.
 When Shot is not Auto, the final prompt must clearly express the selected shot through concrete framing and crop language, without requiring the shot name to appear in any fixed position.
@@ -411,7 +442,7 @@ STYLE RULES:
       shot && shot !== "Auto" ? `Shot: ${shot}` : null,
       angle && angle !== "Auto" ? `Camera Angle: ${angle}` : null,
       expression && expression !== "Auto"
-        ? `Expression: ${expression}`
+        ? `Expression: ${expression} (Intensity: ${numericIntensity}/10 — ${intensityTier})`
         : null,
     ].filter(Boolean);
 
