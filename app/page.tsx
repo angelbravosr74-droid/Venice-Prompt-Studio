@@ -469,6 +469,12 @@ export default function Home() {
                 "Wink",
                 "Tongue Out",
                 "Mischievous",
+                "Sultry",
+                "Fierce",
+                "Pouty",
+                "Laughing",
+                "Shy",
+                "Confident",
               ].map((name) => (
                 <button
                   key={name}
