@@ -10,9 +10,14 @@ export default function Home() {
   const [shot, setShot] = useState("Auto");
   const [angle, setAngle] = useState("Auto");
   const [expression, setExpression] = useState("Auto");
+  const [intensity, setIntensity] = useState(5);
   const [prompt, setPrompt] = useState("");
   const [loading, setLoading] = useState(false);
   const ideaLoaded = useRef(false);
+
+  const intensityTier =
+    intensity <= 3 ? "Subtle" : intensity <= 7 ? "Balanced" : "Hilarious";
+  const intensityDisabled = expression === "Auto";
 
   useEffect(() => {
     const savedIdea = localStorage.getItem("venice-prompt-studio-idea");
@@ -59,6 +64,7 @@ export default function Home() {
           shot,
           angle,
           expression,
+          intensity,
         }),
       });
 
@@ -496,6 +502,60 @@ export default function Home() {
                   {name}
                 </button>
               ))}
+            </div>
+          </div>
+
+          <div
+            style={{
+              marginTop: "24px",
+              opacity: intensityDisabled ? 0.5 : 1,
+            }}
+          >
+            <div
+              style={{
+                display: "flex",
+                justifyContent: "space-between",
+                alignItems: "center",
+                marginBottom: "10px",
+                fontWeight: 700,
+                color: "#ffffff",
+              }}
+            >
+              <span>Expression Intensity</span>
+              <span style={{ color: "#c084fc" }}>
+                {intensityDisabled
+                  ? "Auto (Select an expression)"
+                  : `${intensity}/10 — ${intensityTier}`}
+              </span>
+            </div>
+
+            <input
+              type="range"
+              min={1}
+              max={10}
+              step={1}
+              value={intensity}
+              disabled={intensityDisabled}
+              onChange={(e) => setIntensity(Number(e.target.value))}
+              style={{
+                width: "100%",
+                accentColor: "#a855f7",
+                cursor: intensityDisabled ? "not-allowed" : "pointer",
+              }}
+            />
+
+            <div
+              style={{
+                display: "flex",
+                justifyContent: "space-between",
+                fontSize: "0.85rem",
+                color: "#b8b3c2",
+                marginTop: "4px",
+              }}
+            >
+              <span>Subtle</span>
+              <span>Balanced</span>
+              <span>Hilarious</span>
             </div>
           </div>
 
