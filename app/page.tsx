@@ -16,7 +16,7 @@ export default function Home() {
   const ideaLoaded = useRef(false);
 
   const intensityTier =
-    intensity <= 3 ? "Subtle" : intensity <= 7 ? "Balanced" : "Hilarious";
+    intensity <= 3 ? "Subtle" : intensity <= 7 ? "Balanced" : "Extreme";
   const intensityDisabled = expression === "Auto";
 
   useEffect(() => {
@@ -555,7 +555,7 @@ export default function Home() {
             >
               <span>Subtle</span>
               <span>Balanced</span>
-              <span>Hilarious</span>
+              <span>Extreme</span>
             </div>
           </div>
 
