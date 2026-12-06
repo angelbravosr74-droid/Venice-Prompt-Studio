@@ -100,9 +100,9 @@ export async function POST(request: Request) {
         "digital painting with dimensional CGI-inspired rendering. " +
         "Luxurious painterly textures, rich jewel-tone colors, and luminous lighting " +
         "create a sophisticated artistic aesthetic. " +
-        "Dramatic chiaroscuro, radiant highlights, vibrant color contrasts, and "
+        "Dramatic chiaroscuro, radiant highlights, vibrant color contrasts, and " +
         "atmospheric glow enhance visual depth. " +
-        "Exceptional material definition, intricate brushwork, and polished "
+        "Exceptional material definition, intricate brushwork, and polished " +
         "fantasy-editorial rendering deliver collectible-quality artwork. " +
         "Apply artistic richness to lighting, atmosphere, and rendering only. " +
         "Treat selected wardrobe descriptions as exact design specifications. " +
