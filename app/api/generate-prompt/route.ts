@@ -217,14 +217,14 @@ export async function POST(request: Request) {
         ? "Subtle"
         : numericIntensity <= 7
           ? "Balanced"
-          : "Hilarious";
+          : "Extreme";
 
     const intensityInstruction =
       expression && expression !== "Auto"
         ? intensityTier === "Subtle"
           ? `EXPRESSION INTENSITY (${numericIntensity}/10 — SUBTLE): Tone down and restrain the "${expression}" expression so it reads as an understated, light, subtle version (for example, a gentle chuckled laugh rather than a loud open laugh). Soften muscle tension, keep eye/brow/mouth cues delicate and restrained, and avoid over-exaggeration.`
-          : intensityTier === "Hilarious"
-            ? `EXPRESSION INTENSITY (${numericIntensity}/10 — HILARIOUS): Push the "${expression}" expression to an over-the-top, uninhibited, hilarious peak (for example, full-blown cracking-up laughter with eyes crinkled or squeezed, wide open laugh, slightly tilted/thrown-back head, and lively expressive energy). Maximize the signature facial and head/shoulder cues of "${expression}" while keeping anatomy natural.`
+          : intensityTier === "Extreme"
+            ? `EXPRESSION INTENSITY (${numericIntensity}/10 — EXTREME): Push the "${expression}" expression to an over-the-top, uninhibited, extreme peak (for example, full-blown cracking-up laughter with eyes crinkled or squeezed, wide open laugh, slightly tilted/thrown-back head, and lively expressive energy). Maximize the signature facial and head/shoulder cues of "${expression}" while keeping anatomy natural.`
             : `EXPRESSION INTENSITY (${numericIntensity}/10 — BALANCED): Render the "${expression}" expression at a natural, true-to-life middle intensity—clear and unmistakable without being understated or overly exaggerated.`
         : "";
 
