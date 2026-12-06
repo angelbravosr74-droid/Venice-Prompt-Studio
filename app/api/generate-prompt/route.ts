@@ -84,6 +84,14 @@ export async function POST(request: Request) {
         "highlights enhance dimensionality. Preserve recognizable subject identity while " +
         "emphasizing expressive stylization and premium editorial illustration quality.",
 
+      "Painterly 3D Caricature":
+        "Stylized 3D caricature illustration blending smooth dimensional character sculpting with " +
+        "loose, expressive studio brushwork. Emphasize appealing caricature proportions—large, luminous, " +
+        "expressive eyes, sculpted brow arches, a delicately tapered chin, and lively, flowing hair strands—paired " +
+        "with natural, soft-shaded anatomy. Use velvety skin gradients, warm rosy cheek and nose blush, " +
+        "soft specular highlights on hair and skin, and clean, painterly canvas brushstrokes in the background " +
+        "and edges so the character pops with animated warmth and handcrafted studio charm.",
+
       "Pop-Fantasy Illustration":
         "Premium pop-fantasy digital illustration with richly painted forms, " +
         "stylized contours, and intentionally illustrative rendering. " +
