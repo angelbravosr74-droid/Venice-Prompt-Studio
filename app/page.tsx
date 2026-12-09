@@ -269,6 +269,7 @@ export default function Home() {
                 "Arcane",
                 "Pixar-Disney Hybrid",
                 "Semi-realistic Caricature",
+                "Painterly 3D Caricature",
                 "Pop-Fantasy Illustration",
                 "Hyper-Realistic Fantasy Glamour",
               ].map((name) => (
