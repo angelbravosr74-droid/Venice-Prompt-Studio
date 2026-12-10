@@ -6,6 +6,7 @@ export default function Home() {
   const [idea, setIdea] = useState("");
   const [model, setModel] = useState("Chroma");
   const [style, setStyle] = useState("Auto");
+  const [lighting, setLighting] = useState("Auto");
   const [composition, setComposition] = useState("Auto");
   const [shot, setShot] = useState("Auto");
   const [angle, setAngle] = useState("Auto");
@@ -60,6 +61,7 @@ export default function Home() {
           idea: idea.trim(),
           model,
           style,
+          lighting,
           composition,
           shot,
           angle,
@@ -285,6 +287,61 @@ export default function Home() {
                         ? "1px solid #c084fc"
                         : "1px solid #43384f",
                     background: style === name ? "#7e22ce" : "#17121f",
+                    color: "#ffffff",
+                    fontWeight: 700,
+                    cursor: "pointer",
+                  }}
+                >
+                  {name}
+                </button>
+              ))}
+            </div>
+          </div>
+
+          <div style={{ marginTop: "22px" }}>
+            <p
+              style={{
+                fontWeight: 700,
+                marginBottom: "10px",
+              }}
+            >
+              Lighting
+            </p>
+
+            <div
+              style={{
+                display: "flex",
+                gap: "10px",
+                flexWrap: "wrap",
+              }}
+            >
+              {[
+                "Auto",
+                "Natural Daylight",
+                "Golden Hour",
+                "Overcast / Diffused",
+                "Window Light",
+                "Soft Studio",
+                "Rim Light",
+                "Backlit / Sunflare",
+                "Chiaroscuro",
+                "Moody Low-Key",
+                "Neon / Cyberpunk",
+                "Volumetric God Rays",
+                "Candlelight / Warm Practical",
+              ].map((name) => (
+                <button
+                  key={name}
+                  type="button"
+                  onClick={() => setLighting(name)}
+                  style={{
+                    padding: "10px 16px",
+                    borderRadius: "999px",
+                    border:
+                      lighting === name
+                        ? "1px solid #c084fc"
+                        : "1px solid #43384f",
+                    background: lighting === name ? "#7e22ce" : "#17121f",
                     color: "#ffffff",
                     fontWeight: 700,
                     cursor: "pointer",
