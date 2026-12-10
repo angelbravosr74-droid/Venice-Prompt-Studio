@@ -6,6 +6,7 @@ export async function POST(request: Request) {
       idea,
       model,
       style,
+      lighting,
       composition,
       shot,
       angle,
@@ -121,6 +122,37 @@ export async function POST(request: Request) {
 
     const styleInstruction = styleInstructions[style] ?? styleInstructions.Auto;
 
+    const lightingInstructions: Record<string, string> = {
+      Auto: `Choose coherent illumination, light direction, shadow behavior, and color temperature that naturally support the user's scene and selected style without contradicting explicit user lighting details.`,
+
+      "Natural Daylight": `NATURAL DAYLIGHT: Crisp, balanced outdoor sunlight with clean neutral-warm color temperature, natural sky fill light, believable cast shadows, and true-to-life surface reflections.`,
+
+      "Golden Hour": `GOLDEN HOUR LIGHTING: Low-angle warm amber and honeyed sunlight streaming from near the horizon, casting long soft shadows, wrapping the subject in a warm directional glow, and igniting luminous golden edge highlights on hair and contours.`,
+
+      "Overcast / Diffused": `OVERCAST / DIFFUSED LIGHTING: Soft, even, wraparound skylight filtered through cloud cover, producing smooth shadowless tonal transitions, gentle low-contrast modeling, and clean, natural surface tones without harsh specular hotspots.`,
+
+      "Window Light": `DIRECTIONAL WINDOW LIGHT: Soft, sculpted natural daylight streaming from a side window across the subject, creating gentle directional modeling on the lit side and smooth, gradual shadow falloff into the interior room.`,
+
+      "Soft Studio": `SOFT STUDIO LIGHTING: Controlled, large-source diffused key light paired with subtle fill and clean catchlights in the eyes, delivering smooth gradient transitions across skin and surfaces with polished, flattering dimensionality.`,
+
+      "Rim Light": `DRAMATIC RIM LIGHTING: Strong, focused backlight positioned behind and slightly off-axis from the subject, carving a bright, crisp luminous halo along the hair, shoulders, and silhouette edges while keeping the front plane in softer, sculpted shadow.`,
+
+      "Backlit / Sunflare": `BACKLIT / SUNFLARE LIGHTING: Radiant warm light source positioned directly behind the subject, creating glowing translucent hair strands, luminous edge bloom, subtle atmospheric haze, and warm flare wrap around the silhouette.`,
+
+      Chiaroscuro: `CHIAROSCURO LIGHTING: High-contrast theatrical directional key light slicing across deep, velvety shadows, creating bold light-to-dark sculptural modeling and dramatic tonal separation.`,
+
+      "Moody Low-Key": `MOODY LOW-KEY LIGHTING: Dim, shadow-rich atmospheric illumination where deep dark tones dominate the frame and selective pools of subdued light carve out the subject's key contours and expression.`,
+
+      "Neon / Cyberpunk": `NEON / CYBERPUNK LIGHTING: Vibrant, saturated electric magenta, cyan, and violet practical light sources casting colorful dual-tone specular highlights, glowing edge reflections, and rich colored shadows across surfaces.`,
+
+      "Volumetric God Rays": `VOLUMETRIC GOD RAYS: Visible diagonal shafts and beams of directional light cutting through atmospheric mist, dust, or haze, creating strong depth separation and illuminated air particles.`,
+
+      "Candlelight / Warm Practical": `CANDLELIGHT / WARM PRACTICAL LIGHTING: Intimate, low-intensity flickering amber and golden-orange glow radiating from nearby candles, lamps, or warm practical light sources, with rapid warm falloff into deep cozy shadows.`,
+    };
+
+    const lightingInstruction =
+      lightingInstructions[lighting] ?? lightingInstructions.Auto;
+
     const compositionInstructions: Record<string, string> = {
       Auto: `Choose one primary composition that best fits the user's idea. Use a coherent spatial arrangement while preserving the selected shot distance and all explicit user details.`,
 
@@ -145,7 +177,7 @@ export async function POST(request: Request) {
 
       "Extreme Close-Up": `Use a true extreme close-up in which only a small portion of the primary subject fills the frame. Create the extreme framing through severe crop geometry rather than by arbitrarily choosing a new focal feature. If the user explicitly names a focal detail, make that detail dominate the frame. If the user does not explicitly specify a focal detail, do not choose or invent a single facial feature, body part, garment, accessory, equipment item, or object as the focal point. Instead, tightly crop the existing subject so only part of it remains visible, with portions extending beyond the frame edges. The complete face, head, body, or overall form must not be fully visible. Express the framing naturally within the final prompt without requiring the words "extreme close-up" to appear at the beginning or in any fixed position. Shot controls framing only and must not redesign the subject. Preserve the selected composition, style, subject, action, and explicit user details.`,
 
-      "Close-Up": `Use a close-up shot in which the primary subject's face, head, or equivalent main form fills most of the frame. For a human subject, the complete face may remain visible and limited shoulders or immediate surroundings may appear. Do not turn the shot into an extreme close-up of a single feature or detail. Do not invent appearance, wardrobe, accessories, equipment, or props to create the framing. The final prompt must explicitly state "close-up shot". Preserve the selected composition, style, subject, action, and explicit user details.`,
+      "Close-Up": `Use a close-up shot centered on the primary subject's face and head (or mirrored facial reflection if the subject is facing into a mirror), with at most the upper shoulders or immediate neck/collarbone visible. Never turn a close-up into a crop of the torso, hips, or backside—even if the user describes full-body clothing or posture, keep those user details present in the scene context while keeping the camera framed tightly on the head/face/reflection. Do not invent appearance, wardrobe, accessories, equipment, or props to create the framing. The final prompt must explicitly state "close-up shot". Preserve the selected composition, style, subject, action, and explicit user details.`,
 
       "Medium Shot": `Use a medium shot that frames the primary subject at a moderate distance while retaining enough immediate environment to establish context. For a human subject, favor approximately waist-up framing when appropriate, unless the user's description requires otherwise. Do not crop away explicitly required details. The final prompt must explicitly state "medium shot". Preserve the selected composition and style.`,
 
@@ -161,17 +193,17 @@ export async function POST(request: Request) {
     const angleInstructions: Record<string, string> = {
       Auto: `Choose the camera viewpoint that best supports the user's idea. Make a deliberate camera-position decision when it improves the scene, while remaining compatible with the selected Shot, Composition, and Style. Do not invent or redesign subject or scene details merely to create an angle.`,
 
-      "Eye Level": `EYE-LEVEL VIEWPOINT: Camera positioned strictly level with the subject's eyes on a horizontal, flat viewing axis with zero upward or downward tilt. Keep a level horizon line at eye height, neutral chin and brow alignment, and straight parallel verticals without upward or downward foreshortening.`,
+      "Eye Level": `EYE-LEVEL VIEWPOINT: Camera positioned level with the subject's eyes on a horizontal viewing axis with zero upward or downward tilt, maintaining neutral head alignment and straight parallel verticals.`,
 
-      "Low Angle": `DRAMATIC LOW-ANGLE VIEWPOINT: Camera placed low below chest or waist height and angled sharply upward toward the subject. Express clear upward perspective through strong upward foreshortening, visible underside of the chin and jawline, towering vertical posture, a low horizon line, and background walls, trees, or architectural lines converging steeply upward overhead.`,
+      "Low Angle": `LOW-ANGLE VIEWPOINT: Camera positioned below the subject and angled upward. Adapt the upward geometry naturally to the subject's pose and shot distance—such as upward foreshortening, looking upward along the figure or mirror plane, visible underside of the chin/jawline when facing forward, or upward-converging room/background lines—without pasting anatomical cues that contradict the subject's pose.`,
 
-      "High Angle": `DRAMATIC HIGH-ANGLE VIEWPOINT: Camera positioned high above the subject's head and angled steeply downward at an oblique tilt. Express clear downward perspective through foreshortened lower body and limbs, prominent view of the crown of the head and top of the shoulders, an elevated horizon line, and the floor or ground plane sloping visibly upward behind the subject.`,
+      "High Angle": `HIGH-ANGLE VIEWPOINT: Camera positioned above the subject and angled downward at an oblique tilt. Adapt the downward geometry naturally to the subject's pose and shot distance—such as downward perspective across the crown of the head and shoulders, foreshortened lower body when visible, or downward-sloping floor/counter surfaces.`,
 
-      Overhead: `OVERHEAD 90-DEGREE TOP-DOWN VIEWPOINT: Camera suspended directly above the scene pointing straight down vertically toward the ground plane (bird's-eye top-down view). Show the top of the subject's head and shoulders from directly above with the floor, ground, or surface filling the background flatly beneath them—completely distinct from an angled high shot.`,
+      Overhead: `OVERHEAD 90-DEGREE TOP-DOWN VIEWPOINT: Camera suspended directly above the scene pointing straight down vertically toward the ground plane (bird's-eye top-down view), showing the top of the subject's head and shoulders from directly above with the floor or surface flatly beneath them.`,
 
-      "Dutch Angle": `PRONOUNCED DUTCH ANGLE (CANTED TILTED FRAME): Camera deliberately rolled 20 to 30 degrees on its lens axis so the frame tilts diagonally. Make the slanted horizon line, diagonally leaning vertical walls or background lines, and off-kilter canted framing unmistakably visible without changing shot distance.`,
+      "Dutch Angle": `PRONOUNCED DUTCH ANGLE (CANTED TILTED FRAME): Camera deliberately rolled 20 to 30 degrees on its lens axis so the frame tilts diagonally, creating a visibly slanted horizon line and diagonally leaning verticals without changing shot distance.`,
 
-      "Ground Level": `EXTREME GROUND-LEVEL VIEWPOINT: Camera lens resting virtually flush on the floor or ground surface looking forward and slightly upward across the ground plane. Emphasize immediate foreground floor/ground texture right in front of the lens with the subject rising dramatically from the ground plane.`,
+      "Ground Level": `EXTREME GROUND-LEVEL VIEWPOINT: Camera lens resting virtually flush on the floor or ground surface looking forward and slightly upward across the ground plane, emphasizing foreground surface texture right in front of the lens.`,
     };
 
     const angleInstruction = angleInstructions[angle] ?? angleInstructions.Auto;
@@ -187,7 +219,7 @@ export async function POST(request: Request) {
 
       Serious: `SERIOUS EXPRESSION: Level or slightly drawn-together brow, focused locked-in eyes with minimal eyelid tension, lips closed and resting firmly without smiling, set jaw, composed intense expression.`,
 
-      Surprised: `SURPRISED EXPRESSION: Visibly raised eyebrows with subtle horizontal forehead creases, widened eyes showing more sclera or bright open lids, slightly lifted cheeks, lips softly parted or in a small surprised 'O', catching a sudden moment.`,
+      Surprised: `SURPRISED EXPRESSION: Visibly raised eyebrows with subtle horizontal forehead creases, widened eyes showing bright open lids, slightly lifted cheeks, lips softly parted or rounded in sudden astonishment.`,
 
       Wistful: `WISTFUL EXPRESSION: Softly lowered or distant off-camera gaze, gentle unforced brow with slight inner lift, lips softly relaxed or slightly parted, quiet reflective tension in the face suggesting longing or memory.`,
 
@@ -230,21 +262,26 @@ export async function POST(request: Request) {
     const intensityInstruction =
       expression && expression !== "Auto"
         ? intensityTier === "Subtle"
-          ? `EXPRESSION INTENSITY (${numericIntensity}/10 — SUBTLE): Tone down and restrain the "${expression}" expression so it reads as an understated, light, subtle version (for example, a gentle chuckled laugh rather than a loud open laugh). Soften muscle tension, keep eye/brow/mouth cues delicate and restrained, and avoid over-exaggeration.`
+          ? `EXPRESSION INTENSITY (SUBTLE): Tone down and restrain the "${expression}" expression so it reads as a delicate, understated, low-key version—soft muscle tension, gentle eye/brow/mouth movement, and zero over-exaggeration. NEVER write numeric scores like "${numericIntensity}/10" or the word "Subtle" as a rating in the final prompt.`
           : intensityTier === "Extreme"
-            ? `EXPRESSION INTENSITY (${numericIntensity}/10 — EXTREME): Push the "${expression}" expression to an over-the-top, uninhibited, extreme peak (for example, full-blown cracking-up laughter with eyes crinkled or squeezed, wide open laugh, slightly tilted/thrown-back head, and lively expressive energy). Maximize the signature facial and head/shoulder cues of "${expression}" while keeping anatomy natural.`
-            : `EXPRESSION INTENSITY (${numericIntensity}/10 — BALANCED): Render the "${expression}" expression at a natural, true-to-life middle intensity—clear and unmistakable without being understated or overly exaggerated.`
+            ? `EXPRESSION INTENSITY (EXTREME): Push the "${expression}" expression to a bold, dramatic, full-force peak—maximizing the specific eye, brow, cheek, mouth, and head-tilt cues unique to "${expression}" (without adding unrelated expressions like laughing unless "${expression}" is Laughing). NEVER write numeric scores like "${numericIntensity}/10" or phrases like "intensified to" in the final prompt.`
+            : `EXPRESSION INTENSITY (BALANCED): Render the "${expression}" expression at a natural, clear, true-to-life middle intensity—unmistakable without being understated or exaggerated. NEVER write numeric scores like "${numericIntensity}/10" in the final prompt.`
         : "";
 
+    const sharedLightingRules = `LIGHTING INTEGRATION:
+When Lighting is not Auto, treat the selected lighting setup as a mandatory illumination constraint and express it through concrete light direction, shadow hardness, color temperature, and specular highlights—never just a bare label alone.
+Harmonize the selected lighting with the chosen Style's rendering medium (for example, realistic optical reflections for Photoreal vs. painted chiaroscuro or luminous edge highlights for Arcane/illustrated styles) without letting Style override the selected light source or mood.
+If the user explicitly named a specific light source in their Image Idea, reinforce it naturally rather than contradicting it.`;
+
     const sharedAngleRules = `CAMERA ANGLE & FRAMING INTEGRATION:
-When Camera Angle is not Auto, the selected camera angle is mandatory and MUST be translated into concrete spatial, foreshortening, horizon, and head/camera alignment cues in the generated prompt—never just a bare label like "from high angle" or "low angle".
-Even when Shot is Close-Up or Extreme Close-Up, keep the selected camera angle unmistakable through jawline/underside-of-chin tilt (Low Angle), crown-of-head/downward-gaze perspective (High Angle), top-down head/shoulder view (Overhead), or visibly slanted diagonal framing (Dutch Angle), without breaking the selected shot distance.
+When Camera Angle is not Auto, the selected camera angle is mandatory and MUST be translated into concrete spatial, foreshortening, horizon, or perspective cues tailored to the actual subject pose and shot distance—never a bare label like "low angle" alone, and never boilerplate anatomy cues that contradict the subject's orientation (for example, do not describe the underside of a chin if the subject's back is turned unless seen in a mirror).
+Even when Shot is Close-Up or Extreme Close-Up, keep the selected camera angle unmistakable through natural upward/downward perspective or slanted frame tilt without breaking the selected shot distance.
 Never drop, soften, or replace a non-Auto Camera Angle with a neutral eye-level view.`;
 
     const sharedExpressionRules = `EXPRESSION INTEGRATION:
-When Expression is not Auto and the scene includes a face or character, translate the selected expression's specific eye, brow, cheek, and mouth cues directly into visible descriptive phrases in the prompt rather than relying on a bare label alone, scaled to the selected Expression Intensity.
-Do not override explicit facial expressions or actions already specified by the user unless they directly conflict.
-If the framing is too distant or cropped to show facial features clearly (such as an Extreme Wide Shot or cropped back/hand detail), keep the tone natural without forcing facial features that aren't visible.`;
+When Expression is not Auto and the scene includes a face or character (including a visible facial reflection in a mirror), translate the selected expression's specific eye, brow, cheek, and mouth cues directly into visible descriptive phrases scaled to the selected Expression Intensity.
+Never include slider numbers (such as "9/10" or "5/10") or meta-phrases like "intensified to" in the final prompt—express intensity strictly through concrete facial anatomy and posture.
+Do not override explicit facial expressions or actions already specified by the user unless they directly conflict.`;
 
     const systemPrompt = isGrok
       ? `You are the Grok Imagine prompt engine for Venice Prompt Studio.
@@ -283,6 +320,10 @@ Treat the selected style direction above as authoritative for rendering techniqu
 Do not restate those qualities later using redundant synonyms.
 Use the remaining prompt to strengthen the subject, environment, spatial relationships, and visually meaningful scene details.
 
+Apply this lighting direction:
+${lightingInstruction}
+${sharedLightingRules}
+
 Apply this shot direction:
 ${shotInstruction}
 SHOT ENFORCEMENT:
@@ -296,7 +337,7 @@ ANGLE ENFORCEMENT:
 When the selected camera angle is not Auto, treat it as a hard geometric perspective constraint.
 Camera Angle controls the camera's vertical position, viewing direction, foreshortening, horizon placement, or intentional frame tilt.
 Do not let Style, Composition, or Shot replace, weaken, or neutralize the selected camera angle.
-Apply the selected angle with unmistakable visual perspective cues within the selected Shot and Composition.
+Apply the selected angle with unmistakable visual perspective cues within the selected Shot and Composition, adapted naturally to the subject's pose and orientation.
 Preserve the user's explicit subject, action, setting, and scene details while applying the angle.
 ${sharedAngleRules}
 
@@ -315,11 +356,12 @@ Use composition only to control subject placement, balance, spatial relationship
 Do not allow composition to invent or alter the subject's appearance, wardrobe, setting, or other explicit details.
 
 CONTROL CHECK:
-Before returning the final prompt, verify that every single detail from the user's Image Idea AND every explicitly selected non-Auto control listed in Active Selections is visibly expressed in the prompt.
+Before returning the final prompt, verify that every single detail from the user's Image Idea AND every explicitly selected non-Auto control listed in Active Selections is visibly expressed in the prompt without any contradictions or slider numbers (like "9/10").
 Never cut or drop parts of the user's Image Idea to shorten the prompt.
 Shot has authority over camera distance and framing scale.
-Camera Angle has authority over camera viewpoint, viewing direction, foreshortening, and intentional tilt, and must be expressed with concrete visual geometry cues rather than a bare label alone.
-Expression must be applied naturally to visible facial features when Expression is not Auto, matching the requested Expression Intensity level.
+Camera Angle has authority over camera viewpoint, viewing direction, foreshortening, and intentional tilt, expressed with concrete visual geometry cues adapted to the pose.
+Lighting has authority over light direction, shadow contrast, and color temperature, harmonized with the selected Style.
+Expression must be applied naturally to visible facial features when Expression is not Auto, matching the requested Expression Intensity level without outputting numeric ratings.
 Composition must be applied within the selected shot and controls subject placement and spatial organization.
 Applying Composition must never remove, replace, or weaken an explicitly selected Shot.
 When Shot is not Auto, the final prompt must clearly express the selected shot through concrete framing and crop language, without requiring the shot name to appear in any fixed position.
@@ -335,7 +377,7 @@ Prioritize:
 - the subject's relationship to the environment
 - meaningful foreground, middle-ground, and background details
 - spatial depth and environmental continuity
-- the selected composition and perspective
+- the selected lighting, composition, and perspective
 - scene details that strengthen the user's concept without redesigning it
 
 Preserve the user's complete concept.
@@ -350,7 +392,7 @@ Keep phrasing compact and information-dense, using concise visual phrases separa
 Never omit or drop details from the user's Image Idea just to make the prompt shorter—if the user includes many details, expand the prompt length naturally so every single detail stays intact.
 Remove redundant adjectives and repeated style cues.
 Mention each important visual characteristic once.
-Prioritize every explicit detail from the user's Image Idea, relevant action and expression, environment, spatial relationships, selected camera angle and composition, and scene details that strengthen the user's concept without redesigning it.
+Prioritize every explicit detail from the user's Image Idea, relevant action and expression, environment, spatial relationships, selected lighting, camera angle and composition, and scene details that strengthen the user's concept without redesigning it.
 
 Avoid narrative explanation, filler, and unnecessary interpretation.
 Include every detail that materially defines the user's scene and appearance.
@@ -377,6 +419,10 @@ Treat the selected style direction above as authoritative for rendering techniqu
 Do not restate those qualities later using redundant synonyms.
 Use the remaining prompt to strengthen the subject, environment, spatial relationships, and visually meaningful scene details.
 
+Apply this lighting direction:
+${lightingInstruction}
+${sharedLightingRules}
+
 Apply this shot direction:
 ${shotInstruction}
 SHOT ENFORCEMENT:
@@ -390,7 +436,7 @@ ANGLE ENFORCEMENT:
 When the selected camera angle is not Auto, treat it as a hard geometric perspective constraint.
 Camera Angle controls the camera's vertical position, viewing direction, foreshortening, horizon placement, or intentional frame tilt.
 Do not let Style, Composition, or Shot replace, weaken, or neutralize the selected camera angle.
-Apply the selected angle with unmistakable visual perspective cues within the selected Shot and Composition.
+Apply the selected angle with unmistakable visual perspective cues within the selected Shot and Composition, adapted naturally to the subject's pose and orientation.
 Preserve the user's explicit subject, action, setting, and scene details while applying the angle.
 ${sharedAngleRules}
 
@@ -409,11 +455,12 @@ Use composition only to control subject placement, balance, spatial relationship
 Do not allow composition to invent or alter the subject's appearance, wardrobe, setting, or other explicit details.
 
 CONTROL CHECK:
-Before returning the final prompt, verify that every single detail from the user's Image Idea AND every explicitly selected non-Auto control listed in Active Selections is visibly expressed in the prompt.
+Before returning the final prompt, verify that every single detail from the user's Image Idea AND every explicitly selected non-Auto control listed in Active Selections is visibly expressed in the prompt without any contradictions or slider numbers (like "9/10").
 Never cut or drop parts of the user's Image Idea to hit a short length.
 Shot has authority over camera distance and framing scale.
-Camera Angle has authority over camera viewpoint, viewing direction, foreshortening, and intentional tilt, and must be expressed with concrete visual geometry cues rather than a bare label alone.
-Expression must be applied naturally to visible facial features when Expression is not Auto, matching the requested Expression Intensity level.
+Camera Angle has authority over camera viewpoint, viewing direction, foreshortening, and intentional tilt, expressed with concrete visual geometry cues adapted to the pose.
+Lighting has authority over light direction, shadow contrast, and color temperature, harmonized with the selected Style.
+Expression must be applied naturally to visible facial features when Expression is not Auto, matching the requested Expression Intensity level without outputting numeric ratings.
 Composition must be applied within the selected shot and controls subject placement and spatial organization.
 Applying Composition must never remove, replace, or weaken an explicitly selected Shot.
 When Shot is not Auto, the final prompt must clearly express the selected shot through concrete framing and crop language, without requiring the shot name to appear in any fixed position.
@@ -425,7 +472,7 @@ Do not describe this verification in the output.
 
 Preserve the user's complete subject, details, and intent. Expand only with details that strengthen the visual scene.
 Construct the prompt in this natural order when relevant:
-subject and action, explicit user-provided appearance, hair, body, or wardrobe details, environment and spatial relationships, selected camera angle and composition, selected style treatment, essential atmosphere not already defined by the style.
+subject and action, explicit user-provided appearance, hair, body, or wardrobe details, environment and spatial relationships, selected camera angle and composition, selected lighting, selected style treatment, essential atmosphere not already defined by the style.
 
 STYLE RULES:
 - Write as a compact visual prompt, not prose or a story.
@@ -444,13 +491,14 @@ STYLE RULES:
 
     const activeSelections = [
       style && style !== "Auto" ? `Style: ${style}` : null,
+      lighting && lighting !== "Auto" ? `Lighting: ${lighting}` : null,
       composition && composition !== "Auto"
         ? `Composition: ${composition}`
         : null,
       shot && shot !== "Auto" ? `Shot: ${shot}` : null,
       angle && angle !== "Auto" ? `Camera Angle: ${angle}` : null,
       expression && expression !== "Auto"
-        ? `Expression: ${expression} (Intensity: ${numericIntensity}/10 — ${intensityTier})`
+        ? `Expression: ${expression} (Intensity level: ${intensityTier} — express visually without writing numbers)`
         : null,
     ].filter(Boolean);
 
