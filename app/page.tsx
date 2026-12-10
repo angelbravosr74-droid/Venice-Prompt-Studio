@@ -2,6 +2,110 @@
 
 import { useEffect, useRef, useState } from "react";
 
+const MODEL_OPTIONS = ["Chroma", "Grok Imagine 2.0"];
+
+const STYLE_OPTIONS = [
+  "Auto",
+  "Photoreal",
+  "Cinematic",
+  "Editorial",
+  "Concept Art",
+  "Anime",
+  "Fantasy",
+  "Semi-realistic 3D",
+  "Arcane",
+  "Pixar-Disney Hybrid",
+  "Semi-realistic Caricature",
+  "Painterly 3D Caricature",
+  "Pop-Fantasy Illustration",
+  "Hyper-Realistic Fantasy Glamour",
+];
+
+const LIGHTING_OPTIONS = [
+  "Auto",
+  "Natural Daylight",
+  "Golden Hour",
+  "Overcast / Diffused",
+  "Window Light",
+  "Soft Studio",
+  "Rim Light",
+  "Backlit / Sunflare",
+  "Chiaroscuro",
+  "Moody Low-Key",
+  "Neon / Cyberpunk",
+  "Volumetric God Rays",
+  "Candlelight / Warm Practical",
+];
+
+const COMPOSITION_OPTIONS = [
+  "Auto",
+  "Centered",
+  "Rule of Thirds",
+  "Symmetrical",
+  "Layered Depth",
+  "Leading Lines",
+  "Dynamic",
+];
+
+const SHOT_OPTIONS = [
+  "Auto",
+  "Extreme Close-Up",
+  "Close-Up",
+  "Medium Shot",
+  "Full Shot",
+  "Wide Shot",
+  "Extreme Wide Shot",
+];
+
+const ANGLE_OPTIONS = [
+  "Auto",
+  "Eye Level",
+  "Low Angle",
+  "High Angle",
+  "Overhead",
+  "Dutch Angle",
+  "Ground Level",
+];
+
+const EXPRESSION_OPTIONS = [
+  "Auto",
+  "Neutral",
+  "Subtle Smile",
+  "Smirk",
+  "Serious",
+  "Surprised",
+  "Wistful",
+  "Playful",
+  "Wink",
+  "Tongue Out",
+  "Mischievous",
+  "Sultry",
+  "Fierce",
+  "Pouty",
+  "Laughing",
+  "Shy",
+  "Confident",
+];
+
+type SectionKey =
+  | "model"
+  | "style"
+  | "lighting"
+  | "composition"
+  | "shot"
+  | "angle"
+  | "expression";
+
+const ALL_SECTIONS: SectionKey[] = [
+  "model",
+  "style",
+  "lighting",
+  "composition",
+  "shot",
+  "angle",
+  "expression",
+];
+
 export default function Home() {
   const [idea, setIdea] = useState("");
   const [model, setModel] = useState("Chroma");
@@ -14,6 +118,15 @@ export default function Home() {
   const [intensity, setIntensity] = useState(5);
   const [prompt, setPrompt] = useState("");
   const [loading, setLoading] = useState(false);
+  const [openSections, setOpenSections] = useState<Record<SectionKey, boolean>>({
+    model: true,
+    style: true,
+    lighting: true,
+    composition: true,
+    shot: true,
+    angle: true,
+    expression: true,
+  });
   const ideaLoaded = useRef(false);
 
   const intensityTier =
@@ -35,6 +148,25 @@ export default function Home() {
 
     localStorage.setItem("venice-prompt-studio-idea", idea);
   }, [idea]);
+
+  function toggleSection(key: SectionKey) {
+    setOpenSections((prev) => ({
+      ...prev,
+      [key]: !prev[key],
+    }));
+  }
+
+  function setAllSections(open: boolean) {
+    setOpenSections({
+      model: open,
+      style: open,
+      lighting: open,
+      composition: open,
+      shot: open,
+      angle: open,
+      expression: open,
+    });
+  }
 
   function clearIdea() {
     setIdea("");
@@ -87,6 +219,104 @@ export default function Home() {
       setLoading(false);
     }
   }
+
+  function renderChipSection(
+    sectionKey: SectionKey,
+    label: string,
+    options: string[],
+    selectedValue: string,
+    onSelect: (value: string) => void,
+    largeChips = false
+  ) {
+    const isOpen = openSections[sectionKey];
+
+    return (
+      <div
+        style={{
+          marginTop: "14px",
+          background: "rgba(16, 13, 22, 0.72)",
+          border: "1px solid #362c42",
+          borderRadius: "14px",
+          padding: "12px 14px",
+        }}
+      >
+        <button
+          type="button"
+          onClick={() => toggleSection(sectionKey)}
+          aria-expanded={isOpen}
+          style={{
+            width: "100%",
+            display: "flex",
+            justifyContent: "space-between",
+            alignItems: "center",
+            gap: "12px",
+            background: "transparent",
+            border: "none",
+            padding: 0,
+            color: "#ffffff",
+            fontWeight: 700,
+            fontSize: "0.98rem",
+            cursor: "pointer",
+            textAlign: "left",
+          }}
+        >
+          <span>{label}</span>
+          <span
+            style={{
+              display: "inline-flex",
+              alignItems: "center",
+              gap: "8px",
+              color: "#c084fc",
+              fontSize: "0.88rem",
+              fontWeight: 700,
+            }}
+          >
+            <span>{selectedValue}</span>
+            <span style={{ color: "#b8b3c2", fontSize: "0.8rem" }}>
+              {isOpen ? "▲" : "▼"}
+            </span>
+          </span>
+        </button>
+
+        {isOpen && (
+          <div
+            style={{
+              display: "flex",
+              gap: "10px",
+              flexWrap: "wrap",
+              marginTop: "12px",
+            }}
+          >
+            {options.map((name) => {
+              const active = selectedValue === name;
+              return (
+                <button
+                  key={name}
+                  type="button"
+                  onClick={() => onSelect(name)}
+                  style={{
+                    padding: largeChips ? "12px 18px" : "10px 16px",
+                    borderRadius: "999px",
+                    border: active
+                      ? "1px solid #c084fc"
+                      : "1px solid #43384f",
+                    background: active ? "#7e22ce" : "#17121f",
+                    color: "#ffffff",
+                    fontWeight: 700,
+                    cursor: "pointer",
+                  }}
+                >
+                  {name}
+                </button>
+              );
+            })}
+          </div>
+        )}
+      </div>
+    );
+  }
+
+  const allOpen = ALL_SECTIONS.every((key) => openSections[key]);
 
   return (
     <main
@@ -179,10 +409,28 @@ export default function Home() {
           <div
             style={{
               display: "flex",
-              justifyContent: "flex-end",
+              justifyContent: "space-between",
+              alignItems: "center",
+              gap: "10px",
               marginTop: "10px",
             }}
           >
+            <button
+              type="button"
+              onClick={() => setAllSections(!allOpen)}
+              style={{
+                padding: "8px 14px",
+                borderRadius: "10px",
+                border: "1px solid #43384f",
+                background: "#17121f",
+                color: "#d8b4fe",
+                fontWeight: 700,
+                cursor: "pointer",
+              }}
+            >
+              {allOpen ? "Collapse All" : "Expand All"}
+            </button>
+
             <button
               type="button"
               onClick={clearIdea}
@@ -201,367 +449,56 @@ export default function Home() {
             </button>
           </div>
 
-          <div style={{ marginTop: "22px" }}>
-            <p
-              style={{
-                fontWeight: 700,
-                marginBottom: "10px",
-              }}
-            >
-              Model
-            </p>
+          {renderChipSection(
+            "model",
+            "Model",
+            MODEL_OPTIONS,
+            model,
+            setModel,
+            true
+          )}
 
-            <div
-              style={{
-                display: "flex",
-                gap: "10px",
-                flexWrap: "wrap",
-              }}
-            >
-              {["Chroma", "Grok Imagine 2.0"].map((name) => (
-                <button
-                  key={name}
-                  type="button"
-                  onClick={() => setModel(name)}
-                  style={{
-                    padding: "12px 18px",
-                    borderRadius: "999px",
-                    border:
-                      model === name
-                        ? "1px solid #c084fc"
-                        : "1px solid #43384f",
-                    background: model === name ? "#7e22ce" : "#17121f",
-                    color: "#ffffff",
-                    fontWeight: 700,
-                    cursor: "pointer",
-                  }}
-                >
-                  {name}
-                </button>
-              ))}
-            </div>
-          </div>
+          {renderChipSection(
+            "style",
+            "Style",
+            STYLE_OPTIONS,
+            style,
+            setStyle
+          )}
 
-          <div style={{ marginTop: "22px" }}>
-            <p
-              style={{
-                fontWeight: 700,
-                marginBottom: "10px",
-              }}
-            >
-              Style
-            </p>
+          {renderChipSection(
+            "lighting",
+            "Lighting",
+            LIGHTING_OPTIONS,
+            lighting,
+            setLighting
+          )}
 
-            <div
-              style={{
-                display: "flex",
-                gap: "10px",
-                flexWrap: "wrap",
-              }}
-            >
-              {[
-                "Auto",
-                "Photoreal",
-                "Cinematic",
-                "Editorial",
-                "Concept Art",
-                "Anime",
-                "Fantasy",
-                "Semi-realistic 3D",
-                "Arcane",
-                "Pixar-Disney Hybrid",
-                "Semi-realistic Caricature",
-                "Painterly 3D Caricature",
-                "Pop-Fantasy Illustration",
-                "Hyper-Realistic Fantasy Glamour",
-              ].map((name) => (
-                <button
-                  key={name}
-                  type="button"
-                  onClick={() => setStyle(name)}
-                  style={{
-                    padding: "10px 16px",
-                    borderRadius: "999px",
-                    border:
-                      style === name
-                        ? "1px solid #c084fc"
-                        : "1px solid #43384f",
-                    background: style === name ? "#7e22ce" : "#17121f",
-                    color: "#ffffff",
-                    fontWeight: 700,
-                    cursor: "pointer",
-                  }}
-                >
-                  {name}
-                </button>
-              ))}
-            </div>
-          </div>
+          {renderChipSection(
+            "composition",
+            "Composition",
+            COMPOSITION_OPTIONS,
+            composition,
+            setComposition
+          )}
 
-          <div style={{ marginTop: "22px" }}>
-            <p
-              style={{
-                fontWeight: 700,
-                marginBottom: "10px",
-              }}
-            >
-              Lighting
-            </p>
+          {renderChipSection("shot", "Shot", SHOT_OPTIONS, shot, setShot)}
 
-            <div
-              style={{
-                display: "flex",
-                gap: "10px",
-                flexWrap: "wrap",
-              }}
-            >
-              {[
-                "Auto",
-                "Natural Daylight",
-                "Golden Hour",
-                "Overcast / Diffused",
-                "Window Light",
-                "Soft Studio",
-                "Rim Light",
-                "Backlit / Sunflare",
-                "Chiaroscuro",
-                "Moody Low-Key",
-                "Neon / Cyberpunk",
-                "Volumetric God Rays",
-                "Candlelight / Warm Practical",
-              ].map((name) => (
-                <button
-                  key={name}
-                  type="button"
-                  onClick={() => setLighting(name)}
-                  style={{
-                    padding: "10px 16px",
-                    borderRadius: "999px",
-                    border:
-                      lighting === name
-                        ? "1px solid #c084fc"
-                        : "1px solid #43384f",
-                    background: lighting === name ? "#7e22ce" : "#17121f",
-                    color: "#ffffff",
-                    fontWeight: 700,
-                    cursor: "pointer",
-                  }}
-                >
-                  {name}
-                </button>
-              ))}
-            </div>
-          </div>
+          {renderChipSection(
+            "angle",
+            "Camera Angle",
+            ANGLE_OPTIONS,
+            angle,
+            setAngle
+          )}
 
-          <div style={{ marginTop: "22px" }}>
-            <p
-              style={{
-                fontWeight: 700,
-                marginBottom: "10px",
-              }}
-            >
-              Composition
-            </p>
-
-            <div
-              style={{
-                display: "flex",
-                gap: "10px",
-                flexWrap: "wrap",
-              }}
-            >
-              {[
-                "Auto",
-                "Centered",
-                "Rule of Thirds",
-                "Symmetrical",
-                "Layered Depth",
-                "Leading Lines",
-                "Dynamic",
-              ].map((name) => (
-                <button
-                  key={name}
-                  type="button"
-                  onClick={() => setComposition(name)}
-                  style={{
-                    padding: "10px 16px",
-                    borderRadius: "999px",
-                    border:
-                      composition === name
-                        ? "1px solid #c084fc"
-                        : "1px solid #43384f",
-                    background:
-                      composition === name ? "#7e22ce" : "#17121f",
-                    color: "#ffffff",
-                    fontWeight: 700,
-                    cursor: "pointer",
-                  }}
-                >
-                  {name}
-                </button>
-              ))}
-            </div>
-          </div>
-
-          <div style={{ marginTop: "24px" }}>
-            <div
-              style={{
-                marginBottom: "10px",
-                fontWeight: 700,
-                color: "#ffffff",
-              }}
-            >
-              Shot
-            </div>
-
-            <div
-              style={{
-                display: "flex",
-                flexWrap: "wrap",
-                gap: "10px",
-              }}
-            >
-              {[
-                "Auto",
-                "Extreme Close-Up",
-                "Close-Up",
-                "Medium Shot",
-                "Full Shot",
-                "Wide Shot",
-                "Extreme Wide Shot",
-              ].map((name) => (
-                <button
-                  key={name}
-                  type="button"
-                  onClick={() => setShot(name)}
-                  style={{
-                    padding: "10px 16px",
-                    borderRadius: "999px",
-                    border:
-                      shot === name
-                        ? "1px solid #c084fc"
-                        : "1px solid #43384f",
-                    background: shot === name ? "#7e22ce" : "#17121f",
-                    color: "#ffffff",
-                    fontWeight: 700,
-                    cursor: "pointer",
-                  }}
-                >
-                  {name}
-                </button>
-              ))}
-            </div>
-          </div>
-
-          <div style={{ marginTop: "24px" }}>
-            <div
-              style={{
-                marginBottom: "10px",
-                fontWeight: 700,
-                color: "#ffffff",
-              }}
-            >
-              Camera Angle
-            </div>
-
-            <div
-              style={{
-                display: "flex",
-                flexWrap: "wrap",
-                gap: "10px",
-              }}
-            >
-              {[
-                "Auto",
-                "Eye Level",
-                "Low Angle",
-                "High Angle",
-                "Overhead",
-                "Dutch Angle",
-                "Ground Level",
-              ].map((name) => (
-                <button
-                  key={name}
-                  type="button"
-                  onClick={() => setAngle(name)}
-                  style={{
-                    padding: "10px 16px",
-                    borderRadius: "999px",
-                    border:
-                      angle === name
-                        ? "1px solid #c084fc"
-                        : "1px solid #43384f",
-                    background: angle === name ? "#7e22ce" : "#17121f",
-                    color: "#ffffff",
-                    fontWeight: 700,
-                    cursor: "pointer",
-                  }}
-                >
-                  {name}
-                </button>
-              ))}
-            </div>
-          </div>
-
-          <div style={{ marginTop: "24px" }}>
-            <div
-              style={{
-                marginBottom: "10px",
-                fontWeight: 700,
-                color: "#ffffff",
-              }}
-            >
-              Expression
-            </div>
-
-            <div
-              style={{
-                display: "flex",
-                flexWrap: "wrap",
-                gap: "10px",
-              }}
-            >
-              {[
-                "Auto",
-                "Neutral",
-                "Subtle Smile",
-                "Smirk",
-                "Serious",
-                "Surprised",
-                "Wistful",
-                "Playful",
-                "Wink",
-                "Tongue Out",
-                "Mischievous",
-                "Sultry",
-                "Fierce",
-                "Pouty",
-                "Laughing",
-                "Shy",
-                "Confident",
-              ].map((name) => (
-                <button
-                  key={name}
-                  type="button"
-                  onClick={() => setExpression(name)}
-                  style={{
-                    padding: "10px 16px",
-                    borderRadius: "999px",
-                    border:
-                      expression === name
-                        ? "1px solid #c084fc"
-                        : "1px solid #43384f",
-                    background: expression === name ? "#7e22ce" : "#17121f",
-                    color: "#ffffff",
-                    fontWeight: 700,
-                    cursor: "pointer",
-                  }}
-                >
-                  {name}
-                </button>
-              ))}
-            </div>
-          </div>
+          {renderChipSection(
+            "expression",
+            "Expression",
+            EXPRESSION_OPTIONS,
+            expression,
+            setExpression
+          )}
 
           <div
             style={{
