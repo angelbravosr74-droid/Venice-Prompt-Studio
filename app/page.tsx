@@ -85,6 +85,14 @@ const EXPRESSION_OPTIONS = [
   "Laughing",
   "Shy",
   "Confident",
+  "Awe / Wonder",
+  "Bored / Unimpressed",
+  "Flirty / Coy",
+  "Shocked",
+  "Skeptical",
+  "Melancholy / Sad",
+  "Smug",
+  "Orgazmic",
 ];
 
 type SectionKey =
