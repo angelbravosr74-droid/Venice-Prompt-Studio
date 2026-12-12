@@ -242,6 +242,22 @@ export async function POST(request: Request) {
       Shy: `SHY EXPRESSION: Downcast or sideways-glancing eyes peeking under lashes, soft bashful closed-lip smile, slightly tucked chin, gentle unforced brow, and tender vulnerable poise.`,
 
       Confident: `CONFIDENT EXPRESSION: Direct steady eye contact, subtly raised chin, composed self-assured half-smile, relaxed poised brows, and calm commanding presence.`,
+
+      "Awe / Wonder": `AWE AND WONDER EXPRESSION: Wide, luminous, lifted eyes gazing upward or outward in quiet amazement, softly arched and raised brows, lips gently parted in breathless wonder, open receptive expression.`,
+
+      "Bored / Unimpressed": `BORED AND UNIMPRESSED EXPRESSION: Heavy half-lidded eyes, flat level brows, slack or deadpan closed mouth, subtly tilted head or resting chin conveying dry detachment and disinterest.`,
+
+      "Flirty / Coy": `FLIRTY AND COY EXPRESSION: Playful side-eye glance under lowered lashes, soft teasing half-smile with raised cheek corners, slightly tucked or tilted chin, warm engaging charm.`,
+
+      Shocked: `SHOCKED EXPRESSION: Wide-open eyes with visible whites around the iris, sharply raised and arched brows with deep forehead lines, dropped open mouth or jaw in sudden stunned disbelief.`,
+
+      Skeptical: `SKEPTICAL EXPRESSION: One eyebrow arched noticeably higher than the other, narrowed assessing eyes, pressed or slightly crooked mouth, subtly tilted chin conveying doubt and scrutiny.`,
+
+      "Melancholy / Sad": `MELANCHOLY AND SAD EXPRESSION: Softly upturned inner brows, downcast or distant sorrowful eyes with subtle sheen, slight downward curve at the corners of the mouth, quiet tender vulnerability.`,
+
+      Smug: `SMUG EXPRESSION: Subtly raised chin, heavy-lidded self-satisfied eyes, closed-lip or one-sided knowing grin, relaxed superior composure.`,
+
+      Orgazmic: `INTENSE ECSTATIC RELEASE EXPRESSION: Eyes tightly squeezed or fluttering shut with crinkled lids and brows, flushed skin across cheeks and neck, parted trembling or gasping lips, slight head tilt or breathy release conveying overwhelming peak pleasure.`,
     };
 
     const expressionInstruction =
