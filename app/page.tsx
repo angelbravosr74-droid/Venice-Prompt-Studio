@@ -19,6 +19,7 @@ const STYLE_OPTIONS = [
   "Painterly 3D Caricature",
   "Pop-Fantasy Illustration",
   "Hyper-Realistic Fantasy Glamour",
+  "Graphite Sketch",
 ];
 
 const LIGHTING_OPTIONS = [
