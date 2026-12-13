@@ -118,6 +118,15 @@ export async function POST(request: Request) {
         "Preserve garment shape, coverage, fabric, colors, and construction. " +
         "Keep plain fabrics completely plain, without invented embroidery, " +
         "gold trim, metallic accents, patterns, ornaments, or embellishments.",
+
+      "Graphite Sketch":
+        "MONOCHROME GRAPHITE AND CHARCOAL SKETCH. Render the image as a refined black-and-white " +
+        "pencil, graphite, and charcoal drawing on clean light paper. Use expressive hand-drawn " +
+        "contour lines, fine layered hair strands, smooth blended tonal gradients, subtle " +
+        "shading along facial planes, collarbones, and shoulders, and delicate tonal highlights " +
+        "without harsh digital CGI gloss or full color. Keep tonal transitions natural and " +
+        "hand-crafted with subtle sketch-edge falloff and clean light negative space when " +
+        "appropriate, avoiding color terminology, photographic lens language, or heavy digital painting.",
     };
 
     const styleInstruction = styleInstructions[style] ?? styleInstructions.Auto;
