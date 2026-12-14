@@ -201,20 +201,26 @@ export async function POST(request: Request) {
     const shotInstructions: Record<string, string> = {
       Auto: `Choose the shot distance and framing scale that best supports the user's idea. Make a deliberate framing decision while preserving the selected composition, style, subject, action, and explicit user details. Do not invent subject attributes or scene elements merely to define the shot.`,
 
-      "Extreme Close-Up": `Use a true extreme close-up in which only a small portion of the primary subject fills the frame. Create the extreme framing through severe crop geometry rather than by arbitrarily choosing a new focal feature. If the user explicitly names a focal detail, make that detail dominate the frame. If the user does not explicitly specify a focal detail, do not choose or invent a single facial feature, body part, garment, accessory, equipment item, or object as the focal point. Instead, tightly crop the existing subject so only part of it remains visible, with portions extending beyond the frame edges. The complete face, head, body, or overall form must not be fully visible. Express the framing naturally within the final prompt without requiring the words "extreme close-up" to appear at the beginning or in any fixed position. Shot controls framing only and must not redesign the subject. Preserve the selected composition, style, subject, action, and explicit user details.`,
+      "Extreme Close-Up": `EXTREME CLOSE-UP FRAMING: Tightly crop in so only a small fraction of the primary subject fills the frame, with subject edges extending past the frame borders. If the user explicitly names a specific detail (such as eyes, lips, or a specific object), make that detail fill most of the frame; otherwise crop tightly into the subject without showing the full face, full head, or entire body. State the tight extreme close-up crop explicitly in the final prompt without breaking the selected style, angle, or composition.`,
 
-      "Close-Up": `Use a close-up shot centered on the primary subject's face and head (or mirrored facial reflection if the subject is facing into a mirror), with at most the upper shoulders or immediate neck/collarbone visible. Never turn a close-up into a crop of the torso, hips, or backside—even if the user describes full-body clothing or posture, keep those user details present in the scene context while keeping the camera framed tightly on the head/face/reflection. Do not invent appearance, wardrobe, accessories, equipment, or props to create the framing. The final prompt must explicitly state "close-up shot". Preserve the selected composition, style, subject, action, and explicit user details.`,
+      "Close-Up": `CLOSE-UP FRAMING: Frame tightly on the primary subject's head and face (or mirrored facial reflection if looking in a mirror), cropping near the neck or top of the shoulders so the torso, waist, and lower body are outside the frame. Keep explicit wardrobe or scene details consistent in context without expanding the framing into a waist-up or full-body view. Explicitly describe the close-up framing on the face and head in the final prompt.`,
 
-      "Medium Shot": `Use a medium shot that frames the primary subject at a moderate distance while retaining enough immediate environment to establish context. For a human subject, favor approximately waist-up framing when appropriate, unless the user's description requires otherwise. Do not crop away explicitly required details. The final prompt must explicitly state "medium shot". Preserve the selected composition and style.`,
+      "Medium Shot": `MEDIUM SHOT FRAMING: Frame the primary subject from roughly the waist or mid-torso up, showing upper body posture, arm/hand action, and immediate nearby environment while keeping key requested details intact. Explicitly describe the waist-up medium framing in the final prompt.`,
 
-      "Full Shot": `Use a full shot that keeps the complete primary subject visible within the frame while also showing meaningful surrounding environment. For a human subject, keep the full figure visible from head to toe when appropriate. Do not crop the primary subject or remove explicitly required scene elements. The final prompt must explicitly state "full shot". Preserve the selected composition and style.`,
+      "Full Shot": `FULL SHOT FRAMING: Pull back enough to capture the entire primary subject from head to toe (or the complete subject/object from top edge to bottom edge) inside the frame with surrounding ground/environment visible around them. Explicitly describe the full head-to-toe framing in the final prompt.`,
 
-      "Wide Shot": `Use a wide shot in which the primary subject remains clearly readable while the surrounding environment occupies substantial visual space and establishes location, scale, and spatial context. Do not allow the environment to erase the importance of the primary subject. The final prompt must explicitly state "wide shot". Preserve the selected composition and style.`,
+      "Wide Shot": `WIDE SHOT FRAMING: Frame the primary subject at a clear distance within a broad surrounding environment so the setting, spatial layout, and background context occupy substantial visual space while the subject remains distinct. Explicitly describe the wide framing and environment in the final prompt.`,
 
-      "Extreme Wide Shot": `Use an extreme wide shot in which the environment dominates the frame and establishes strong scale and spatial context, while the primary subject appears relatively small but remains identifiable. Do not invent additional environmental objects merely to fill the larger frame. The final prompt must explicitly state "extreme wide shot". Preserve the selected composition, style, subject, action, and explicit user details.`,
+      "Extreme Wide Shot": `EXTREME WIDE SHOT FRAMING: Use an expansive, sweeping perspective where the surrounding landscape, architecture, or environment dominates the frame and establishes grand scale, with the primary subject appearing small in the distance while still matching the user's description. Explicitly describe the expansive extreme wide framing in the final prompt.`,
     };
 
     const shotInstruction = shotInstructions[shot] ?? shotInstructions.Auto;
+
+    const sharedShotRules = `CAMERA SHOT ENFORCEMENT:
+When Shot is not Auto, camera distance and crop boundaries are mandatory and override default framing guesses.
+Translate the selected Shot into explicit visible crop and distance language in the final prompt (for example, tight facial/head crop at the collarbones for Close-Up, or waist-up framing for Medium Shot, or complete head-to-toe visibility for Full Shot).
+Never drift to a wider or tighter crop than the selected Shot—for instance, do not describe waist-up framing or lower-body clothing/legs in a Close-Up, and do not crop off feet/head in a Full Shot unless the user explicitly asked for a cropped detail.
+If the user's Image Idea implies a conflicting distance (such as "standing on a beach" when Close-Up is selected), keep the user's setting/details in the scene while locking the camera distance to the selected Shot.`;
 
     const angleInstructions: Record<string, string> = {
       Auto: `Choose the camera viewpoint that best supports the user's idea. Make a deliberate camera-position decision when it improves the scene, while remaining compatible with the selected Shot, Composition, and Style. Do not invent or redesign subject or scene details merely to create an angle.`,
@@ -368,6 +374,7 @@ ${sharedLightingRules}
 
 Apply this shot direction:
 ${shotInstruction}
+${sharedShotRules}
 SHOT ENFORCEMENT:
 When the selected shot is not Auto, treat it as the required camera distance and framing scale.
 Do not let style or composition change the selected shot distance.
@@ -467,6 +474,7 @@ ${sharedLightingRules}
 
 Apply this shot direction:
 ${shotInstruction}
+${sharedShotRules}
 SHOT ENFORCEMENT:
 When the selected shot is not Auto, treat it as the required camera distance and framing scale.
 Do not let style or composition change the selected shot distance.
