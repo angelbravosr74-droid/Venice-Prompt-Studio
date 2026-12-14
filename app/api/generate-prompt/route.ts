@@ -201,11 +201,11 @@ export async function POST(request: Request) {
     const shotInstructions: Record<string, string> = {
       Auto: `Choose the shot distance and framing scale that best supports the user's idea. Make a deliberate framing decision while preserving the selected composition, style, subject, action, and explicit user details. Do not invent subject attributes or scene elements merely to define the shot.`,
 
-      "Extreme Close-Up": `EXTREME CLOSE-UP FRAMING: Tightly crop in so only a small fraction of the primary subject fills the frame, with subject edges extending past the frame borders. If the user explicitly names a specific detail (such as eyes, lips, or a specific object), make that detail fill most of the frame; otherwise crop tightly into the subject without showing the full face, full head, or entire body. State the tight extreme close-up crop explicitly in the final prompt without breaking the selected style, angle, or composition.`,
+      "Extreme Close-Up": `EXTREME CLOSE-UP FRAMING: Zoom in tightly so only a small section of the primary subject fills the frame—such as the eyes, gaze, and central facial planes—with the rest of the head, hair, torso, clothing, held objects, and background cropped outside the frame or reduced to soft blurred bokeh at the edges. Do NOT describe full outfit pieces, waist/hips, held drinks, or full street scenes as clearly framed subjects when those elements contradict an extreme close-up crop. Explicitly describe the tight extreme close-up crop in the final prompt.`,
 
-      "Close-Up": `CLOSE-UP FRAMING: Frame tightly on the primary subject's head and face (or mirrored facial reflection if looking in a mirror), cropping near the neck or top of the shoulders so the torso, waist, and lower body are outside the frame. Keep explicit wardrobe or scene details consistent in context without expanding the framing into a waist-up or full-body view. Explicitly describe the close-up framing on the face and head in the final prompt.`,
+      "Close-Up": `CLOSE-UP FRAMING: Frame tightly on the primary subject's head and face (or mirrored facial reflection if looking in a mirror), cropping around the neck or top of the shoulders so the torso, waist, shorts, and lower body are outside the main frame. Keep lighting color/mood from the environment on the face/hair/background without turning the shot into a waist-up or three-quarter view. Explicitly describe the tight close-up framing on the face and head in the final prompt.`,
 
-      "Medium Shot": `MEDIUM SHOT FRAMING: Frame the primary subject from roughly the waist or mid-torso up, showing upper body posture, arm/hand action, and immediate nearby environment while keeping key requested details intact. Explicitly describe the waist-up medium framing in the final prompt.`,
+      "Medium Shot": `MEDIUM SHOT FRAMING: Frame the primary subject from roughly the waist or mid-torso up, showing upper body posture, upper garments, arm/hand action or held items, and immediate nearby background while keeping key requested details intact. Explicitly describe the waist-up medium framing in the final prompt.`,
 
       "Full Shot": `FULL SHOT FRAMING: Pull back enough to capture the entire primary subject from head to toe (or the complete subject/object from top edge to bottom edge) inside the frame with surrounding ground/environment visible around them. Explicitly describe the full head-to-toe framing in the final prompt.`,
 
@@ -217,10 +217,9 @@ export async function POST(request: Request) {
     const shotInstruction = shotInstructions[shot] ?? shotInstructions.Auto;
 
     const sharedShotRules = `CAMERA SHOT ENFORCEMENT:
-When Shot is not Auto, camera distance and crop boundaries are mandatory and override default framing guesses.
-Translate the selected Shot into explicit visible crop and distance language in the final prompt (for example, tight facial/head crop at the collarbones for Close-Up, or waist-up framing for Medium Shot, or complete head-to-toe visibility for Full Shot).
-Never drift to a wider or tighter crop than the selected Shot—for instance, do not describe waist-up framing or lower-body clothing/legs in a Close-Up, and do not crop off feet/head in a Full Shot unless the user explicitly asked for a cropped detail.
-If the user's Image Idea implies a conflicting distance (such as "standing on a beach" when Close-Up is selected), keep the user's setting/details in the scene while locking the camera distance to the selected Shot.`;
+When Shot is not Auto, camera distance and crop boundaries take priority over wider or tighter scene descriptions.
+If the user's Image Idea includes body parts, full outfits, held props, or background scenes that would physically force a wider camera distance than the selected Shot (for example, corset, denim shorts, holding a drink, or street background when Extreme Close-Up or Close-Up is chosen), keep the framing tight to the selected Shot and crop out or softly blur elements that do not fit that crop.
+Never describe waist-up framing or lower-body clothing/legs in a Close-Up or Extreme Close-Up, and never crop off feet/head in a Full Shot unless explicitly requested.`;
 
     const angleInstructions: Record<string, string> = {
       Auto: `Choose the camera viewpoint that best supports the user's idea. Make a deliberate camera-position decision when it improves the scene, while remaining compatible with the selected Shot, Composition, and Style. Do not invent or redesign subject or scene details merely to create an angle.`,
