@@ -56,6 +56,14 @@ export async function POST(request: Request) {
         "and subtle digital-illustration sheen. Avoid raw camera grain, gritty skin blemishes, " +
         "cartoon facial exaggeration, or toy-like 3D proportions.",
 
+      "3D Glamour":
+        "STYLIZED 3D GLAMOUR CGI. Render a glossy, high-impact semi-realistic 3D character " +
+        "with sculpted dimensional forms, exaggerated glamorous curves, expressive eyes, " +
+        "refined facial features, smooth subsurface skin shading, and crisp specular highlights. " +
+        "Combine rich dimensional CGI depth, vibrant color contrast, luminous rim or edge lighting, " +
+        "and soft background depth-of-field blur while keeping surfaces smooth and polished " +
+        "rather than raw camera photography or flat 2D cel animation.",
+
       "Semi-realistic 3D":
         "Premium stylized semi-realistic 3D CGI with beautifully sculpted forms, " +
         "refined geometry, expressive artistic exaggeration, and convincing dimensional depth. " +
