@@ -12,6 +12,7 @@ const STYLE_OPTIONS = [
   "Concept Art",
   "Anime",
   "Fantasy",
+  "Glamour",
   "Semi-realistic 3D",
   "Arcane",
   "Pixar-Disney Hybrid",
