@@ -47,6 +47,15 @@ export async function POST(request: Request) {
 
       Fantasy: `CLASSIC IMMERSIVE FANTASY. Build a believable otherworldly setting with handcrafted architecture, ancient materials, layered landscapes, meaningful costume or artifact design when relevant, naturalistic magic integrated into the environment, deep atmospheric scale, and coherent world-specific color and light. Fantastic elements should feel native to a functioning world rather than decorative additions. Avoid pop-art graphics, glamour retouching, contemporary editorial aesthetics, animation-style proportions, random glowing particles, and generic CGI language.`,
 
+      Glamour:
+        "AIRBRUSHED SEMI-REALISTIC GLAMOUR PORTRAIT. Blend realistic human anatomical proportions " +
+        "and authentic wardrobe textures with ultra-smooth, silky airbrushed skin gradients, " +
+        "luminous specular highlights, and polished studio-grade color separation. " +
+        "Keep facial structure, head-to-body proportions, fabric folds, denim seams, and metallic " +
+        "accessories grounded in realism while rendering skin with velvety, poreless retouched smoothness " +
+        "and subtle digital-illustration sheen. Avoid raw camera grain, gritty skin blemishes, " +
+        "cartoon facial exaggeration, or toy-like 3D proportions.",
+
       "Semi-realistic 3D":
         "Premium stylized semi-realistic 3D CGI with beautifully sculpted forms, " +
         "refined geometry, expressive artistic exaggeration, and convincing dimensional depth. " +
