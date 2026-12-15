@@ -314,7 +314,7 @@ export async function POST(request: Request) {
         "atmospheric glow enhance visual depth. " +
         "Exceptional material definition, intricate brushwork, and polished " +
         "fantasy-editorial rendering deliver collectible-quality artwork. " +
-        "Apply artistic richness to lighting, atmosphere, and rendering only. "
+        "Apply artistic richness to lighting, atmosphere, and rendering only. " +
         "Treat selected wardrobe descriptions as exact design specifications. " +
         "Preserve garment shape, coverage, fabric, colors, and construction. " +
         "Keep plain fabrics completely plain, without invented embroidery, " +
