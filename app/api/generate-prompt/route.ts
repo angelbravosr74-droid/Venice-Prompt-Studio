@@ -93,7 +93,7 @@ function hasMissingActiveSelections(
       Smug: [/smug/i, /self[- ]satisfied/i, /knowing grin/i],
       Orgazmic: [/ecstatic/i, /peak pleasure/i, /squeezed.*shut/i, /flushed/i, /trembling/i, /gasping/i],
       Sassy: [/sassy/i, /furrowed.*brow/i, /nose[- ]bridge/i, /pursed/i, /lifted cheek/i],
-      "Kissy Pucker": [/kissy/i, /pucker/i, /pursued/i, /pursed/i, /squinted/i, /kiss/i],
+      "Kissy Pucker": [/kissy/i, /pucker/i, /pursued/i, /pursed/i, /lips.*forward/i, /kiss/i],
     };
     const patterns = exprPatterns[selections.expression] ?? [
       new RegExp(selections.expression.replace(/[.*+?^${}()|[\]\\]/g, "\\$&"), "i"),
@@ -436,7 +436,7 @@ Never drop, soften, or replace a non-Auto Camera Angle with a neutral eye-level 
 
       "Bored / Unimpressed": `BORED AND UNIMPRESSED EXPRESSION: Heavy half-lidded eyes, flat level brows, slack or deadpan closed mouth, subtly tilted head or resting chin conveying dry detachment and disinterest.`,
 
-      "Flirty / Coy": `FLIRTY AND COY EXPRESSION: Playful side-eye glance under lowered lashes, soft teasing half-smile with raised cheek corners, slightly tucked or tilted chin, warm engaging charm.`,
+      "Flirty / Coy": `FLIRTY AND COY EXPRESSION: Playful side-eye glance under lowered lashes, soft teasing half-smile with raised cheek corners, level balanced head alignment, warm engaging charm.`,
 
       Shocked: `SHOCKED EXPRESSION: Wide-open eyes with visible whites around the iris, sharply raised and arched brows with deep forehead lines, dropped open mouth or jaw in sudden stunned disbelief.`,
 
@@ -450,7 +450,7 @@ Never drop, soften, or replace a non-Auto Camera Angle with a neutral eye-level 
 
       Sassy: `SASSY EXPRESSION: Furrowed and knitted brows with subtle nose-bridge crinkles, wide expressive eyes with crinkling outer corners and a playful side glance, lifted cheeks, a pursed or puckered mouth pulled slightly to one side, and a lively tilted head conveying bold attitude and cheeky humor.`,
 
-      "Kissy Pucker": `KISSY PUCKER EXPRESSION: Purse-lipped kissing pucker with lips gathered forward and slightly wrinkled, softly squinted or fluttered eyes with expressive lashes, relaxed or lightly raised brows, and a playful forward or tilted head lean.`,
+      "Kissy Pucker": `KISSY PUCKER EXPRESSION: Straightened, centered, and level head alignment with a clean symmetric purse-lipped kissing pucker, lips gathered gently forward with natural lip texture, softly relaxed or lightly fluttered eyes with expressive lashes, even balanced brows, and no crooked or lopsided head tilt.`,
     };
 
     const expressionInstruction =
@@ -479,6 +479,7 @@ Never drop, soften, or replace a non-Auto Camera Angle with a neutral eye-level 
 
     const sharedExpressionRules = `EXPRESSION INTEGRATION:
 When Expression is not Auto and the scene includes a face or character (including a visible facial reflection in a mirror), translate the selected expression's specific eye, brow, cheek, and mouth cues directly into visible descriptive phrases scaled to the selected Expression Intensity.
+Keep head alignment and facial symmetry clean and natural for the chosen expression unless a head tilt or asymmetry is explicitly part of that expression or Camera Angle (such as Dutch Angle).
 Never include slider numbers (such as "9/10" or "5/10") or meta-phrases like "intensified to" in the final prompt—express intensity strictly through concrete facial anatomy and posture.
 Do not override explicit facial expressions or actions already specified by the user unless they directly conflict.`;
 
