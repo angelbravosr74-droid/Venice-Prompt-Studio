@@ -80,6 +80,8 @@ const EXPRESSION_OPTIONS = [
   "Melancholy / Sad",
   "Smug",
   "Orgazmic",
+  "Sassy",
+  "Kissy Pucker",
 ];
 
 const LIGHTING_OPTIONS = [
