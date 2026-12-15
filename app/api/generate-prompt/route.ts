@@ -148,56 +148,6 @@ export async function POST(request: Request) {
 
     const styleInstruction = styleInstructions[style] ?? styleInstructions.Auto;
 
-    const lightingInstructions: Record<string, string> = {
-      Auto: `Choose coherent illumination, light direction, shadow behavior, and color temperature that naturally support the user's scene and selected style without contradicting explicit user lighting details.`,
-
-      "Natural Daylight": `NATURAL DAYLIGHT: Crisp, balanced outdoor sunlight with clean neutral-warm color temperature, natural sky fill light, believable cast shadows, and true-to-life surface reflections.`,
-
-      "Golden Hour": `GOLDEN HOUR LIGHTING: Low-angle warm amber and honeyed sunlight streaming from near the horizon, casting long soft shadows, wrapping the subject in a warm directional glow, and igniting luminous golden edge highlights on hair and contours.`,
-
-      "Overcast / Diffused": `OVERCAST / DIFFUSED LIGHTING: Soft, even, wraparound skylight filtered through cloud cover, producing smooth shadowless tonal transitions, gentle low-contrast modeling, and clean, natural surface tones without harsh specular hotspots.`,
-
-      "Window Light": `DIRECTIONAL WINDOW LIGHT: Soft, sculpted natural daylight streaming from a side window across the subject, creating gentle directional modeling on the lit side and smooth, gradual shadow falloff into the interior room.`,
-
-      "Soft Studio": `SOFT STUDIO LIGHTING: Controlled, large-source diffused key light paired with subtle fill and clean catchlights in the eyes, delivering smooth gradient transitions across skin and surfaces with polished, flattering dimensionality.`,
-
-      "Rim Light": `DRAMATIC RIM LIGHTING: Strong, focused backlight positioned behind and slightly off-axis from the subject, carving a bright, crisp luminous halo along the hair, shoulders, and silhouette edges while keeping the front plane in softer, sculpted shadow.`,
-
-      "Backlit / Sunflare": `BACKLIT / SUNFLARE LIGHTING: Radiant warm light source positioned directly behind the subject, creating glowing translucent hair strands, luminous edge bloom, subtle atmospheric haze, and warm flare wrap around the silhouette.`,
-
-      Chiaroscuro: `CHIAROSCURO LIGHTING: High-contrast theatrical directional key light slicing across deep, velvety shadows, creating bold light-to-dark sculptural modeling and dramatic tonal separation.`,
-
-      "Moody Low-Key": `MOODY LOW-KEY LIGHTING: Dim, shadow-rich atmospheric illumination where deep dark tones dominate the frame and selective pools of subdued light carve out the subject's key contours and expression.`,
-
-      "Neon / Cyberpunk": `NEON / CYBERPUNK LIGHTING: Vibrant, saturated electric magenta, cyan, and violet practical light sources casting colorful dual-tone specular highlights, glowing edge reflections, and rich colored shadows across surfaces.`,
-
-      "Volumetric God Rays": `VOLUMETRIC GOD RAYS: Visible diagonal shafts and beams of directional light cutting through atmospheric mist, dust, or haze, creating strong depth separation and illuminated air particles.`,
-
-      "Candlelight / Warm Practical": `CANDLELIGHT / WARM PRACTICAL LIGHTING: Intimate, low-intensity flickering amber and golden-orange glow radiating from nearby candles, lamps, or warm practical light sources, with rapid warm falloff into deep cozy shadows.`,
-    };
-
-    const lightingInstruction =
-      lightingInstructions[lighting] ?? lightingInstructions.Auto;
-
-    const compositionInstructions: Record<string, string> = {
-      Auto: `Choose one primary composition that best fits the user's idea. Use a coherent spatial arrangement while preserving the selected shot distance and all explicit user details.`,
-
-      Centered: `Place the primary subject or focal element deliberately near the center of the frame. Organize existing surrounding scene elements to support and balance that central placement. Do not change the selected shot distance.`,
-
-      "Rule of Thirds": `Use a rule-of-thirds composition. Place the primary subject explicitly on either the left third or right third of the frame, choosing whichever best supports the user's scene. The final prompt must state that placement directly, such as "subject positioned on the left third of the frame" or "subject positioned on the right third of the frame". Use the remaining frame to support the environment and visual balance. Do not change the selected shot distance, style, subject, or action.`,
-
-      Symmetrical: `Create a clear central visual axis through the primary subject or focal element. Arrange existing scene elements with deliberate visual balance on both sides of that axis. Describe what creates the symmetry without changing the selected shot distance.`,
-
-      "Layered Depth": `Build clear spatial depth using existing scene elements in meaningful foreground, midground, and background relationships. Keep the primary subject clearly readable and preserve the selected shot distance.`,
-
-      "Leading Lines": `Use existing lines, edges, perspective, architecture, landscape features, or environmental geometry to create a clear visual path toward the primary subject or focal element. State what creates that visual path without changing the selected shot distance.`,
-
-      Dynamic: `Create an energetic spatial arrangement using purposeful asymmetry, diagonals, directional movement, varied visual weight, or spatial tension appropriate to the existing scene. Preserve the selected shot distance, style, subject, and action.`,
-    };
-
-    const compositionInstruction =
-      compositionInstructions[composition] ?? compositionInstructions.Auto;
-
     const shotInstructions: Record<string, string> = {
       Auto: `Choose the shot distance and framing scale that best supports the user's idea. Make a deliberate framing decision while preserving the selected composition, style, subject, action, and explicit user details. Do not invent subject attributes or scene elements merely to define the shot.`,
 
@@ -238,6 +188,30 @@ Never describe waist-up framing or lower-body clothing/legs in a Close-Up or Ext
     };
 
     const angleInstruction = angleInstructions[angle] ?? angleInstructions.Auto;
+
+    const sharedAngleRules = `CAMERA ANGLE & FRAMING INTEGRATION:
+When Camera Angle is not Auto, the selected camera angle is mandatory and MUST be translated into concrete spatial, foreshortening, horizon, or perspective cues tailored to the actual subject pose and shot distance—never a bare label like "low angle" alone, and never boilerplate anatomy cues that contradict the subject's orientation (for example, do not describe the underside of a chin if the subject's back is turned unless seen in a mirror).
+Even when Shot is Close-Up or Extreme Close-Up, keep the selected camera angle unmistakable through natural upward/downward perspective or slanted frame tilt without breaking the selected shot distance.
+Never drop, soften, or replace a non-Auto Camera Angle with a neutral eye-level view.`;
+
+    const compositionInstructions: Record<string, string> = {
+      Auto: `Choose one primary composition that best fits the user's idea. Use a coherent spatial arrangement while preserving the selected shot distance and all explicit user details.`,
+
+      Centered: `Place the primary subject or focal element deliberately near the center of the frame. Organize existing surrounding scene elements to support and balance that central placement. Do not change the selected shot distance.`,
+
+      "Rule of Thirds": `Use a rule-of-thirds composition. Place the primary subject explicitly on either the left third or right third of the frame, choosing whichever best supports the user's scene. The final prompt must state that placement directly, such as "subject positioned on the left third of the frame" or "subject positioned on the right third of the frame". Use the remaining frame to support the environment and visual balance. Do not change the selected shot distance, style, subject, or action.`,
+
+      Symmetrical: `Create a clear central visual axis through the primary subject or focal element. Arrange existing scene elements with deliberate visual balance on both sides of that axis. Describe what creates the symmetry without changing the selected shot distance.`,
+
+      "Layered Depth": `Build clear spatial depth using existing scene elements in meaningful foreground, midground, and background relationships. Keep the primary subject clearly readable and preserve the selected shot distance.`,
+
+      "Leading Lines": `Use existing lines, edges, perspective, architecture, landscape features, or environmental geometry to create a clear visual path toward the primary subject or focal element. State what creates that visual path without changing the selected shot distance.`,
+
+      Dynamic: `Create an energetic spatial arrangement using purposeful asymmetry, diagonals, directional movement, varied visual weight, or spatial tension appropriate to the existing scene. Preserve the selected shot distance, style, subject, and action.`,
+    };
+
+    const compositionInstruction =
+      compositionInstructions[composition] ?? compositionInstructions.Auto;
 
     const expressionInstructions: Record<string, string> = {
       Auto: `Choose a natural facial expression or emotional tone that fits the subject, action, and mood of the scene without inventing unrequested details.`,
@@ -315,20 +289,46 @@ Never describe waist-up framing or lower-body clothing/legs in a Close-Up or Ext
             : `EXPRESSION INTENSITY (BALANCED): Render the "${expression}" expression at a natural, clear, true-to-life middle intensity—unmistakable without being understated or exaggerated. NEVER write numeric scores like "${numericIntensity}/10" in the final prompt.`
         : "";
 
-    const sharedLightingRules = `LIGHTING INTEGRATION:
-When Lighting is not Auto, treat the selected lighting setup as a mandatory illumination constraint and express it through concrete light direction, shadow hardness, color temperature, and specular highlights—never just a bare label alone.
-Harmonize the selected lighting with the chosen Style's rendering medium (for example, realistic optical reflections for Photoreal vs. painted chiaroscuro or luminous edge highlights for Arcane/illustrated styles) without letting Style override the selected light source or mood.
-If the user explicitly named a specific light source in their Image Idea, reinforce it naturally rather than contradicting it.`;
-
-    const sharedAngleRules = `CAMERA ANGLE & FRAMING INTEGRATION:
-When Camera Angle is not Auto, the selected camera angle is mandatory and MUST be translated into concrete spatial, foreshortening, horizon, or perspective cues tailored to the actual subject pose and shot distance—never a bare label like "low angle" alone, and never boilerplate anatomy cues that contradict the subject's orientation (for example, do not describe the underside of a chin if the subject's back is turned unless seen in a mirror).
-Even when Shot is Close-Up or Extreme Close-Up, keep the selected camera angle unmistakable through natural upward/downward perspective or slanted frame tilt without breaking the selected shot distance.
-Never drop, soften, or replace a non-Auto Camera Angle with a neutral eye-level view.`;
-
     const sharedExpressionRules = `EXPRESSION INTEGRATION:
 When Expression is not Auto and the scene includes a face or character (including a visible facial reflection in a mirror), translate the selected expression's specific eye, brow, cheek, and mouth cues directly into visible descriptive phrases scaled to the selected Expression Intensity.
 Never include slider numbers (such as "9/10" or "5/10") or meta-phrases like "intensified to" in the final prompt—express intensity strictly through concrete facial anatomy and posture.
 Do not override explicit facial expressions or actions already specified by the user unless they directly conflict.`;
+
+    const lightingInstructions: Record<string, string> = {
+      Auto: `Choose coherent illumination, light direction, shadow behavior, and color temperature that naturally support the user's scene and selected style without contradicting explicit user lighting details.`,
+
+      "Natural Daylight": `NATURAL DAYLIGHT: Crisp, balanced outdoor sunlight with clean neutral-warm color temperature, natural sky fill light, believable cast shadows, and true-to-life surface reflections.`,
+
+      "Golden Hour": `GOLDEN HOUR LIGHTING: Low-angle warm amber and honeyed sunlight streaming from near the horizon, casting long soft shadows, wrapping the subject in a warm directional glow, and igniting luminous golden edge highlights on hair and contours.`,
+
+      "Overcast / Diffused": `OVERCAST / DIFFUSED LIGHTING: Soft, even, wraparound skylight filtered through cloud cover, producing smooth shadowless tonal transitions, gentle low-contrast modeling, and clean, natural surface tones without harsh specular hotspots.`,
+
+      "Window Light": `DIRECTIONAL WINDOW LIGHT: Soft, sculpted natural daylight streaming from a side window across the subject, creating gentle directional modeling on the lit side and smooth, gradual shadow falloff into the interior room.`,
+
+      "Soft Studio": `SOFT STUDIO LIGHTING: Controlled, large-source diffused key light paired with subtle fill and clean catchlights in the eyes, delivering smooth gradient transitions across skin and surfaces with polished, flattering dimensionality.`,
+
+      "Rim Light": `DRAMATIC RIM LIGHTING: Strong, focused backlight positioned behind and slightly off-axis from the subject, carving a bright, crisp luminous halo along the hair, shoulders, and silhouette edges while keeping the front plane in softer, sculpted shadow.`,
+
+      "Backlit / Sunflare": `BACKLIT / SUNFLARE LIGHTING: Radiant warm light source positioned directly behind the subject, creating glowing translucent hair strands, luminous edge bloom, subtle atmospheric haze, and warm flare wrap around the silhouette.`,
+
+      Chiaroscuro: `CHIAROSCURO LIGHTING: High-contrast theatrical directional key light slicing across deep, velvety shadows, creating bold light-to-dark sculptural modeling and dramatic tonal separation.`,
+
+      "Moody Low-Key": `MOODY LOW-KEY LIGHTING: Dim, shadow-rich atmospheric illumination where deep dark tones dominate the frame and selective pools of subdued light carve out the subject's key contours and expression.`,
+
+      "Neon / Cyberpunk": `NEON / CYBERPUNK LIGHTING: Vibrant, saturated electric magenta, cyan, and violet practical light sources casting colorful dual-tone specular highlights, glowing edge reflections, and rich colored shadows across surfaces.`,
+
+      "Volumetric God Rays": `VOLUMETRIC GOD RAYS: Visible diagonal shafts and beams of directional light cutting through atmospheric mist, dust, or haze, creating strong depth separation and illuminated air particles.`,
+
+      "Candlelight / Warm Practical": `CANDLELIGHT / WARM PRACTICAL LIGHTING: Intimate, low-intensity flickering amber and golden-orange glow radiating from nearby candles, lamps, or warm practical light sources, with rapid warm falloff into deep cozy shadows.`,
+    };
+
+    const lightingInstruction =
+      lightingInstructions[lighting] ?? lightingInstructions.Auto;
+
+    const sharedLightingRules = `LIGHTING INTEGRATION:
+When Lighting is not Auto, treat the selected lighting setup as a mandatory illumination constraint and express it through concrete light direction, shadow hardness, color temperature, and specular highlights—never just a bare label alone.
+Harmonize the selected lighting with the chosen Style's rendering medium (for example, realistic optical reflections for Photoreal vs. painted chiaroscuro or luminous edge highlights for Arcane/illustrated styles) without letting Style override the selected light source or mood.
+If the user explicitly named a specific light source in their Image Idea, reinforce it naturally rather than contradicting it.`;
 
     const systemPrompt = isGrok
       ? `You are the Grok Imagine prompt engine for Venice Prompt Studio.
@@ -367,10 +367,6 @@ Treat the selected style direction above as authoritative for rendering techniqu
 Do not restate those qualities later using redundant synonyms.
 Use the remaining prompt to strengthen the subject, environment, spatial relationships, and visually meaningful scene details.
 
-Apply this lighting direction:
-${lightingInstruction}
-${sharedLightingRules}
-
 Apply this shot direction:
 ${shotInstruction}
 ${sharedShotRules}
@@ -389,11 +385,6 @@ Apply the selected angle with unmistakable visual perspective cues within the se
 Preserve the user's explicit subject, action, setting, and scene details while applying the angle.
 ${sharedAngleRules}
 
-Apply this expression direction:
-${expressionInstruction}
-${intensityInstruction ? `\n${intensityInstruction}` : ""}
-${sharedExpressionRules}
-
 Apply this composition direction:
 ${compositionInstruction}
 COMPOSITION ENFORCEMENT:
@@ -403,15 +394,24 @@ Style may influence the visual treatment, but it must not override the selected 
 Use composition only to control subject placement, balance, spatial relationships, and organization within the frame.
 Do not allow composition to invent or alter the subject's appearance, wardrobe, setting, or other explicit details.
 
+Apply this expression direction:
+${expressionInstruction}
+${intensityInstruction ? `\n${intensityInstruction}` : ""}
+${sharedExpressionRules}
+
+Apply this lighting direction:
+${lightingInstruction}
+${sharedLightingRules}
+
 CONTROL CHECK:
 Before returning the final prompt, verify that every single detail from the user's Image Idea AND every explicitly selected non-Auto control listed in Active Selections is visibly expressed in the prompt without any contradictions or slider numbers (like "9/10").
 Never cut or drop parts of the user's Image Idea to shorten the prompt.
 Shot has authority over camera distance and framing scale.
 Camera Angle has authority over camera viewpoint, viewing direction, foreshortening, and intentional tilt, expressed with concrete visual geometry cues adapted to the pose.
-Lighting has authority over light direction, shadow contrast, and color temperature, harmonized with the selected Style.
-Expression must be applied naturally to visible facial features when Expression is not Auto, matching the requested Expression Intensity level without outputting numeric ratings.
 Composition must be applied within the selected shot and controls subject placement and spatial organization.
 Applying Composition must never remove, replace, or weaken an explicitly selected Shot.
+Expression must be applied naturally to visible facial features when Expression is not Auto, matching the requested Expression Intensity level without outputting numeric ratings.
+Lighting has authority over light direction, shadow contrast, and color temperature, harmonized with the selected Style.
 When Shot is not Auto, the final prompt must clearly express the selected shot through concrete framing and crop language, without requiring the shot name to appear in any fixed position.
 When Camera Angle is not Auto, the final prompt must clearly express the selected viewpoint through concrete camera-position, foreshortening, horizon, or tilt language.
 When Composition is not Auto, the final prompt must explicitly express the selected spatial arrangement.
@@ -421,11 +421,12 @@ Do not describe this verification in the output.
 
 Prioritize:
 - every single detail in the user's Image Idea
+- the selected shot framing, camera angle, and composition
 - the subject's action, pose, and expression when relevant
 - the subject's relationship to the environment
 - meaningful foreground, middle-ground, and background details
 - spatial depth and environmental continuity
-- the selected lighting, composition, and perspective
+- the selected lighting and style treatment
 - scene details that strengthen the user's concept without redesigning it
 
 Preserve the user's complete concept.
@@ -440,7 +441,7 @@ Keep phrasing compact and information-dense, using concise visual phrases separa
 Never omit or drop details from the user's Image Idea just to make the prompt shorter—if the user includes many details, expand the prompt length naturally so every single detail stays intact.
 Remove redundant adjectives and repeated style cues.
 Mention each important visual characteristic once.
-Prioritize every explicit detail from the user's Image Idea, relevant action and expression, environment, spatial relationships, selected lighting, camera angle and composition, and scene details that strengthen the user's concept without redesigning it.
+Prioritize every explicit detail from the user's Image Idea, selected shot framing, camera angle and composition, relevant action and expression, environment, spatial relationships, selected lighting, and scene details that strengthen the user's concept without redesigning it.
 
 Avoid narrative explanation, filler, and unnecessary interpretation.
 Include every detail that materially defines the user's scene and appearance.
@@ -467,10 +468,6 @@ Treat the selected style direction above as authoritative for rendering techniqu
 Do not restate those qualities later using redundant synonyms.
 Use the remaining prompt to strengthen the subject, environment, spatial relationships, and visually meaningful scene details.
 
-Apply this lighting direction:
-${lightingInstruction}
-${sharedLightingRules}
-
 Apply this shot direction:
 ${shotInstruction}
 ${sharedShotRules}
@@ -489,11 +486,6 @@ Apply the selected angle with unmistakable visual perspective cues within the se
 Preserve the user's explicit subject, action, setting, and scene details while applying the angle.
 ${sharedAngleRules}
 
-Apply this expression direction:
-${expressionInstruction}
-${intensityInstruction ? `\n${intensityInstruction}` : ""}
-${sharedExpressionRules}
-
 Apply this composition direction:
 ${compositionInstruction}
 COMPOSITION ENFORCEMENT:
@@ -503,15 +495,24 @@ Style may influence the visual treatment, but it must not override the selected 
 Use composition only to control subject placement, balance, spatial relationships, and organization within the frame.
 Do not allow composition to invent or alter the subject's appearance, wardrobe, setting, or other explicit details.
 
+Apply this expression direction:
+${expressionInstruction}
+${intensityInstruction ? `\n${intensityInstruction}` : ""}
+${sharedExpressionRules}
+
+Apply this lighting direction:
+${lightingInstruction}
+${sharedLightingRules}
+
 CONTROL CHECK:
 Before returning the final prompt, verify that every single detail from the user's Image Idea AND every explicitly selected non-Auto control listed in Active Selections is visibly expressed in the prompt without any contradictions or slider numbers (like "9/10").
 Never cut or drop parts of the user's Image Idea to hit a short length.
 Shot has authority over camera distance and framing scale.
 Camera Angle has authority over camera viewpoint, viewing direction, foreshortening, and intentional tilt, expressed with concrete visual geometry cues adapted to the pose.
-Lighting has authority over light direction, shadow contrast, and color temperature, harmonized with the selected Style.
-Expression must be applied naturally to visible facial features when Expression is not Auto, matching the requested Expression Intensity level without outputting numeric ratings.
 Composition must be applied within the selected shot and controls subject placement and spatial organization.
 Applying Composition must never remove, replace, or weaken an explicitly selected Shot.
+Expression must be applied naturally to visible facial features when Expression is not Auto, matching the requested Expression Intensity level without outputting numeric ratings.
+Lighting has authority over light direction, shadow contrast, and color temperature, harmonized with the selected Style.
 When Shot is not Auto, the final prompt must clearly express the selected shot through concrete framing and crop language, without requiring the shot name to appear in any fixed position.
 When Camera Angle is not Auto, the final prompt must clearly express the selected viewpoint through concrete camera-position, foreshortening, horizon, or tilt language.
 When Composition is not Auto, the final prompt must explicitly express the selected spatial arrangement.
@@ -521,7 +522,7 @@ Do not describe this verification in the output.
 
 Preserve the user's complete subject, details, and intent. Expand only with details that strengthen the visual scene.
 Construct the prompt in this natural order when relevant:
-subject and action, explicit user-provided appearance, hair, body, or wardrobe details, environment and spatial relationships, selected camera angle and composition, selected lighting, selected style treatment, essential atmosphere not already defined by the style.
+subject and action, explicit user-provided appearance, hair, body, or wardrobe details, environment and spatial relationships, selected shot framing, camera angle, and composition, selected lighting, selected style treatment, essential atmosphere not already defined by the style.
 
 STYLE RULES:
 - Write as a compact visual prompt, not prose or a story.
@@ -539,16 +540,16 @@ STYLE RULES:
 - Return only the finished prompt.`;
 
     const activeSelections = [
-      style && style !== "Auto" ? `Style: ${style}` : null,
-      lighting && lighting !== "Auto" ? `Lighting: ${lighting}` : null,
+      shot && shot !== "Auto" ? `Shot: ${shot}` : null,
+      angle && angle !== "Auto" ? `Camera Angle: ${angle}` : null,
       composition && composition !== "Auto"
         ? `Composition: ${composition}`
         : null,
-      shot && shot !== "Auto" ? `Shot: ${shot}` : null,
-      angle && angle !== "Auto" ? `Camera Angle: ${angle}` : null,
       expression && expression !== "Auto"
         ? `Expression: ${expression} (Intensity level: ${intensityTier} — express visually without writing numbers)`
         : null,
+      lighting && lighting !== "Auto" ? `Lighting: ${lighting}` : null,
+      style && style !== "Auto" ? `Style: ${style}` : null,
     ].filter(Boolean);
 
     const userMessage =
