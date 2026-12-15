@@ -92,6 +92,8 @@ function hasMissingActiveSelections(
       "Melancholy / Sad": [/melancholy/i, /sad/i, /sorrowful/i, /downcast/i],
       Smug: [/smug/i, /self[- ]satisfied/i, /knowing grin/i],
       Orgazmic: [/ecstatic/i, /peak pleasure/i, /squeezed.*shut/i, /flushed/i, /trembling/i, /gasping/i],
+      Sassy: [/sassy/i, /furrowed.*brow/i, /nose[- ]bridge/i, /pursed/i, /lifted cheek/i],
+      "Kissy Pucker": [/kissy/i, /pucker/i, /pursued/i, /pursed/i, /squinted/i, /kiss/i],
     };
     const patterns = exprPatterns[selections.expression] ?? [
       new RegExp(selections.expression.replace(/[.*+?^${}()|[\]\\]/g, "\\$&"), "i"),
@@ -312,7 +314,7 @@ export async function POST(request: Request) {
         "atmospheric glow enhance visual depth. " +
         "Exceptional material definition, intricate brushwork, and polished " +
         "fantasy-editorial rendering deliver collectible-quality artwork. " +
-        "Apply artistic richness to lighting, atmosphere, and rendering only. " +
+        "Apply artistic richness to lighting, atmosphere, and rendering only. "
         "Treat selected wardrobe descriptions as exact design specifications. " +
         "Preserve garment shape, coverage, fabric, colors, and construction. " +
         "Keep plain fabrics completely plain, without invented embroidery, " +
@@ -445,6 +447,10 @@ Never drop, soften, or replace a non-Auto Camera Angle with a neutral eye-level 
       Smug: `SMUG EXPRESSION: Subtly raised chin, heavy-lidded self-satisfied eyes, closed-lip or one-sided knowing grin, relaxed superior composure.`,
 
       Orgazmic: `INTENSE ECSTATIC RELEASE EXPRESSION: Eyes tightly squeezed or fluttering shut with crinkled lids and brows, flushed skin across cheeks and neck, parted trembling or gasping lips, slight head tilt or breathy release conveying overwhelming peak pleasure.`,
+
+      Sassy: `SASSY EXPRESSION: Furrowed and knitted brows with subtle nose-bridge crinkles, wide expressive eyes with crinkling outer corners and a playful side glance, lifted cheeks, a pursed or puckered mouth pulled slightly to one side, and a lively tilted head conveying bold attitude and cheeky humor.`,
+
+      "Kissy Pucker": `KISSY PUCKER EXPRESSION: Purse-lipped kissing pucker with lips gathered forward and slightly wrinkled, softly squinted or fluttered eyes with expressive lashes, relaxed or lightly raised brows, and a playful forward or tilted head lean.`,
     };
 
     const expressionInstruction =
