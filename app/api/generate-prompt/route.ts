@@ -1,5 +1,187 @@
 import { NextResponse } from "next/server";
 
+type SelectionCheckInput = {
+  shot?: string;
+  angle?: string;
+  composition?: string;
+  expression?: string;
+  lighting?: string;
+};
+
+function hasMissingActiveSelections(
+  generatedPrompt: string,
+  selections: SelectionCheckInput
+): string[] {
+  const lower = generatedPrompt.toLowerCase();
+  const missing: string[] = [];
+
+  if (selections.shot && selections.shot !== "Auto") {
+    const shotPatterns: Record<string, RegExp[]> = {
+      "Extreme Close-Up": [/extreme close-?up/i, /tightly crop/i, /small section/i, /portion of/i],
+      "Close-Up": [/close-?up/i, /head and face/i, /facial/i, /neck/i, /collarbone/i, /shoulders/i],
+      "Medium Shot": [/medium shot/i, /waist[- ]up/i, /mid-torso/i, /upper body/i],
+      "Full Shot": [/full shot/i, /head to toe/i, /entire .*(figure|subject)/i, /full[- ]length/i],
+      "Wide Shot": [/wide shot/i, /broad surrounding/i, /surrounding environment/i, /distance/i],
+      "Extreme Wide Shot": [/extreme wide/i, /expansive/i, /sweeping/i, /vast/i, /landscape dominates/i],
+    };
+    const patterns = shotPatterns[selections.shot] ?? [
+      new RegExp(selections.shot.replace(/[.*+?^${}()|[\]\\]/g, "\\$&"), "i"),
+    ];
+    if (!patterns.some((re) => re.test(lower))) {
+      missing.push(`Shot: ${selections.shot}`);
+    }
+  }
+
+  if (selections.angle && selections.angle !== "Auto") {
+    const anglePatterns: Record<string, RegExp[]> = {
+      "Eye Level": [/eye[- ]level/i, /horizontal viewing/i, /level with/i],
+      "Low Angle": [/low[- ]angle/i, /upward/i, /looking up/i, /below/i],
+      "High Angle": [/high[- ]angle/i, /downward/i, /looking down/i, /above/i],
+      Overhead: [/overhead/i, /top[- ]down/i, /bird'?s[- ]eye/i, /directly above/i],
+      "Dutch Angle": [/dutch/i, /cant(ed|ing)/i, /tilt(ed|ing)/i, /diagonal/i, /slanted/i],
+      "Ground Level": [/ground[- ]level/i, /flush on the (floor|ground)/i, /low to the (floor|ground)/i],
+    };
+    const patterns = anglePatterns[selections.angle] ?? [
+      new RegExp(selections.angle.replace(/[.*+?^${}()|[\]\\]/g, "\\$&"), "i"),
+    ];
+    if (!patterns.some((re) => re.test(lower))) {
+      missing.push(`Camera Angle: ${selections.angle}`);
+    }
+  }
+
+  if (selections.composition && selections.composition !== "Auto") {
+    const compPatterns: Record<string, RegExp[]> = {
+      Centered: [/center(ed)?/i, /middle of the frame/i],
+      "Rule of Thirds": [/rule of thirds/i, /(left|right) third/i],
+      Symmetrical: [/symmetr(y|ical)/i, /central axis/i, /balanced on both sides/i],
+      "Layered Depth": [/layered depth/i, /foreground.*midground.*background/i, /spatial depth/i],
+      "Leading Lines": [/leading lines/i, /visual path/i, /converging/i, /lines.*draw/i],
+      Dynamic: [/dynamic/i, /asymmetr(y|ic)/i, /diagonal/i, /movement/i, /energy/i],
+    };
+    const patterns = compPatterns[selections.composition] ?? [
+      new RegExp(selections.composition.replace(/[.*+?^${}()|[\]\\]/g, "\\$&"), "i"),
+    ];
+    if (!patterns.some((re) => re.test(lower))) {
+      missing.push(`Composition: ${selections.composition}`);
+    }
+  }
+
+  if (selections.expression && selections.expression !== "Auto") {
+    const exprPatterns: Record<string, RegExp[]> = {
+      Neutral: [/neutral/i, /relaxed/i, /unforced/i, /composed/i],
+      "Subtle Smile": [/subtle smile/i, /gentle.*smile/i, /soft.*smile/i, /upward lift/i],
+      Smirk: [/smirk/i, /asymmetric/i, /one corner/i, /knowing/i],
+      Serious: [/serious/i, /focused/i, /intense/i, /set jaw/i],
+      Surprised: [/surprised/i, /raised eyebrows/i, /widened eyes/i, /astonish/i],
+      Wistful: [/wistful/i, /longing/i, /reflective/i, /distant gaze/i],
+      Playful: [/playful/i, /lively/i, /crinkl/i, /cheerful/i],
+      Wink: [/wink/i, /one eye.*shut/i, /crow'?s[- ]feet/i],
+      "Tongue Out": [/tongue/i],
+      Mischievous: [/mischievous/i, /sly/i, /cheeky/i, /bratty/i],
+      Sultry: [/sultry/i, /heavy[- ]lidded/i, /alluring/i, /parted.*lips/i, /smolder/i],
+      Fierce: [/fierce/i, /narrowed.*eyes/i, /defian/i, /commanding/i],
+      Pouty: [/pout(y|ing)/i, /lower lip/i, /furrowed/i, /petulant/i],
+      Laughing: [/laugh(ing)?/i, /open[- ]mouthed laugh/i, /crescent/i],
+      Shy: [/shy/i, /bashful/i, /downcast/i, /tucked chin/i],
+      Confident: [/confident/i, /self[- ]assured/i, /steady eye contact/i],
+      "Awe / Wonder": [/awe/i, /wonder/i, /amazement/i, /breathless/i],
+      "Bored / Unimpressed": [/bored/i, /unimpressed/i, /half[- ]lidded/i, /deadpan/i, /detachment/i],
+      "Flirty / Coy": [/flirty/i, /coy/i, /side[- ]eye/i, /teasing/i],
+      Shocked: [/shock(ed)?/i, /stunned/i, /disbelief/i, /dropped.*mouth/i],
+      Skeptical: [/skeptical/i, /one eyebrow/i, /doubt/i, /scrutiny/i],
+      "Melancholy / Sad": [/melancholy/i, /sad/i, /sorrowful/i, /downcast/i],
+      Smug: [/smug/i, /self[- ]satisfied/i, /knowing grin/i],
+      Orgazmic: [/ecstatic/i, /peak pleasure/i, /squeezed.*shut/i, /flushed/i, /trembling/i, /gasping/i],
+    };
+    const patterns = exprPatterns[selections.expression] ?? [
+      new RegExp(selections.expression.replace(/[.*+?^${}()|[\]\\]/g, "\\$&"), "i"),
+    ];
+    if (!patterns.some((re) => re.test(lower))) {
+      missing.push(`Expression: ${selections.expression}`);
+    }
+  }
+
+  if (selections.lighting && selections.lighting !== "Auto") {
+    const lightPatterns: Record<string, RegExp[]> = {
+      "Natural Daylight": [/daylight/i, /sunlight/i, /sky fill/i],
+      "Golden Hour": [/golden hour/i, /amber/i, /honeyed/i, /low[- ]angle.*sun/i],
+      "Overcast / Diffused": [/overcast/i, /diffused/i, /cloud cover/i, /wraparound/i],
+      "Window Light": [/window light/i, /side window/i, /daylight.*window/i],
+      "Soft Studio": [/soft studio/i, /diffused key/i, /catchlight/i, /studio/i],
+      "Rim Light": [/rim light/i, /backlight/i, /halo/i, /silhouette edge/i],
+      "Backlit / Sunflare": [/backlit/i, /sunflare/i, /flare/i, /translucent/i],
+      Chiaroscuro: [/chiaroscuro/i, /high[- ]contrast/i, /deep.*shadows/i],
+      "Moody Low-Key": [/low[- ]key/i, /moody/i, /dim/i, /shadow[- ]rich/i],
+      "Neon / Cyberpunk": [/neon/i, /cyberpunk/i, /magenta/i, /cyan/i],
+      "Volumetric God Rays": [/volumetric/i, /god rays/i, /shafts/i, /beams of.*light/i],
+      "Candlelight / Warm Practical": [/candlelight/i, /candle/i, /warm practical/i, /flickering/i],
+    };
+    const patterns = lightPatterns[selections.lighting] ?? [
+      new RegExp(selections.lighting.replace(/[.*+?^${}()|[\]\\]/g, "\\$&"), "i"),
+    ];
+    if (!patterns.some((re) => re.test(lower))) {
+      missing.push(`Lighting: ${selections.lighting}`);
+    }
+  }
+
+  return missing;
+}
+
+async function requestVenicePrompt(
+  apiKey: string,
+  systemPrompt: string,
+  userMessage: string,
+  temperature: number
+): Promise<{ ok: boolean; prompt?: string; error?: string; status?: number }> {
+  const response = await fetch(
+    "https://api.venice.ai/api/v1/chat/completions",
+    {
+      method: "POST",
+      headers: {
+        Authorization: `Bearer ${apiKey}`,
+        "Content-Type": "application/json",
+      },
+      body: JSON.stringify({
+        model: "venice-uncensored",
+        messages: [
+          {
+            role: "system",
+            content: systemPrompt,
+          },
+          {
+            role: "user",
+            content: userMessage,
+          },
+        ],
+        temperature,
+      }),
+    }
+  );
+
+  if (!response.ok) {
+    const details = await response.text();
+    console.error("Venice API error:", response.status, details);
+    return {
+      ok: false,
+      status: response.status,
+      error: "Venice could not generate the prompt.",
+    };
+  }
+
+  const data = await response.json();
+  const prompt = data?.choices?.[0]?.message?.content?.trim();
+
+  if (!prompt) {
+    return {
+      ok: false,
+      status: 502,
+      error: "Venice returned an empty response.",
+    };
+  }
+
+  return { ok: true, prompt };
+}
+
 export async function POST(request: Request) {
   try {
     const {
@@ -406,6 +588,7 @@ ${sharedLightingRules}
 CONTROL CHECK:
 Before returning the final prompt, verify that every single detail from the user's Image Idea AND every explicitly selected non-Auto control listed in Active Selections is visibly expressed in the prompt without any contradictions or slider numbers (like "9/10").
 Never cut or drop parts of the user's Image Idea to shorten the prompt.
+Style controls visual treatment and must anchor the prompt first without being restated with redundant synonyms.
 Shot has authority over camera distance and framing scale.
 Camera Angle has authority over camera viewpoint, viewing direction, foreshortening, and intentional tilt, expressed with concrete visual geometry cues adapted to the pose.
 Composition must be applied within the selected shot and controls subject placement and spatial organization.
@@ -415,18 +598,15 @@ Lighting has authority over light direction, shadow contrast, and color temperat
 When Shot is not Auto, the final prompt must clearly express the selected shot through concrete framing and crop language, without requiring the shot name to appear in any fixed position.
 When Camera Angle is not Auto, the final prompt must clearly express the selected viewpoint through concrete camera-position, foreshortening, horizon, or tilt language.
 When Composition is not Auto, the final prompt must explicitly express the selected spatial arrangement.
-Style controls visual treatment and must remain clearly expressed.
 If any detail from the user's Image Idea or any selected control is missing or contradicted, revise the prompt before returning it.
 Do not describe this verification in the output.
 
-Prioritize:
-- every single detail in the user's Image Idea
+Prioritize in this order:
+- the selected style treatment first
 - the selected shot framing, camera angle, and composition
-- the subject's action, pose, and expression when relevant
-- the subject's relationship to the environment
-- meaningful foreground, middle-ground, and background details
-- spatial depth and environmental continuity
-- the selected lighting and style treatment
+- every single detail in the user's Image Idea (subject, action, appearance, hair, body, wardrobe, and environment)
+- the subject's expression when relevant
+- spatial depth, environmental continuity, and the selected lighting
 - scene details that strengthen the user's concept without redesigning it
 
 Preserve the user's complete concept.
@@ -441,7 +621,7 @@ Keep phrasing compact and information-dense, using concise visual phrases separa
 Never omit or drop details from the user's Image Idea just to make the prompt shorter—if the user includes many details, expand the prompt length naturally so every single detail stays intact.
 Remove redundant adjectives and repeated style cues.
 Mention each important visual characteristic once.
-Prioritize every explicit detail from the user's Image Idea, selected shot framing, camera angle and composition, relevant action and expression, environment, spatial relationships, selected lighting, and scene details that strengthen the user's concept without redesigning it.
+Prioritize in this order: selected style treatment first, selected shot framing, camera angle, and composition, every explicit detail from the user's Image Idea (subject, action, appearance, wardrobe, and environment), relevant expression, and selected lighting.
 
 Avoid narrative explanation, filler, and unnecessary interpretation.
 Include every detail that materially defines the user's scene and appearance.
@@ -507,6 +687,7 @@ ${sharedLightingRules}
 CONTROL CHECK:
 Before returning the final prompt, verify that every single detail from the user's Image Idea AND every explicitly selected non-Auto control listed in Active Selections is visibly expressed in the prompt without any contradictions or slider numbers (like "9/10").
 Never cut or drop parts of the user's Image Idea to hit a short length.
+Style controls visual treatment and must anchor the prompt first without being restated with redundant synonyms.
 Shot has authority over camera distance and framing scale.
 Camera Angle has authority over camera viewpoint, viewing direction, foreshortening, and intentional tilt, expressed with concrete visual geometry cues adapted to the pose.
 Composition must be applied within the selected shot and controls subject placement and spatial organization.
@@ -516,18 +697,17 @@ Lighting has authority over light direction, shadow contrast, and color temperat
 When Shot is not Auto, the final prompt must clearly express the selected shot through concrete framing and crop language, without requiring the shot name to appear in any fixed position.
 When Camera Angle is not Auto, the final prompt must clearly express the selected viewpoint through concrete camera-position, foreshortening, horizon, or tilt language.
 When Composition is not Auto, the final prompt must explicitly express the selected spatial arrangement.
-Style controls visual treatment and must remain clearly expressed.
 If any detail from the user's Image Idea or any selected control is missing or contradicted, revise the prompt before returning it.
 Do not describe this verification in the output.
 
 Preserve the user's complete subject, details, and intent. Expand only with details that strengthen the visual scene.
 Construct the prompt in this natural order when relevant:
-subject and action, explicit user-provided appearance, hair, body, or wardrobe details, environment and spatial relationships, selected shot framing, camera angle, and composition, selected lighting, selected style treatment, essential atmosphere not already defined by the style.
+selected style treatment first, selected shot framing, camera angle, and composition, subject and action, explicit user-provided appearance, hair, body, or wardrobe details, environment and spatial relationships, expression, selected lighting, essential atmosphere not already defined by the style.
 
 STYLE RULES:
 - Write as a compact visual prompt, not prose or a story.
 - Prefer visual phrases separated by commas.
-- Lead with the main subject immediately.
+- Lead with the selected style treatment immediately.
 - Use concrete visible details instead of abstract descriptions.
 - Use concrete scene details, spatial relationships, environmental depth, and visible subject-environment interactions when useful.
 - Keep added details internally consistent with the user's idea.
@@ -540,68 +720,62 @@ STYLE RULES:
 - Return only the finished prompt.`;
 
     const activeSelections = [
-      shot && shot !== "Auto" ? `Shot: ${shot}` : null,
-      angle && angle !== "Auto" ? `Camera Angle: ${angle}` : null,
+      style && style !== "Auto" ? `- Style: ${style}` : null,
+      shot && shot !== "Auto" ? `- Shot: ${shot}` : null,
+      angle && angle !== "Auto" ? `- Camera Angle: ${angle}` : null,
       composition && composition !== "Auto"
-        ? `Composition: ${composition}`
+        ? `- Composition: ${composition}`
         : null,
       expression && expression !== "Auto"
-        ? `Expression: ${expression} (Intensity level: ${intensityTier} — express visually without writing numbers)`
+        ? `- Expression: ${expression} (Intensity level: ${intensityTier} — express visually without writing numbers)`
         : null,
-      lighting && lighting !== "Auto" ? `Lighting: ${lighting}` : null,
-      style && style !== "Auto" ? `Style: ${style}` : null,
+      lighting && lighting !== "Auto" ? `- Lighting: ${lighting}` : null,
     ].filter(Boolean);
 
     const userMessage =
       activeSelections.length > 0
-        ? `Complete Image Idea (preserve every detail): ${idea.trim()}\nActive Selections (must all be included): ${activeSelections.join(" | ")}`
-        : `Complete Image Idea (preserve every detail): ${idea.trim()}`;
+        ? `Complete Image Idea (preserve every detail):\n${idea.trim()}\n\nActive Selections (EVERY single one below must be clearly expressed in the output):\n${activeSelections.join("\n")}`
+        : `Complete Image Idea (preserve every detail):\n${idea.trim()}`;
 
-    const response = await fetch(
-      "https://api.venice.ai/api/v1/chat/completions",
-      {
-        method: "POST",
-        headers: {
-          Authorization: `Bearer ${apiKey}`,
-          "Content-Type": "application/json",
-        },
-        body: JSON.stringify({
-          model: "venice-uncensored",
-          messages: [
-            {
-              role: "system",
-              content: systemPrompt,
-            },
-            {
-              role: "user",
-              content: userMessage,
-            },
-          ],
-          temperature: 0.7,
-        }),
-      }
+    const initialResult = await requestVenicePrompt(
+      apiKey,
+      systemPrompt,
+      userMessage,
+      0.4
     );
 
-    if (!response.ok) {
-      const details = await response.text();
-      console.error("Venice API error:", response.status, details);
+    if (!initialResult.ok || !initialResult.prompt) {
       return NextResponse.json(
-        { error: "Venice could not generate the prompt." },
-        { status: 502 }
+        { error: initialResult.error || "Venice could not generate the prompt." },
+        { status: initialResult.status || 502 }
       );
     }
 
-    const data = await response.json();
-    const prompt = data?.choices?.[0]?.message?.content?.trim();
+    let finalPrompt = initialResult.prompt;
 
-    if (!prompt) {
-      return NextResponse.json(
-        { error: "Venice returned an empty response." },
-        { status: 502 }
+    const missing = hasMissingActiveSelections(finalPrompt, {
+      shot,
+      angle,
+      composition,
+      expression,
+      lighting,
+    });
+
+    if (missing.length > 0 && activeSelections.length > 0) {
+      const retryMessage = `${userMessage}\n\nMISSING IN PREVIOUS ATTEMPT (you MUST explicitly include concrete visual cues for each of these now): ${missing.join(" | ")}`;
+      const retryResult = await requestVenicePrompt(
+        apiKey,
+        systemPrompt,
+        retryMessage,
+        0.25
       );
+
+      if (retryResult.ok && retryResult.prompt) {
+        finalPrompt = retryResult.prompt;
+      }
     }
 
-    return NextResponse.json({ prompt });
+    return NextResponse.json({ prompt: finalPrompt });
   } catch (error) {
     console.error("Prompt route error:", error);
     return NextResponse.json(
