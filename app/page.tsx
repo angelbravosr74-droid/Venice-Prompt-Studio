@@ -24,32 +24,6 @@ const STYLE_OPTIONS = [
   "Graphite Sketch",
 ];
 
-const LIGHTING_OPTIONS = [
-  "Auto",
-  "Natural Daylight",
-  "Golden Hour",
-  "Overcast / Diffused",
-  "Window Light",
-  "Soft Studio",
-  "Rim Light",
-  "Backlit / Sunflare",
-  "Chiaroscuro",
-  "Moody Low-Key",
-  "Neon / Cyberpunk",
-  "Volumetric God Rays",
-  "Candlelight / Warm Practical",
-];
-
-const COMPOSITION_OPTIONS = [
-  "Auto",
-  "Centered",
-  "Rule of Thirds",
-  "Symmetrical",
-  "Layered Depth",
-  "Leading Lines",
-  "Dynamic",
-];
-
 const SHOT_OPTIONS = [
   "Auto",
   "Extreme Close-Up",
@@ -68,6 +42,16 @@ const ANGLE_OPTIONS = [
   "Overhead",
   "Dutch Angle",
   "Ground Level",
+];
+
+const COMPOSITION_OPTIONS = [
+  "Auto",
+  "Centered",
+  "Rule of Thirds",
+  "Symmetrical",
+  "Layered Depth",
+  "Leading Lines",
+  "Dynamic",
 ];
 
 const EXPRESSION_OPTIONS = [
@@ -98,45 +82,61 @@ const EXPRESSION_OPTIONS = [
   "Orgazmic",
 ];
 
+const LIGHTING_OPTIONS = [
+  "Auto",
+  "Natural Daylight",
+  "Golden Hour",
+  "Overcast / Diffused",
+  "Window Light",
+  "Soft Studio",
+  "Rim Light",
+  "Backlit / Sunflare",
+  "Chiaroscuro",
+  "Moody Low-Key",
+  "Neon / Cyberpunk",
+  "Volumetric God Rays",
+  "Candlelight / Warm Practical",
+];
+
 type SectionKey =
   | "model"
   | "style"
-  | "lighting"
-  | "composition"
   | "shot"
   | "angle"
-  | "expression";
+  | "composition"
+  | "expression"
+  | "lighting";
 
 const ALL_SECTIONS: SectionKey[] = [
   "model",
   "style",
-  "lighting",
-  "composition",
   "shot",
   "angle",
+  "composition",
   "expression",
+  "lighting",
 ];
 
 export default function Home() {
   const [idea, setIdea] = useState("");
   const [model, setModel] = useState("Chroma");
   const [style, setStyle] = useState("Auto");
-  const [lighting, setLighting] = useState("Auto");
-  const [composition, setComposition] = useState("Auto");
   const [shot, setShot] = useState("Auto");
   const [angle, setAngle] = useState("Auto");
+  const [composition, setComposition] = useState("Auto");
   const [expression, setExpression] = useState("Auto");
   const [intensity, setIntensity] = useState(5);
+  const [lighting, setLighting] = useState("Auto");
   const [prompt, setPrompt] = useState("");
   const [loading, setLoading] = useState(false);
   const [openSections, setOpenSections] = useState<Record<SectionKey, boolean>>({
     model: true,
     style: true,
-    lighting: true,
-    composition: true,
     shot: true,
     angle: true,
+    composition: true,
     expression: true,
+    lighting: true,
   });
   const ideaLoaded = useRef(false);
 
@@ -171,11 +171,11 @@ export default function Home() {
     setOpenSections({
       model: open,
       style: open,
-      lighting: open,
-      composition: open,
       shot: open,
       angle: open,
+      composition: open,
       expression: open,
+      lighting: open,
     });
   }
 
@@ -237,7 +237,8 @@ export default function Home() {
     options: string[],
     selectedValue: string,
     onSelect: (value: string) => void,
-    largeChips = false
+    largeChips = false,
+    badgeOverride?: string
   ) {
     const isOpen = openSections[sectionKey];
 
@@ -282,7 +283,7 @@ export default function Home() {
               fontWeight: 700,
             }}
           >
-            <span>{selectedValue}</span>
+            <span>{badgeOverride ?? selectedValue}</span>
             <span style={{ color: "#b8b3c2", fontSize: "0.8rem" }}>
               {isOpen ? "▲" : "▼"}
             </span>
@@ -328,6 +329,10 @@ export default function Home() {
   }
 
   const allOpen = ALL_SECTIONS.every((key) => openSections[key]);
+  const expressionBadge =
+    expression === "Auto"
+      ? "Auto"
+      : `${expression} (${intensity}/10 · ${intensityTier})`;
 
   return (
     <main
@@ -477,22 +482,6 @@ export default function Home() {
             setStyle
           )}
 
-          {renderChipSection(
-            "lighting",
-            "Lighting",
-            LIGHTING_OPTIONS,
-            lighting,
-            setLighting
-          )}
-
-          {renderChipSection(
-            "composition",
-            "Composition",
-            COMPOSITION_OPTIONS,
-            composition,
-            setComposition
-          )}
-
           {renderChipSection("shot", "Shot", SHOT_OPTIONS, shot, setShot)}
 
           {renderChipSection(
@@ -504,16 +493,30 @@ export default function Home() {
           )}
 
           {renderChipSection(
+            "composition",
+            "Composition",
+            COMPOSITION_OPTIONS,
+            composition,
+            setComposition
+          )}
+
+          {renderChipSection(
             "expression",
             "Expression",
             EXPRESSION_OPTIONS,
             expression,
-            setExpression
+            setExpression,
+            false,
+            expressionBadge
           )}
 
           <div
             style={{
-              marginTop: "24px",
+              marginTop: "14px",
+              background: "rgba(16, 13, 22, 0.72)",
+              border: "1px solid #362c42",
+              borderRadius: "14px",
+              padding: "12px 14px",
               opacity: intensityDisabled ? 0.5 : 1,
             }}
           >
@@ -564,6 +567,14 @@ export default function Home() {
               <span>Extreme</span>
             </div>
           </div>
+
+          {renderChipSection(
+            "lighting",
+            "Lighting",
+            LIGHTING_OPTIONS,
+            lighting,
+            setLighting
+          )}
 
           <button
             type="button"
