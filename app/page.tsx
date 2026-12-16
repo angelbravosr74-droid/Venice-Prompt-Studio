@@ -42,6 +42,8 @@ const ANGLE_OPTIONS = [
   "Overhead",
   "Dutch Angle",
   "Ground Level",
+  "Front Worm's-Eye View",
+  "Rear Worm's-Eye View",
 ];
 
 const COMPOSITION_OPTIONS = [
