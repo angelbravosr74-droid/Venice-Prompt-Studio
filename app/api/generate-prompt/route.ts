@@ -34,12 +34,14 @@ function hasMissingActiveSelections(
 
   if (selections.angle && selections.angle !== "Auto") {
     const anglePatterns: Record<string, RegExp[]> = {
-      "Eye Level": [/eye[- ]level/i, /horizontal viewing/i, /level with/i],
-      "Low Angle": [/low[- ]angle/i, /upward/i, /looking up/i, /below/i],
-      "High Angle": [/high[- ]angle/i, /downward/i, /looking down/i, /above/i],
-      Overhead: [/overhead/i, /top[- ]down/i, /bird'?s[- ]eye/i, /directly above/i],
-      "Dutch Angle": [/dutch/i, /cant(ed|ing)/i, /tilt(ed|ing)/i, /diagonal/i, /slanted/i],
-      "Ground Level": [/ground[- ]level/i, /flush on the (floor|ground)/i, /low to the (floor|ground)/i],
+      "Eye Level": [/eye[- ]level/i, /horizontal viewing axis/i, /without upward or downward tilt/i],
+      "Low Angle": [/low[- ]angle/i, /below the subject/i, /angled upward/i, /upward perspective/i],
+      "High Angle": [/high[- ]angle/i, /above the subject/i, /angled downward/i, /downward perspective/i],
+      Overhead: [/overhead/i, /top[- ]down/i, /vertically downward/i, /90-degree/i, /directly above/i],
+      "Dutch Angle": [/dutch/i, /rotated 25/i, /tilted horizon/i, /diagonal composition/i, /canted/i],
+      "Ground Level": [/ground[- ]level/i, /immediately above the ground/i, /surface-level perspective/i],
+      "Front Worm's-Eye View": [/worm'?s[- ]eye/i, /directly in front.*looking sharply upward/i, /frontal low-angle/i],
+      "Rear Worm's-Eye View": [/worm'?s[- ]eye/i, /directly behind.*looking sharply upward/i, /rear low-angle/i],
     };
     const patterns = anglePatterns[selections.angle] ?? [
       new RegExp(selections.angle.replace(/[.*+?^${}()|[\]\\]/g, "\\$&"), "i"),
@@ -280,17 +282,21 @@ Never describe waist-up framing or lower-body clothing/legs in a Close-Up or Ext
     const angleInstructions: Record<string, string> = {
       Auto: `Choose the camera viewpoint that best supports the user's idea. Make a deliberate camera-position decision when it improves the scene, while remaining compatible with the selected Shot, Composition, and Style. Do not invent or redesign subject or scene details merely to create an angle.`,
 
-      "Eye Level": `EYE-LEVEL VIEWPOINT: Camera positioned level with the subject's eyes on a horizontal viewing axis with zero upward or downward tilt, maintaining neutral head alignment and straight parallel verticals.`,
+      "Eye Level": `Camera positioned at the subject's eye level with a straight, horizontal viewing axis. Natural perspective without upward or downward tilt.`,
 
-      "Low Angle": `LOW-ANGLE VIEWPOINT: Camera positioned below the subject and angled upward. Adapt the upward geometry naturally to the subject's pose and shot distance—such as upward foreshortening, looking upward along the figure or mirror plane, visible underside of the chin/jawline when facing forward, or upward-converging room/background lines—without pasting anatomical cues that contradict the subject's pose.`,
+      "Low Angle": `Camera positioned distinctly below the subject, angled upward. Emphasize upward perspective, increased visual height, and noticeable vertical depth.`,
 
-      "High Angle": `HIGH-ANGLE VIEWPOINT: Camera positioned above the subject and angled downward at an oblique tilt. Adapt the downward geometry naturally to the subject's pose and shot distance—such as downward perspective across the crown of the head and shoulders, foreshortened lower body when visible, or downward-sloping floor/counter surfaces.`,
+      "High Angle": `Camera positioned distinctly above the subject, angled downward. Clearly reveal upper surfaces and downward perspective.`,
 
-      Overhead: `OVERHEAD 90-DEGREE TOP-DOWN VIEWPOINT: Camera suspended directly above the scene pointing straight down vertically toward the ground plane (bird's-eye top-down view), showing the top of the subject's head and shoulders from directly above with the floor or surface flatly beneath them.`,
+      Overhead: `Camera positioned directly above the subject, looking vertically downward at a strict 90-degree angle. True top-down perspective without diagonal tilt.`,
 
-      "Dutch Angle": `PRONOUNCED DUTCH ANGLE (CANTED TILTED FRAME): Camera deliberately rolled 20 to 30 degrees on its lens axis so the frame tilts diagonally, creating a visibly slanted horizon line and diagonally leaning verticals without changing shot distance.`,
+      "Dutch Angle": `Camera deliberately rotated 25-35 degrees around its viewing axis, creating a visibly tilted horizon and dramatic diagonal composition.`,
 
-      "Ground Level": `EXTREME GROUND-LEVEL VIEWPOINT: Camera lens resting virtually flush on the floor or ground surface looking forward and slightly upward across the ground plane, emphasizing foreground surface texture right in front of the lens.`,
+      "Ground Level": `Camera positioned immediately above the ground with a horizontal viewing axis. Emphasize foreground depth and surface-level perspective without upward tilt.`,
+
+      "Front Worm's-Eye View": `Camera positioned at ground level directly in front of the subject, looking sharply upward. Extreme frontal low-angle perspective with pronounced foreshortening and dramatic vertical depth.`,
+
+      "Rear Worm's-Eye View": `Camera positioned at ground level directly behind the subject, looking sharply upward. Extreme rear low-angle perspective with pronounced foreshortening and dramatic vertical depth.`,
     };
 
     const angleInstruction = angleInstructions[angle] ?? angleInstructions.Auto;
