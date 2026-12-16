@@ -93,7 +93,7 @@ function hasMissingActiveSelections(
       Smug: [/smug/i, /self[- ]satisfied/i, /knowing grin/i],
       Orgazmic: [/ecstatic/i, /peak pleasure/i, /squeezed.*shut/i, /flushed/i, /trembling/i, /gasping/i],
       Sassy: [/sassy/i, /furrowed.*brow/i, /nose[- ]bridge/i, /pursed/i, /lifted cheek/i],
-      "Kissy Pucker": [/pucker/i, /kiss/i, /lips.*forward/i, /squint/i, /lashes/i],
+      "Kissy Pucker": [/pucker/i, /kiss/i, /closed lips/i, /squint/i, /gathered.*forward/i],
     };
     const patterns = exprPatterns[selections.expression] ?? [
       new RegExp(selections.expression.replace(/[.*+?^${}()|[\]\\]/g, "\\$&"), "i"),
@@ -372,7 +372,7 @@ Never drop, soften, or replace a non-Auto Camera Angle with a neutral eye-level 
 
       Sassy: `SASSY EXPRESSION: Furrowed and knitted brows with subtle nose-bridge crinkles, wide expressive eyes with crinkling outer corners and a playful side glance, lifted cheeks, a pursed or puckered mouth pulled slightly to one side, and a lively tilted head conveying bold attitude and cheeky humor.`,
 
-      "Kissy Pucker": `KISSY PUCKER EXPRESSION: Full, rounded lips tightly puckered and pushed forward in a distinct kissing pucker with natural vertical lip texture and subtle cheek lift, paired with softly squinted or fluttering eyes framed by prominent upper and lower lashes, relaxed or lightly raised brows, and a centered, slightly forward-leaning head pose without lopsided distortion.`,
+      "Kissy Pucker": `KISSY PUCKER EXPRESSION: Closed lips pressed and gathered tightly forward into a rounded, vertical-lined kissing pucker with no open mouth gap, paired with softly squinted or gently closed eyes with long prominent upper and lower lashes, relaxed or lightly raised brows, and a centered face leaning slightly forward.`,
     };
 
     const expressionInstruction =
