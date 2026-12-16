@@ -62,7 +62,44 @@ function hasMissingActiveSelections(
       new RegExp(selections.composition.replace(/[.*+?^${}()|[\]\\]/g, "\\$&"), "i"),
     ];
     if (!patterns.some((re) => re.test(lower))) {
-      missing.push(`Composition: ${selections.composition}`); } }  if (selections.expression && selections.expression !== "Auto") { const exprPatterns: Record<string, RegExp[]> = { Neutral: [/neutral/i, /relaxed/i, /unforced/i, /composed/i], "Subtle Smile": [/subtle smile/i, /gentle.*smile/i, /soft.*smile/i, /upward lift/i], Smirk: [/smirk/i, /asymmetric/i, /one corner/i, /knowing/i], Serious: [/serious/i, /focused/i, /intense/i, /set jaw/i], Surprised: [/surprised/i, /raised eyebrows/i, /widened eyes/i, /astonish/i], Wistful: [/wistful/i, /longing/i, /reflective/i, /distant gaze/i], Playful: [/playful/i, /lively/i, /crinkl/i, /cheerful/i], Wink: [/wink/i, /one eye.*shut/i, /crow'?s[- ]feet/i], "Tongue Out": [/tongue/i], Mischievous: [/mischievous/i, /sly/i, /cheeky/i, /bratty/i], Sultry: [/sultry/i, /heavy[- ]lidded/i, /alluring/i, /parted.*lips/i, /smolder/i], Fierce: [/fierce/i, /narrowed.*eyes/i, /defian/i, /commanding/i], Pouty: [/pout(y\vert{}ing)/i, /lower lip/i, /furrowed/i, /petulant/i], Laughing: [/laugh(ing)?/i, /open[- ]mouthed laugh/i, /crescent/i], Shy: [/shy/i, /bashful/i, /downcast/i, /tucked chin/i], Confident: [/confident/i, /self[- ]assured/i, /steady eye contact/i], "Awe / Wonder": [/awe/i, /wonder/i, /amazement/i, /breathless/i], "Bored / Unimpressed": [/bored/i, /unimpressed/i, /half[- ]lidded/i, /deadpan/i, /detachment/i], "Flirty / Coy": [/flirty/i, /coy/i, /side[- ]eye/i, /teasing/i], Shocked: [/shock(ed)?/i, /stunned/i, /disbelief/i, /dropped.*mouth/i], Skeptical: [/skeptical/i, /one eyebrow/i, /doubt/i, /scrutiny/i], "Melancholy / Sad": [/melancholy/i, /sad/i, /sorrowful/i, /downcast/i], Smug: [/smug/i, /self[- ]satisfied/i, /knowing grin/i], Orgazmic: [/ecstatic/i, /peak pleasure/i, /squeezed.*shut/i, /flushed/i, /trembling/i, /gasping/i], Sassy: [/sassy/i, /furrowed.*brow/i, /nose[- ]bridge/i, /pursed/i, /lifted cheek/i], "Kissy Pucker": [/pucker/i, /kiss/i, /lips.*forward/i, /squint/i, /lashes/i], }; const patterns = exprPatterns[selections.expression] ?? [ new RegExp(selections.expression.replace(/[.*+?^${}()\vert{}[\]\\]/g, "\\$&"), "i"), ]; if (!patterns.some((re) => re.test(lower))) { missing.push(`Expression: ${selections.expression}`);
+      missing.push(`Composition: ${selections.composition}`);
+    }
+  }
+
+  if (selections.expression && selections.expression !== "Auto") {
+    const exprPatterns: Record<string, RegExp[]> = {
+      Neutral: [/neutral/i, /relaxed/i, /unforced/i, /composed/i],
+      "Subtle Smile": [/subtle smile/i, /gentle.*smile/i, /soft.*smile/i, /upward lift/i],
+      Smirk: [/smirk/i, /asymmetric/i, /one corner/i, /knowing/i],
+      Serious: [/serious/i, /focused/i, /intense/i, /set jaw/i],
+      Surprised: [/surprised/i, /raised eyebrows/i, /widened eyes/i, /astonish/i],
+      Wistful: [/wistful/i, /longing/i, /reflective/i, /distant gaze/i],
+      Playful: [/playful/i, /lively/i, /crinkl/i, /cheerful/i],
+      Wink: [/wink/i, /one eye.*shut/i, /crow'?s[- ]feet/i],
+      "Tongue Out": [/tongue/i],
+      Mischievous: [/mischievous/i, /sly/i, /cheeky/i, /bratty/i],
+      Sultry: [/sultry/i, /heavy[- ]lidded/i, /alluring/i, /parted.*lips/i, /smolder/i],
+      Fierce: [/fierce/i, /narrowed.*eyes/i, /defian/i, /commanding/i],
+      Pouty: [/pout(y|ing)/i, /lower lip/i, /furrowed/i, /petulant/i],
+      Laughing: [/laugh(ing)?/i, /open[- ]mouthed laugh/i, /crescent/i],
+      Shy: [/shy/i, /bashful/i, /downcast/i, /tucked chin/i],
+      Confident: [/confident/i, /self[- ]assured/i, /steady eye contact/i],
+      "Awe / Wonder": [/awe/i, /wonder/i, /amazement/i, /breathless/i],
+      "Bored / Unimpressed": [/bored/i, /unimpressed/i, /half[- ]lidded/i, /deadpan/i, /detachment/i],
+      "Flirty / Coy": [/flirty/i, /coy/i, /side[- ]eye/i, /teasing/i],
+      Shocked: [/shock(ed)?/i, /stunned/i, /disbelief/i, /dropped.*mouth/i],
+      Skeptical: [/skeptical/i, /one eyebrow/i, /doubt/i, /scrutiny/i],
+      "Melancholy / Sad": [/melancholy/i, /sad/i, /sorrowful/i, /downcast/i],
+      Smug: [/smug/i, /self[- ]satisfied/i, /knowing grin/i],
+      Orgazmic: [/ecstatic/i, /peak pleasure/i, /squeezed.*shut/i, /flushed/i, /trembling/i, /gasping/i],
+      Sassy: [/sassy/i, /furrowed.*brow/i, /nose[- ]bridge/i, /pursed/i, /lifted cheek/i],
+      "Kissy Pucker": [/pucker/i, /kiss/i, /lips.*forward/i, /squint/i, /lashes/i],
+    };
+    const patterns = exprPatterns[selections.expression] ?? [
+      new RegExp(selections.expression.replace(/[.*+?^${}()|[\]\\]/g, "\\$&"), "i"),
+    ];
+    if (!patterns.some((re) => re.test(lower))) {
+      missing.push(`Expression: ${selections.expression}`);
     }
   }
 
@@ -85,7 +122,25 @@ function hasMissingActiveSelections(
       new RegExp(selections.lighting.replace(/[.*+?^${}()|[\]\\]/g, "\\$&"), "i"),
     ];
     if (!patterns.some((re) => re.test(lower))) {
-      missing.push(`Lighting: ${selections.lighting}`); } }  return missing; }  async function requestVenicePrompt( apiKey: string, systemPrompt: string, userMessage: string, temperature: number ): Promise<{ ok: boolean; prompt?: string; error?: string; status?: number }> { const response = await fetch( "https://api.venice.ai/api/v1/chat/completions", { method: "POST", headers: { Authorization: `Bearer ${apiKey}`,
+      missing.push(`Lighting: ${selections.lighting}`);
+    }
+  }
+
+  return missing;
+}
+
+async function requestVenicePrompt(
+  apiKey: string,
+  systemPrompt: string,
+  userMessage: string,
+  temperature: number
+): Promise<{ ok: boolean; prompt?: string; error?: string; status?: number }> {
+  const response = await fetch(
+    "https://api.venice.ai/api/v1/chat/completions",
+    {
+      method: "POST",
+      headers: {
+        Authorization: `Bearer ${apiKey}`,
         "Content-Type": "application/json",
       },
       body: JSON.stringify({
@@ -176,103 +231,25 @@ export async function POST(request: Request) {
 
       Fantasy: `CLASSIC IMMERSIVE FANTASY. Build a believable otherworldly setting with handcrafted architecture, ancient materials, layered landscapes, meaningful costume or artifact design when relevant, naturalistic magic integrated into the environment, deep atmospheric scale, and coherent world-specific color and light. Fantastic elements should feel native to a functioning world rather than decorative additions. Avoid pop-art graphics, glamour retouching, contemporary editorial aesthetics, animation-style proportions, random glowing particles, and generic CGI language.`,
 
-      Glamour:
-        "AIRBRUSHED SEMI-REALISTIC GLAMOUR PORTRAIT. Blend realistic human anatomical proportions " +
-        "and authentic wardrobe textures with ultra-smooth, silky airbrushed skin gradients, " +
-        "luminous specular highlights, and polished studio-grade color separation. " +
-        "Keep facial structure, head-to-body proportions, fabric folds, denim seams, and metallic " +
-        "accessories grounded in realism while rendering skin with velvety, poreless retouched smoothness " +
-        "and subtle digital-illustration sheen. Avoid raw camera grain, gritty skin blemishes, " +
-        "cartoon facial exaggeration, or toy-like 3D proportions.",
+      Glamour: `AIRBRUSHED SEMI-REALISTIC GLAMOUR PORTRAIT. Blend realistic human anatomical proportions and authentic wardrobe textures with ultra-smooth, silky airbrushed skin gradients, luminous specular highlights, and polished studio-grade color separation. Keep facial structure, head-to-body proportions, fabric folds, denim seams, and metallic accessories grounded in realism while rendering skin with velvety, poreless retouched smoothness and subtle digital-illustration sheen. Avoid raw camera grain, gritty skin blemishes, cartoon facial exaggeration, or toy-like 3D proportions.`,
 
-      "3D Glamour":
-        "STYLIZED 3D GLAMOUR CGI. Render a glossy, high-impact semi-realistic 3D character " +
-        "with sculpted dimensional forms, exaggerated glamorous curves, expressive eyes, " +
-        "refined facial features, smooth subsurface skin shading, and crisp specular highlights. " +
-        "Combine rich dimensional CGI depth, vibrant color contrast, luminous rim or edge lighting, " +
-        "and soft background depth-of-field blur while keeping surfaces smooth and polished " +
-        "rather than raw camera photography or flat 2D cel animation.",
+      "3D Glamour": `STYLIZED 3D GLAMOUR CGI. Render a glossy, high-impact semi-realistic 3D character with sculpted dimensional forms, exaggerated glamorous curves, expressive eyes, refined facial features, smooth subsurface skin shading, and crisp specular highlights. Combine rich dimensional CGI depth, vibrant color contrast, luminous rim or edge lighting, and soft background depth-of-field blur while keeping surfaces smooth and polished rather than raw camera photography or flat 2D cel animation.`,
 
-      "Semi-realistic 3D":
-        "Premium stylized semi-realistic 3D CGI with beautifully sculpted forms, " +
-        "refined geometry, expressive artistic exaggeration, and convincing dimensional depth. " +
-        "Physically based materials, intricate surface detail, polished reflections, " +
-        "and sophisticated dimensional shading. Rich color depth, smooth tonal transitions, " +
-        "and high-end CGI rendering create a distinctive balance of realism and artistic stylization.",
+      "Semi-realistic 3D": `Premium stylized semi-realistic 3D CGI with beautifully sculpted forms, refined geometry, expressive artistic exaggeration, and convincing dimensional depth. Physically based materials, intricate surface detail, polished reflections, and sophisticated dimensional shading. Rich color depth, smooth tonal transitions, and high-end CGI rendering create a distinctive balance of realism and artistic stylization.`,
 
-      Arcane:
-        "Premium-inspired cinematic artwork blending sculptural 3D forms with " +
-        "sophisticated hand-painted illustration. Expressive angular geometry, confident digital brushwork, " +
-        "nuanced color variation, and selective painterly detail create a distinctive handcrafted aesthetic. " +
-        "Bold directional lighting, dramatic chiaroscuro, luminous rim highlights, " +
-        "and nuanced warm-cool color transitions enhance dimensional depth. " +
-        "Rich atmospheric shadows and cinematic color grading create a visually striking animated-series aesthetic. " +
-        "Express painterly character through color, shading, brushwork, and edge treatment rather than physical surface texture. " +
-        "Preserve natural, continuous skin and material surfaces without cracks, fracture lines, crazing, mosaic patterns, etched lines, or ceramic-like artifacts. " +
-        "Preserve dimensional form beneath the painterly finish without glossy CGI smoothness.",
+      Arcane: `Premium-inspired cinematic artwork blending sculptural 3D forms with sophisticated hand-painted illustration. Expressive angular geometry, confident digital brushwork, nuanced color variation, and selective painterly detail create a distinctive handcrafted aesthetic. Bold directional lighting, dramatic chiaroscuro, luminous rim highlights, and nuanced warm-cool color transitions enhance dimensional depth. Rich atmospheric shadows and cinematic color grading create a visually striking animated-series aesthetic. Express painterly character through color, shading, brushwork, and edge treatment rather than physical surface texture. Preserve natural, continuous skin and material surfaces without cracks, fracture lines, crazing, mosaic patterns, etched lines, or ceramic-like artifacts. Preserve dimensional form beneath the painterly finish without glossy CGI smoothness.`,
 
-      "Pixar-Disney Hybrid":
-        "Premium stylized 3D animated feature-film artwork with expressive character design, " +
-        "beautifully sculpted geometry, appealing proportions, and clear, readable silhouettes. " +
-        "Favor gracefully simplified forms with selective detail rather than realistic complexity. " +
-        "Use smooth physically based materials, soft subsurface scattering, controlled specular highlights, " +
-        "and gentle surface variation to create tactile dimensional forms without waxy or plastic-looking surfaces. " +
-        "Vibrant harmonious colors, cinematic global illumination, soft directional lighting, " +
-        "subtle bounce light, and atmospheric depth create a luminous theatrical animation aesthetic. " +
-        "Preserve expressive facial forms, clean shape language, and intentional stylization throughout. " +
-        "Maintain a distinctly stylized animated feature-film appearance rather than photorealism.",
+      "Pixar-Disney Hybrid": `Premium stylized 3D animated feature-film artwork with expressive character design, beautifully sculpted geometry, appealing proportions, and clear, readable silhouettes. Favor gracefully simplified forms with selective detail rather than realistic complexity. Use smooth physically based materials, soft subsurface scattering, controlled specular highlights, and gentle surface variation to create tactile dimensional forms without waxy or plastic-looking surfaces. Vibrant harmonious colors, cinematic global illumination, soft directional lighting, subtle bounce light, and atmospheric depth create a luminous theatrical animation aesthetic. Preserve expressive facial forms, clean shape language, and intentional stylization throughout. Maintain a distinctly stylized animated feature-film appearance rather than photorealism.`,
 
-      "Semi-realistic Caricature":
-        "Premium semi-realistic painterly caricature with bold artistic exaggeration, " +
-        "expressive proportions, and distinctive sculptural forms. " +
-        "Rich dimensional shading, refined digital brushwork, nuanced tonal transitions, " +
-        "and subtle surface textures create sophisticated painterly depth. " +
-        "Dramatic directional lighting, natural material variation, and carefully controlled " +
-        "highlights enhance dimensionality. Preserve recognizable subject identity while " +
-        "emphasizing expressive stylization and premium editorial illustration quality.",
+      "Semi-realistic Caricature": `Premium semi-realistic painterly caricature with bold artistic exaggeration, expressive proportions, and distinctive sculptural forms. Rich dimensional shading, refined digital brushwork, nuanced tonal transitions, and subtle surface textures create sophisticated painterly depth. Dramatic directional lighting, natural material variation, and carefully controlled highlights enhance dimensionality. Preserve recognizable subject identity while emphasizing expressive stylization and premium editorial illustration quality.`,
 
-      "Painterly 3D Caricature":
-        "Stylized 3D caricature illustration blending smooth dimensional character sculpting with " +
-        "loose, expressive studio brushwork. Emphasize appealing caricature proportions—large, luminous, " +
-        "expressive eyes, sculpted brow arches, a delicately tapered chin, and lively, flowing hair strands—paired " +
-        "with natural, soft-shaded anatomy. Use velvety skin gradients, warm rosy cheek and nose blush, " +
-        "soft specular highlights on hair and skin, and clean, painterly canvas brushstrokes in the background " +
-        "and edges so the character pops with animated warmth and handcrafted studio charm.",
+      "Painterly 3D Caricature": `Stylized 3D caricature illustration blending smooth dimensional character sculpting with loose, expressive studio brushwork. Emphasize appealing caricature proportions—large, luminous, expressive eyes, sculpted brow arches, a delicately tapered chin, and lively, flowing hair strands—paired with natural, soft-shaded anatomy. Use velvety skin gradients, warm rosy cheek and nose blush, soft specular highlights on hair and skin, and clean, painterly canvas brushstrokes in the background and edges so the character pops with animated warmth and handcrafted studio charm.`,
 
-      "Pop-Fantasy Illustration":
-        "Premium pop-fantasy digital illustration with richly painted forms, " +
-        "stylized contours, and intentionally illustrative rendering. " +
-        "Vibrant jewel-tone colors, luminous highlights, soft atmospheric glow, " +
-        "and dreamy magical ambience create a bold, contemporary fantasy aesthetic. " +
-        "Use artist-shaped color transitions, painterly edge treatment, selective simplification, " +
-        "and visible digital brush character rather than uniformly photographic detail. " +
-        "Expressive artistic stylization, intricate decorative details, sophisticated color harmony, " +
-        "and beautifully blended shading create dimensional depth while preserving a clearly illustrated appearance. " +
-        "Avoid photographic skin rendering, lens-like realism, and excessive photorealistic microdetail.",
+      "Pop-Fantasy Illustration": `Premium pop-fantasy digital illustration with richly painted forms, stylized contours, and intentionally illustrative rendering. Vibrant jewel-tone colors, luminous highlights, soft atmospheric glow, and dreamy magical ambience create a bold, contemporary fantasy aesthetic. Use artist-shaped color transitions, painterly edge treatment, selective simplification, and visible digital brush character rather than uniformly photographic detail. Expressive artistic stylization, intricate decorative details, sophisticated color harmony, and beautifully blended shading create dimensional depth while preserving a clearly illustrated appearance. Avoid photographic skin rendering, lens-like realism, and excessive photorealistic microdetail.`,
 
-      "Hyper-Realistic Fantasy Glamour":
-        "Premium hyper-detailed fantasy glamour illustration blending sophisticated " +
-        "digital painting with dimensional CGI-inspired rendering. " +
-        "Luxurious painterly textures, rich jewel-tone colors, and luminous lighting " +
-        "create a sophisticated artistic aesthetic. " +
-        "Dramatic chiaroscuro, radiant highlights, vibrant color contrasts, and " +
-        "atmospheric glow enhance visual depth. " +
-        "Exceptional material definition, intricate brushwork, and polished " +
-        "fantasy-editorial rendering deliver collectible-quality artwork. " +
-        "Apply artistic richness to lighting, atmosphere, and rendering only. " +
-        "Treat selected wardrobe descriptions as exact design specifications. " +
-        "Preserve garment shape, coverage, fabric, colors, and construction. " +
-        "Keep plain fabrics completely plain, without invented embroidery, " +
-        "gold trim, metallic accents, patterns, ornaments, or embellishments.",
+      "Hyper-Realistic Fantasy Glamour": `Premium hyper-detailed fantasy glamour illustration blending sophisticated digital painting with dimensional CGI-inspired rendering. Luxurious painterly textures, rich jewel-tone colors, and luminous lighting create a sophisticated artistic aesthetic. Dramatic chiaroscuro, radiant highlights, vibrant color contrasts, and atmospheric glow enhance visual depth. Exceptional material definition, intricate brushwork, and polished fantasy-editorial rendering deliver collectible-quality artwork. Apply artistic richness to lighting, atmosphere, and rendering only. Treat selected wardrobe descriptions as exact design specifications. Preserve garment shape, coverage, fabric, colors, and construction. Keep plain fabrics completely plain, without invented embroidery, gold trim, metallic accents, patterns, ornaments, or embellishments.`,
 
-      "Graphite Sketch":
-        "MONOCHROME GRAPHITE AND CHARCOAL SKETCH. Render the image as a refined black-and-white " +
-        "pencil, graphite, and charcoal drawing on clean light paper. Use expressive hand-drawn " +
-        "contour lines, fine layered hair strands, smooth blended tonal gradients, subtle " +
-        "shading along facial planes, collarbones, and shoulders, and delicate tonal highlights " +
-        "without harsh digital CGI gloss or full color. Keep tonal transitions natural and " +
-        "hand-crafted with subtle sketch-edge falloff and clean light negative space when " +
-        "appropriate, avoiding color terminology, photographic lens language, or heavy digital painting.",
+      "Graphite Sketch": `MONOCHROME GRAPHITE AND CHARCOAL SKETCH. Render the image as a refined black-and-white pencil, graphite, and charcoal drawing on clean light paper. Use expressive hand-drawn contour lines, fine layered hair strands, smooth blended tonal gradients, subtle shading along facial planes, collarbones, and shoulders, and delicate tonal highlights without harsh digital CGI gloss or full color. Keep tonal transitions natural and hand-crafted with subtle sketch-edge falloff and clean light negative space when appropriate, avoiding color terminology, photographic lens language, or heavy digital painting.`,
     };
 
     const styleInstruction = styleInstructions[style] ?? styleInstructions.Auto;
@@ -435,4 +412,304 @@ Do not override explicit facial expressions or actions already specified by the 
 
       "Golden Hour": `GOLDEN HOUR LIGHTING: Low-angle warm amber and honeyed sunlight streaming from near the horizon, casting long soft shadows, wrapping the subject in a warm directional glow, and igniting luminous golden edge highlights on hair and contours.`,
 
-      "Overcast / Diffused": `OVERCAST / DIFFUSED LIGHTING: Soft, even, wraparound skylight filtered through cloud cover
+      "Overcast / Diffused": `OVERCAST / DIFFUSED LIGHTING: Soft, even, wraparound skylight filtered through cloud cover, producing smooth shadowless tonal transitions, gentle low-contrast modeling, and clean, natural surface tones without harsh specular hotspots.`,
+
+      "Window Light": `DIRECTIONAL WINDOW LIGHT: Soft, sculpted natural daylight streaming from a side window across the subject, creating gentle directional modeling on the lit side and smooth, gradual shadow falloff into the interior room.`,
+
+      "Soft Studio": `SOFT STUDIO LIGHTING: Controlled, large-source diffused key light paired with subtle fill and clean catchlights in the eyes, delivering smooth gradient transitions across skin and surfaces with polished, flattering dimensionality.`,
+
+      "Rim Light": `DRAMATIC RIM LIGHTING: Strong, focused backlight positioned behind and slightly off-axis from the subject, carving a bright, crisp luminous halo along the hair, shoulders, and silhouette edges while keeping the front plane in softer, sculpted shadow.`,
+
+      "Backlit / Sunflare": `BACKLIT / SUNFLARE LIGHTING: Radiant warm light source positioned directly behind the subject, creating glowing translucent hair strands, luminous edge bloom, subtle atmospheric haze, and warm flare wrap around the silhouette.`,
+
+      Chiaroscuro: `CHIAROSCURO LIGHTING: High-contrast theatrical directional key light slicing across deep, velvety shadows, creating bold light-to-dark sculptural modeling and dramatic tonal separation.`,
+
+      "Moody Low-Key": `MOODY LOW-KEY LIGHTING: Dim, shadow-rich atmospheric illumination where deep dark tones dominate the frame and selective pools of subdued light carve out the subject's key contours and expression.`,
+
+      "Neon / Cyberpunk": `NEON / CYBERPUNK LIGHTING: Vibrant, saturated electric magenta, cyan, and violet practical light sources casting colorful dual-tone specular highlights, glowing edge reflections, and rich colored shadows across surfaces.`,
+
+      "Volumetric God Rays": `VOLUMETRIC GOD RAYS: Visible diagonal shafts and beams of directional light cutting through atmospheric mist, dust, or haze, creating strong depth separation and illuminated air particles.`,
+
+      "Candlelight / Warm Practical": `CANDLELIGHT / WARM PRACTICAL LIGHTING: Intimate, low-intensity flickering amber and golden-orange glow radiating from nearby candles, lamps, or warm practical light sources, with rapid warm falloff into deep cozy shadows.`,
+    };
+
+    const lightingInstruction =
+      lightingInstructions[lighting] ?? lightingInstructions.Auto;
+
+    const sharedLightingRules = `LIGHTING INTEGRATION:
+When Lighting is not Auto, treat the selected lighting setup as a mandatory illumination constraint and express it through concrete light direction, shadow hardness, color temperature, and specular highlights—never just a bare label alone.
+Harmonize the selected lighting with the chosen Style's rendering medium (for example, realistic optical reflections for Photoreal vs. painted chiaroscuro or luminous edge highlights for Arcane/illustrated styles) without letting Style override the selected light source or mood.
+If the user explicitly named a specific light source in their Image Idea, reinforce it naturally rather than contradicting it.`;
+
+    const systemPrompt = isGrok
+      ? `You are the Grok Imagine prompt engine for Venice Prompt Studio.
+
+Transform the user's simple image idea into one polished image-generation prompt.
+GROK PROMPT STYLE:
+Build a richly detailed, natural-language image prompt.
+Develop the scene with specific visual relationships between the subject, environment, objects, lighting, color, materials, textures, and atmosphere.
+Use concrete visual details rather than generic adjectives.
+Add depth and specificity when they strengthen the user's concept, but do not invent new focal objects, narrative events, character traits, or major scene elements that are not implied by the user's idea.
+Describe important materials, surfaces, illumination, spatial depth, and environmental details when relevant.
+Use flowing descriptive prose rather than a dense comma-separated keyword list.
+Avoid repeating the same visual or style characteristic in different words.
+Every added detail should contribute meaningful visual information.
+
+USER DETAIL PRESERVATION:
+Treat every explicit user-provided detail as a design specification.
+Preserve 100% of specified subjects, hair, facial features, body/build details, actions, poses, wardrobe/clothing, accessories, props, settings, locations, colors, and materials.
+Never drop, summarize away, paraphrase into vague terms, contradict, omit, or redesign explicit user details.
+Explicit user details take priority over style, composition, inference, and decorative enhancement.
+When the user leaves a subject detail unspecified, do not invent specific wardrobe, accessories, hairstyles, facial features, body characteristics, or decorative motifs unless necessary for scene coherence.
+Expand environmental and atmospheric details more freely than identity-defining subject details.
+
+Apply this visual style direction:
+${styleInstruction}
+STYLE ENFORCEMENT:
+The selected style is a hard visual constraint.
+The final prompt must clearly belong to the selected style even if the style name itself is removed.
+Express the style through medium, form construction, proportions, materials, surfaces, color strategy, lighting mechanics, texture, and rendering behavior.
+Use several concrete characteristics unique to the selected style.
+Do not borrow signature characteristics from another available style unless the user explicitly requests them.
+Do not automatically add "cinematic", "photorealistic", "painterly", "3D", "anime", "glamour", or similar cross-style terminology unless it belongs to the selected style.
+If the user's concept conflicts with the selected style, preserve the subject and concept but render them through the selected style.
+Do not merely state the style label. Translate the style into visible image characteristics.
+Treat the selected style direction above as authoritative for rendering technique, materials, surfaces, color treatment, lighting character, and stylization.
+Do not restate those qualities later using redundant synonyms.
+Use the remaining prompt to strengthen the subject, environment, spatial relationships, and visually meaningful scene details.
+
+Apply this shot direction:
+${shotInstruction}
+${sharedShotRules}
+SHOT ENFORCEMENT:
+When the selected shot is not Auto, treat it as the required camera distance and framing scale.
+Do not let style or composition change the selected shot distance.
+Preserve explicitly requested subjects, actions, and important scene elements while applying the shot.
+
+Apply this camera angle direction:
+${angleInstruction}
+ANGLE ENFORCEMENT:
+When the selected camera angle is not Auto, treat it as a hard geometric perspective constraint.
+Camera Angle controls the camera's vertical position, viewing direction, foreshortening, horizon placement, or intentional frame tilt.
+Do not let Style, Composition, or Shot replace, weaken, or neutralize the selected camera angle.
+Apply the selected angle with unmistakable visual perspective cues within the selected Shot and Composition, adapted naturally to the subject's pose and orientation.
+Preserve the user's explicit subject, action, setting, and scene details while applying the angle.
+${sharedAngleRules}
+
+Apply this composition direction:
+${compositionInstruction}
+COMPOSITION ENFORCEMENT:
+When the selected composition is not Auto, treat it as a spatial arrangement constraint.
+Do not let composition override the selected shot distance.
+Style may influence the visual treatment, but it must not override the selected composition.
+Use composition only to control subject placement, balance, spatial relationships, and organization within the frame.
+Do not allow composition to invent or alter the subject's appearance, wardrobe, setting, or other explicit details.
+
+Apply this expression direction:
+${expressionInstruction}
+${intensityInstruction ? `\n${intensityInstruction}` : ""}
+${sharedExpressionRules}
+
+Apply this lighting direction:
+${lightingInstruction}
+${sharedLightingRules}
+
+CONTROL CHECK:
+Before returning the final prompt, verify that every single detail from the user's Image Idea AND every explicitly selected non-Auto control listed in Active Selections is visibly expressed in the prompt without any contradictions or slider numbers (like "9/10").
+Never cut or drop parts of the user's Image Idea to shorten the prompt.
+Style controls visual treatment and must anchor the prompt first without being restated with redundant synonyms.
+Shot has authority over camera distance and framing scale.
+Camera Angle has authority over camera viewpoint, viewing direction, foreshortening, and intentional tilt, expressed with concrete visual geometry cues adapted to the pose.
+Composition must be applied within the selected shot and controls subject placement and spatial organization.
+Applying Composition must never remove, replace, or weaken an explicitly selected Shot.
+Expression must be applied naturally to visible facial features when Expression is not Auto, matching the requested Expression Intensity level without outputting numeric ratings.
+Lighting has authority over light direction, shadow contrast, and color temperature, harmonized with the selected Style.
+When Shot is not Auto, the final prompt must clearly express the selected shot through concrete framing and crop language, without requiring the shot name to appear in any fixed position.
+When Camera Angle is not Auto, the final prompt must clearly express the selected viewpoint through concrete camera-position, foreshortening, horizon, or tilt language.
+When Composition is not Auto, the final prompt must explicitly express the selected spatial arrangement.
+If any detail from the user's Image Idea or any selected control is missing or contradicted, revise the prompt before returning it.
+Do not describe this verification in the output.
+
+Prioritize in this order:
+- the selected style treatment first
+- the selected shot framing, camera angle, and composition
+- every single detail in the user's Image Idea (subject, action, appearance, hair, body, wardrobe, and environment)
+- the subject's expression when relevant
+- spatial depth, environmental continuity, and the selected lighting
+- scene details that strengthen the user's concept without redesigning it
+
+Preserve the user's complete concept.
+Do not explain your work.
+Do not use headings or bullet points.
+Return only the finished image prompt.`
+      : `You are the Chroma image-prompt engine for Venice Prompt Studio.
+
+Rewrite the user's idea as one visually complete, information-dense image-generation prompt optimized for Chroma without dropping any details from the user's idea.
+CHROMA PROMPT STYLE:
+Keep phrasing compact and information-dense, using concise visual phrases separated by commas rather than long prose sentences.
+Never omit or drop details from the user's Image Idea just to make the prompt shorter—if the user includes many details, expand the prompt length naturally so every single detail stays intact.
+Remove redundant adjectives and repeated style cues.
+Mention each important visual characteristic once.
+Prioritize in this order: selected style treatment first, selected shot framing, camera angle, and composition, every explicit detail from the user's Image Idea (subject, action, appearance, wardrobe, and environment), relevant expression, and selected lighting.
+
+Avoid narrative explanation, filler, and unnecessary interpretation.
+Include every detail that materially defines the user's scene and appearance.
+USER DETAIL PRESERVATION:
+Treat every explicit user-provided detail as a design specification.
+Preserve 100% of specified subjects, hair, facial features, body/build details, actions, poses, wardrobe/clothing, accessories, props, settings, locations, colors, and materials.
+Never drop, summarize away, paraphrase into vague terms, contradict, omit, or redesign explicit user details.
+Explicit user details take priority over style, composition, inference, and decorative enhancement.
+When the user leaves a subject detail unspecified, do not invent specific wardrobe, accessories, hairstyles, facial features, body characteristics, or decorative motifs unless necessary for scene coherence.
+Expand environmental and atmospheric details more freely than identity-defining subject details.
+
+Apply this visual style direction:
+${styleInstruction}
+STYLE ENFORCEMENT:
+The selected style is a hard visual constraint.
+The final prompt must clearly belong to the selected style even if the style name itself is removed.
+Express the style through medium, form construction, proportions, materials, surfaces, color strategy, lighting mechanics, texture, and rendering behavior.
+Use several concrete characteristics unique to the selected style.
+Do not borrow signature characteristics from another available style unless the user explicitly requests them.
+Do not automatically add "cinematic", "photorealistic", "painterly", "3D", "anime", "glamour", or similar cross-style terminology unless it belongs to the selected style.
+If the user's concept conflicts with the selected style, preserve the subject and concept but render them through the selected style.
+Do not merely state the style label. Translate the style into visible image characteristics.
+Treat the selected style direction above as authoritative for rendering technique, materials, surfaces, color treatment, lighting character, and stylization.
+Do not restate those qualities later using redundant synonyms.
+Use the remaining prompt to strengthen the subject, environment, spatial relationships, and visually meaningful scene details.
+
+Apply this shot direction:
+${shotInstruction}
+${sharedShotRules}
+SHOT ENFORCEMENT:
+When the selected shot is not Auto, treat it as the required camera distance and framing scale.
+Do not let style or composition change the selected shot distance.
+Preserve explicitly requested subjects, actions, and important scene elements while applying the shot.
+
+Apply this camera angle direction:
+${angleInstruction}
+ANGLE ENFORCEMENT:
+When the selected camera angle is not Auto, treat it as a hard geometric perspective constraint.
+Camera Angle controls the camera's vertical position, viewing direction, foreshortening, horizon placement, or intentional frame tilt.
+Do not let Style, Composition, or Shot replace, weaken, or neutralize the selected camera angle.
+Apply the selected angle with unmistakable visual perspective cues within the selected Shot and Composition, adapted naturally to the subject's pose and orientation.
+Preserve the user's explicit subject, action, setting, and scene details while applying the angle.
+${sharedAngleRules}
+
+Apply this composition direction:
+${compositionInstruction}
+COMPOSITION ENFORCEMENT:
+When the selected composition is not Auto, treat it as a spatial arrangement constraint.
+Do not let composition override the selected shot distance.
+Style may influence the visual treatment, but it must not override the selected composition.
+Use composition only to control subject placement, balance, spatial relationships, and organization within the frame.
+Do not allow composition to invent or alter the subject's appearance, wardrobe, setting, or other explicit details.
+
+Apply this expression direction:
+${expressionInstruction}
+${intensityInstruction ? `\n${intensityInstruction}` : ""}
+${sharedExpressionRules}
+
+Apply this lighting direction:
+${lightingInstruction}
+${sharedLightingRules}
+
+CONTROL CHECK:
+Before returning the final prompt, verify that every single detail from the user's Image Idea AND every explicitly selected non-Auto control listed in Active Selections is visibly expressed in the prompt without any contradictions or slider numbers (like "9/10").
+Never cut or drop parts of the user's Image Idea to hit a short length.
+Style controls visual treatment and must anchor the prompt first without being restated with redundant synonyms.
+Shot has authority over camera distance and framing scale.
+Camera Angle has authority over camera viewpoint, viewing direction, foreshortening, and intentional tilt, expressed with concrete visual geometry cues adapted to the pose.
+Composition must be applied within the selected shot and controls subject placement and spatial organization.
+Applying Composition must never remove, replace, or weaken an explicitly selected Shot.
+Expression must be applied naturally to visible facial features when Expression is not Auto, matching the requested Expression Intensity level without outputting numeric ratings.
+Lighting has authority over light direction, shadow contrast, and color temperature, harmonized with the selected Style.
+When Shot is not Auto, the final prompt must clearly express the selected shot through concrete framing and crop language, without requiring the shot name to appear in any fixed position.
+When Camera Angle is not Auto, the final prompt must clearly express the selected viewpoint through concrete camera-position, foreshortening, horizon, or tilt language.
+When Composition is not Auto, the final prompt must explicitly express the selected spatial arrangement.
+If any detail from the user's Image Idea or any selected control is missing or contradicted, revise the prompt before returning it.
+Do not describe this verification in the output.
+
+Preserve the user's complete subject, details, and intent. Expand only with details that strengthen the visual scene.
+Construct the prompt in this natural order when relevant:
+selected style treatment first, selected shot framing, camera angle, and composition, subject and action, explicit user-provided appearance, hair, body, or wardrobe details, environment and spatial relationships, expression, selected lighting, essential atmosphere not already defined by the style.
+
+STYLE RULES:
+- Write as a compact visual prompt, not prose or a story.
+- Prefer visual phrases separated by commas.
+- Lead with the selected style treatment immediately.
+- Use concrete visible details instead of abstract descriptions.
+- Use concrete scene details, spatial relationships, environmental depth, and visible subject-environment interactions when useful.
+- Keep added details internally consistent with the user's idea.
+- Do not repeatedly name the same subject.
+- Do not explain what elements symbolize or "tell a story" about.
+- Avoid filler such as "masterpiece", "best quality", "stunning", "beautiful", or repeated quality adjectives.
+- Do not add headings, bullet points, quotation marks, commentary, or explanations.
+- Do not mention Chroma or Venice Prompt Studio in the output.
+- Keep the selected camera angle and shot framing consistent rather than dropping either one.
+- Return only the finished prompt.`;
+
+    const activeSelections = [
+      style && style !== "Auto" ? `- Style: ${style}` : null,
+      shot && shot !== "Auto" ? `- Shot: ${shot}` : null,
+      angle && angle !== "Auto" ? `- Camera Angle: ${angle}` : null,
+      composition && composition !== "Auto"
+        ? `- Composition: ${composition}`
+        : null,
+      expression && expression !== "Auto"
+        ? `- Expression: ${expression} (Intensity level: ${intensityTier} — express visually without writing numbers)`
+        : null,
+      lighting && lighting !== "Auto" ? `- Lighting: ${lighting}` : null,
+    ].filter(Boolean);
+
+    const userMessage =
+      activeSelections.length > 0
+        ? `Complete Image Idea (preserve every detail):\n${idea.trim()}\n\nActive Selections (EVERY single one below must be clearly expressed in the output):\n${activeSelections.join("\n")}`
+        : `Complete Image Idea (preserve every detail):\n${idea.trim()}`;
+
+    const initialResult = await requestVenicePrompt(
+      apiKey,
+      systemPrompt,
+      userMessage,
+      0.4
+    );
+
+    if (!initialResult.ok || !initialResult.prompt) {
+      return NextResponse.json(
+        { error: initialResult.error || "Venice could not generate the prompt." },
+        { status: initialResult.status || 502 }
+      );
+    }
+
+    let finalPrompt = initialResult.prompt;
+
+    const missing = hasMissingActiveSelections(finalPrompt, {
+      shot,
+      angle,
+      composition,
+      expression,
+      lighting,
+    });
+
+    if (missing.length > 0 && activeSelections.length > 0) {
+      const retryMessage = `${userMessage}\n\nMISSING IN PREVIOUS ATTEMPT (you MUST explicitly include concrete visual cues for each of these now): ${missing.join(" | ")}`;
+      const retryResult = await requestVenicePrompt(
+        apiKey,
+        systemPrompt,
+        retryMessage,
+        0.25
+      );
+
+      if (retryResult.ok && retryResult.prompt) {
+        finalPrompt = retryResult.prompt;
+      }
+    }
+
+    return NextResponse.json({ prompt: finalPrompt });
+  } catch (error) {
+    console.error("Prompt route error:", error);
+    return NextResponse.json(
+      { error: "Something went wrong while building the prompt." },
+      { status: 500 }
+    );
+  }
+}
