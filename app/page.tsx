@@ -84,6 +84,7 @@ const EXPRESSION_OPTIONS = [
   "Orgazmic",
   "Sassy",
   "Kissy Pucker",
+  "Wink & Kiss",
 ];
 
 const LIGHTING_OPTIONS = [
