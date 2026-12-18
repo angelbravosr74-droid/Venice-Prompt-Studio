@@ -96,6 +96,7 @@ function hasMissingActiveSelections(
       Orgazmic: [/ecstatic/i, /peak pleasure/i, /squeezed.*shut/i, /flushed/i, /trembling/i, /gasping/i],
       Sassy: [/sassy/i, /furrowed.*brow/i, /nose[- ]bridge/i, /pursed/i, /lifted cheek/i],
       "Kissy Pucker": [/pucker/i, /kiss/i, /closed lips/i, /squint/i, /gathered.*forward/i],
+      "Wink & Kiss": [/wink/i, /one eye.*shut/i, /pucker/i, /kiss/i, /dimpl/i, /cheeks/i],
     };
     const patterns = exprPatterns[selections.expression] ?? [
       new RegExp(selections.expression.replace(/[.*+?^${}()|[\]\\]/g, "\\$&"), "i"),
@@ -379,6 +380,8 @@ Never drop, soften, or replace a non-Auto Camera Angle with a neutral eye-level 
       Sassy: `SASSY EXPRESSION: Furrowed and knitted brows with subtle nose-bridge crinkles, wide expressive eyes with crinkling outer corners and a playful side glance, lifted cheeks, a pursed or puckered mouth pulled slightly to one side, and a lively tilted head conveying bold attitude and cheeky humor.`,
 
       "Kissy Pucker": `KISSY PUCKER EXPRESSION: Closed lips pressed and gathered tightly forward into a rounded, vertical-lined kissing pucker with no open mouth gap, paired with softly squinted or gently closed eyes with long prominent upper and lower lashes, relaxed or lightly raised brows, and a centered face leaning slightly forward.`,
+
+      "Wink & Kiss": `WINK AND KISS EXPRESSION: Playful winking kissy-face—one eye tightly squeezed shut in a cheeky wink with long fluttering lashes, the other eye wide open and bright gazing directly forward, full glossy closed lips pressed and pushed forward into a tight puckered kiss while the mouth corners pull back and upward into deep dimpled creases, puffing out both cheeks with rosy lift, paired with lightly arched brows and a subtle playful head tilt.`,
     };
 
     const expressionInstruction =
