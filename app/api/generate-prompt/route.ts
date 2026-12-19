@@ -78,7 +78,7 @@ function hasMissingActiveSelections(
       Wistful: [/wistful/i, /longing/i, /reflective/i, /distant gaze/i],
       Playful: [/playful/i, /lively/i, /crinkl/i, /cheerful/i],
       Wink: [/wink/i, /one eye.*shut/i, /crow'?s[- ]feet/i],
-      "Tongue Out": [/tongue/i],
+      "Tongue Out": [/tongue/i, /extended.*out/i, /far out/i],
       Mischievous: [/mischievous/i, /sly/i, /cheeky/i, /bratty/i],
       Sultry: [/sultry/i, /heavy[- ]lidded/i, /alluring/i, /parted.*lips/i, /smolder/i],
       Fierce: [/fierce/i, /narrowed.*eyes/i, /defian/i, /commanding/i],
@@ -89,7 +89,7 @@ function hasMissingActiveSelections(
       "Awe / Wonder": [/awe/i, /wonder/i, /amazement/i, /breathless/i],
       "Bored / Unimpressed": [/bored/i, /unimpressed/i, /half[- ]lidded/i, /deadpan/i, /detachment/i],
       "Flirty / Coy": [/flirty/i, /coy/i, /side[- ]eye/i, /teasing/i],
-      Shocked: [/shock(ed)?/i, /stunned/i, /disbelief/i, /dropped.*mouth/i],
+      Shocked: [/shock(ed)?/i, /stunned/i, /wide.*eyes/i, /jaw dropped/i, /sclera/i],
       Skeptical: [/skeptical/i, /one eyebrow/i, /doubt/i, /scrutiny/i],
       "Melancholy / Sad": [/melancholy/i, /sad/i, /sorrowful/i, /downcast/i],
       Smug: [/smug/i, /self[- ]satisfied/i, /knowing grin/i],
@@ -345,7 +345,7 @@ Never drop, soften, or replace a non-Auto Camera Angle with a neutral eye-level 
 
       Wink: `WINK EXPRESSION: One eye squeezed shut or tightly winking with crinkled crow's-feet and slight nose-bridge or cheek crease on that side, opposite eye open and bright with an active or raised brow, paired with a grin or upbeat smiling mouth.`,
 
-      "Tongue Out": `TONGUE-OUT EXPRESSION: Playful tongue tip or tongue peeking out past slightly parted or smiling lips, lively expressive eyes, raised cheeks or teasing brow, fun-loving and expressive facial attitude.`,
+      "Tongue Out": `TONGUE-OUT EXPRESSION: Extreme playful tongue-out pose with the tongue extended far out past the parted lips and stretching prominently downward toward the chin, wide-open animated mouth, tightly crinkled laughing or winking eye corners, high lifted cheeks, raised playful brows, and bold unapologetic cheeky energy.`,
 
       Mischievous: `MISCHIEVOUS EXPRESSION: Sly, cheeky, and bratty attitude with an upward or sideways glance, asymmetric grin or smirk, slightly raised or angled brow, and crinkled eye corners suggesting playful trouble or secret amusement.`,
 
@@ -367,7 +367,7 @@ Never drop, soften, or replace a non-Auto Camera Angle with a neutral eye-level 
 
       "Flirty / Coy": `FLIRTY AND COY EXPRESSION: Playful side-eye glance under lowered lashes, soft teasing half-smile with raised cheek corners, level balanced head alignment, warm engaging charm.`,
 
-      Shocked: `SHOCKED EXPRESSION: Wide-open eyes with visible whites around the iris, sharply raised and arched brows with deep forehead lines, dropped open mouth or jaw in sudden stunned disbelief.`,
+      Shocked: `SHOCKED EXPRESSION: Extreme stunned disbelief—eyes stretched maximally wide with abundant bright white sclera visible all around the irises, eyebrows sharply spiked high up toward the hairline with deep horizontal forehead furrows, jaw dropped wide open and stretched vertically downward, tense pulled cheeks, and dramatic frozen recoil.`,
 
       Skeptical: `SKEPTICAL EXPRESSION: One eyebrow arched noticeably higher than the other, narrowed assessing eyes, pressed or slightly crooked mouth, subtly tilted chin conveying doubt and scrutiny.`,
 
@@ -381,7 +381,7 @@ Never drop, soften, or replace a non-Auto Camera Angle with a neutral eye-level 
 
       "Kissy Pucker": `KISSY PUCKER EXPRESSION: Closed lips pressed and gathered tightly forward into a rounded, vertical-lined kissing pucker with no open mouth gap, paired with softly squinted or gently closed eyes with long prominent upper and lower lashes, relaxed or lightly raised brows, and a centered face leaning slightly forward.`,
 
-      "Wink & Kiss": `WINK AND KISS EXPRESSION: Playful winking kissy-face—one eye tightly squeezed shut in a cheeky wink with long fluttering lashes, the other eye wide open and bright gazing directly forward, full glossy closed lips pressed and pushed forward into a tight puckered kiss while the mouth corners pull back and upward into deep dimpled creases, puffing out both cheeks with rosy lift, paired with lightly arched brows and a subtle playful head tilt.`,
+      "Wink & Kiss": `WINK AND KISS EXPRESSION: Exaggerated cheeky winking kissy-face—one eye slammed tightly shut in a hard squint wink with deep radiating crow's-feet and scrunched cheek lift, the opposite eye wide open and bright locking onto the camera, full glossy closed lips jammed tightly forward into a pronounced puckered kiss while both mouth corners yank sharply back and up into deep dimpled smile creases, heavily puffing both rosy cheeks, paired with sharply arched brows and a bold playful head tilt.`,
     };
 
     const expressionInstruction =
