@@ -402,14 +402,15 @@ Never drop, soften, or replace a non-Auto Camera Angle with a neutral eye-level 
     const intensityInstruction =
       expression && expression !== "Auto"
         ? intensityTier === "Subtle"
-          ? `EXPRESSION INTENSITY (SUBTLE): Tone down and restrain the "${expression}" expression so it reads as a delicate, understated, low-key version—soft muscle tension, gentle eye/brow/mouth movement, and zero over-exaggeration. NEVER write numeric scores like "${numericIntensity}/10" or the word "Subtle" as a rating in the final prompt.`
+          ? `EXPRESSION INTENSITY (SUBTLE): Tone down and restrain the "${expression}" expression so it reads as a delicate, understated, low-key version—minimal muscle recruitment, gentle eye/brow/mouth movement, and zero over-exaggeration. NEVER write numeric scores like "${numericIntensity}/10" or the word "Subtle" as a rating in the final prompt.`
           : intensityTier === "Extreme"
-            ? `EXPRESSION INTENSITY (EXTREME): Push the "${expression}" expression to a bold, dramatic, full-force peak—maximizing the specific eye, brow, cheek, mouth, and head-tilt cues unique to "${expression}" (without adding unrelated expressions like laughing unless "${expression}" is Laughing). NEVER write numeric scores like "${numericIntensity}/10" or phrases like "intensified to" in the final prompt.`
-            : `EXPRESSION INTENSITY (BALANCED): Render the "${expression}" expression at a natural, clear, true-to-life middle intensity—unmistakable without being understated or exaggerated. NEVER write numeric scores like "${numericIntensity}/10" in the final prompt.`
+            ? `EXPRESSION INTENSITY (EXTREME — MAX COMMITMENT): Push "${expression}" to an unapologetic, full-throttle peak with maximum facial muscle recruitment, deep nasolabial and brow/bridge creases, pronounced eyelid/cheek tension, and bold head/jaw commitment. Strip out any soft, shy, gentle, or polite hedging from the expression description (except keeping Neutral deadpan/unmoved). NEVER write numeric scores like "${numericIntensity}/10" or phrases like "intensified to" in the final prompt.`
+            : `EXPRESSION INTENSITY (BALANCED): Render the "${expression}" expression at a clear, unmistakable mid-level intensity with crisp muscle engagement—neither restrained nor blown out. NEVER write numeric scores like "${numericIntensity}/10" in the final prompt.`
         : "";
 
     const sharedExpressionRules = `EXPRESSION INTEGRATION:
 When Expression is not Auto and the scene includes a face or character (including a visible facial reflection in a mirror), translate the selected expression's specific eye, brow, cheek, and mouth cues directly into visible descriptive phrases scaled to the selected Expression Intensity.
+When intensityTier is Extreme, override gentle or understated modifiers in the expression description with maximum anatomical commitment (deeper creases, tighter squints or wider lid strain, stronger mouth/cheek tension, and decisive posture).
 Keep head alignment and facial symmetry clean and natural for the chosen expression unless a head tilt or asymmetry is explicitly part of that expression or Camera Angle (such as Dutch Angle).
 Never include slider numbers (such as "9/10" or "5/10") or meta-phrases like "intensified to" in the final prompt—express intensity strictly through concrete facial anatomy and posture.
 Do not override explicit facial expressions or actions already specified by the user unless they directly conflict.`;
@@ -665,7 +666,7 @@ STYLE RULES:
         ? `- Composition: ${composition}`
         : null,
       expression && expression !== "Auto"
-        ? `- Expression: ${expression} (Intensity level: ${intensityTier} — express visually without writing numbers)`
+        ? `- Expression: ${expression} (Intensity tier: ${intensityTier} — express visually without writing numbers)`
         : null,
       lighting && lighting !== "Auto" ? `- Lighting: ${lighting}` : null,
     ].filter(Boolean);
