@@ -85,6 +85,11 @@ const EXPRESSION_OPTIONS = [
   "Sassy",
   "Kissy Pucker",
   "Wink & Kiss",
+  "Baring Teeth",
+  "Crying",
+  "Screaming",
+  "Confused",
+  "Lustful",
 ];
 
 const LIGHTING_OPTIONS = [
