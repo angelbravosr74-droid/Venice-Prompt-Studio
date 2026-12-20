@@ -77,13 +77,13 @@ function hasMissingActiveSelections(
       Surprised: [/surprised/i, /raised eyebrows/i, /widened eyes/i, /astonish/i],
       Wistful: [/wistful/i, /longing/i, /reflective/i, /distant gaze/i],
       Playful: [/playful/i, /lively/i, /crinkl/i, /cheerful/i],
-      Wink: [/wink/i, /one eye.*shut/i, /crow'?s[- ]feet/i],
+      Wink: [/wink/i, /one eye.*shut/i, /clamped.*shut/i, /fan[- ]like wrinkles/i],
       "Tongue Out": [/tongue/i, /extended.*out/i, /far out/i],
       Mischievous: [/mischievous/i, /sly/i, /cheeky/i, /bratty/i],
       Sultry: [/sultry/i, /heavy[- ]lidded/i, /alluring/i, /parted.*lips/i, /smolder/i],
       Fierce: [/fierce/i, /narrowed.*eyes/i, /defian/i, /commanding/i],
       Pouty: [/pout(y|ing)/i, /lower lip/i, /furrowed/i, /petulant/i],
-      Laughing: [/laugh(ing)?/i, /open[- ]mouthed laugh/i, /crescent/i],
+      Laughing: [/laugh(ing)?/i, /crescent/i, /crow'?s[- ]feet/i, /rounded apples/i],
       Shy: [/shy/i, /bashful/i, /downcast/i, /tucked chin/i],
       Confident: [/confident/i, /self[- ]assured/i, /steady eye contact/i],
       "Awe / Wonder": [/awe/i, /wonder/i, /amazement/i, /breathless/i],
@@ -93,10 +93,15 @@ function hasMissingActiveSelections(
       Skeptical: [/skeptical/i, /one eyebrow/i, /doubt/i, /scrutiny/i],
       "Melancholy / Sad": [/melancholy/i, /sad/i, /sorrowful/i, /downcast/i],
       Smug: [/smug/i, /self[- ]satisfied/i, /knowing grin/i],
-      Orgazmic: [/ecstatic/i, /peak pleasure/i, /squeezed.*shut/i, /flushed/i, /trembling/i, /gasping/i],
+      Orgazmic: [/tilt(ed)? backward/i, /neck tendons/i, /gasping oval/i, /intensely flushed/i, /unfocused/i],
       Sassy: [/sassy/i, /furrowed.*brow/i, /nose[- ]bridge/i, /pursed/i, /lifted cheek/i],
       "Kissy Pucker": [/pucker/i, /kiss/i, /closed lips/i, /squint/i, /gathered.*forward/i],
       "Wink & Kiss": [/wink/i, /one eye.*shut/i, /pucker/i, /kiss/i, /dimpl/i, /cheeks/i],
+      "Baring Teeth": [/snarl/i, /canines/i, /gum/i, /rows of teeth/i, /bared/i, /lips rip/i],
+      Crying: [/cry(ing)?/i, /tear tracks/i, /puffed.*lids/i, /trembl/i, /downturned/i],
+      Screaming: [/scream(ing)?/i, /vertical rectangle/i, /throat exposed/i, /nostrils.*dilated/i, /jaw.*dropped/i],
+      Confused: [/confus(ed)?/i, /uneven v/i, /asymmetrical squint/i, /crooked/i, /vertical furrows/i],
+      Lustful: [/lustful/i, /eyelids droop/i, /lower lip.*upper teeth/i, /dark crimson/i, /low and flat/i],
     };
     const patterns = exprPatterns[selections.expression] ?? [
       new RegExp(selections.expression.replace(/[.*+?^${}()|[\]\\]/g, "\\$&"), "i"),
@@ -343,7 +348,7 @@ Never drop, soften, or replace a non-Auto Camera Angle with a neutral eye-level 
 
       Playful: `PLAYFUL EXPRESSION: Bright lively eyes with crinkled outer corners, lifted cheeks, open natural smile or light laugh showing teeth or joyful mouth curve, energetic animated facial expression.`,
 
-      Wink: `WINK EXPRESSION: One eye squeezed shut or tightly winking with crinkled crow's-feet and slight nose-bridge or cheek crease on that side, opposite eye open and bright with an active or raised brow, paired with a grin or upbeat smiling mouth.`,
+      Wink: `WINKING EXPRESSION: One eye is clamped completely shut with tight fan-like wrinkles creasing its outer corner and the cheek pulled high beneath it. The opposite eye remains wide open and focused forward under a slightly raised eyebrow. Lips are curled into a subtle, knowing half-smile that tugs up on the side of the closed eye.`,
 
       "Tongue Out": `TONGUE-OUT EXPRESSION: Extreme playful tongue-out pose with the tongue extended far out past the parted lips and stretching prominently downward toward the chin, wide-open animated mouth, tightly crinkled laughing or winking eye corners, high lifted cheeks, raised playful brows, and bold unapologetic cheeky energy.`,
 
@@ -355,7 +360,7 @@ Never drop, soften, or replace a non-Auto Camera Angle with a neutral eye-level 
 
       Pouty: `POUTY EXPRESSION: Softly pushed-out lower lip with pressed or slightly turned-down mouth corners, subtly furrowed inner brows, large expressive eyes, coy or petulant facial attitude.`,
 
-      Laughing: `LAUGHING EXPRESSION: Genuine open-mouthed laugh showing upper teeth, eyes squinted into joyful crescents with pronounced outer crinkles, high lifted cheeks, and energetic radiant expression.`,
+      Laughing: `LAUGHING EXPRESSION: Mouth is wide open in an unconstrained crescent, top and bottom teeth fully visible, while the cheek muscles pull high into prominent rounded apples. Deep crow's feet crease the outer corners of the tightly squeezed, crescent-shaped eyes. Eyebrows sit arched and high on a smooth forehead.`,
 
       Shy: `SHY EXPRESSION: Downcast or sideways-glancing eyes peeking under lashes, soft bashful closed-lip smile, slightly tucked chin, gentle unforced brow, and tender vulnerable poise.`,
 
@@ -375,13 +380,23 @@ Never drop, soften, or replace a non-Auto Camera Angle with a neutral eye-level 
 
       Smug: `SMUG EXPRESSION: Subtly raised chin, heavy-lidded self-satisfied eyes, closed-lip or one-sided knowing grin, relaxed superior composure.`,
 
-      Orgazmic: `INTENSE ECSTATIC RELEASE EXPRESSION: Eyes tightly squeezed or fluttering shut with crinkled lids and brows, flushed skin across cheeks and neck, parted trembling or gasping lips, slight head tilt or breathy release conveying overwhelming peak pleasure.`,
+      Orgazmic: `ORGASMING EXPRESSION: Head is tilted backward with taut neck tendons, eyes heavily fluttering or half-lidded with a gaze unaligned and unfocused. Mouth is parted open in a gasping oval showing the upper teeth, lower jaw relaxed. Cheeks are intensely flushed, with cheekbones drawn high and forehead smooth.`,
 
       Sassy: `SASSY EXPRESSION: Furrowed and knitted brows with subtle nose-bridge crinkles, wide expressive eyes with crinkling outer corners and a playful side glance, lifted cheeks, a pursed or puckered mouth pulled slightly to one side, and a lively tilted head conveying bold attitude and cheeky humor.`,
 
       "Kissy Pucker": `KISSY PUCKER EXPRESSION: Closed lips pressed and gathered tightly forward into a rounded, vertical-lined kissing pucker with no open mouth gap, paired with softly squinted or gently closed eyes with long prominent upper and lower lashes, relaxed or lightly raised brows, and a centered face leaning slightly forward.`,
 
       "Wink & Kiss": `WINK AND KISS EXPRESSION: Exaggerated cheeky winking kissy-face—one eye slammed tightly shut in a hard squint wink with deep radiating crow's-feet and scrunched cheek lift, the opposite eye wide open and bright locking onto the camera, full glossy closed lips jammed tightly forward into a pronounced puckered kiss while both mouth corners yank sharply back and up into deep dimpled smile creases, heavily puffing both rosy cheeks, paired with sharply arched brows and a bold playful head tilt.`,
+
+      "Baring Teeth": `BARING TEETH EXPRESSION: Lips rip back from teeth in a full animal-like snarl. The upper lip lifts almost to the nostrils, exposing the canines, front teeth, and a strip of gum. The nose is crushed upward into deep wrinkles, the nostrils flare, the jaw juts forward, and both rows of teeth are bared. Eyes narrow to slits and lock forward under steeply lowered brows.`,
+
+      Crying: `CRYING EXPRESSION: Forehead wrinkles in the center as the inner corners of the eyebrows are pulled tightly upward and together into a steep angle. Lower eyelids are puffed and squeezed upward, with wet tear tracks glistening down flushed cheeks. Lower lip trembles violently while mouth hangs parted with downturned corners.`,
+
+      Screaming: `SCREAMING EXPRESSION: Mouth is stretched wide open into a tall vertical rectangle with the jaw fully dropped, and throat exposed. Nostrils are dilated wide, and the upper eyelids are pulled back to reveal full irises. Eyebrows are drawn high and furrowed sharply in the center, creasing the forehead.`,
+
+      Confused: `CONFUSED EXPRESSION: Eyebrows are drawn together and pulled downward into an uneven V-shape with vertical furrows between them. Eyes are narrowed into an asymmetrical squint, with one brow higher than the other. Head is tilted sharply to one side, and the lips are pressed into a tight, slightly crooked horizontal line.`,
+
+      Lustful: `LUSTFUL EXPRESSION: Eyelids droop low into a heavy, focused gaze while the nostrils flare subtly with rhythmic breathing. Jaw is relaxed, leaving the mouth slightly open with the lower lip pressed gently against the upper teeth. Cheekbones are flushed dark crimson, and the brows rest low and flat over the eyes.`,
     };
 
     const expressionInstruction =
