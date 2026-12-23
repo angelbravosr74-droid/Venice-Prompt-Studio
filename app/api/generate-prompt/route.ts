@@ -186,9 +186,8 @@ When Expression is not Auto and the scene includes a face or character (includin
 When intensityTier is Extreme, override gentle or understated modifiers in the expression description with maximum anatomical commitment (deeper creases, tighter squints or wider lid strain, stronger mouth/cheek tension, and decisive posture).
 Keep head alignment and facial symmetry clean and natural for the chosen expression unless a head tilt or asymmetry is explicitly part of that expression or Camera Angle (such as Dutch Angle).
 Never include slider numbers (such as "9/10" or "5/10") or meta-phrases like "intensified to" in the final prompt—express intensity strictly through concrete facial anatomy and posture.
-Do not override explicit facial expressions or actions already specified by the user unless they directly conflict.`;
-Never repeat meta-phrases like "extreme intensity", "balanced intensity", "maximum facial muscle recruitment", or "bold head/jaw commitment"—show the intensity strictly through visible face and head details.    
-    
+Do not override explicit facial expressions or actions already specified by the user unless they directly conflict.
+Never repeat meta-phrases like "extreme intensity", "balanced intensity", "maximum facial muscle recruitment", or "bold head/jaw commitment"—show the intensity strictly through visible face and head details.`;
 
     const sharedLightingRules = `LIGHTING INTEGRATION:
 When Lighting is not Auto, treat the selected lighting setup as a mandatory illumination constraint and express it through concrete light direction, shadow hardness, color temperature, and specular highlights—never just a bare label alone.
