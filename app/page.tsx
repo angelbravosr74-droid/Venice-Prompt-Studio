@@ -1,112 +1,15 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-
-const MODEL_OPTIONS = ["Chroma", "Grok Imagine 2.0"];
-
-const STYLE_OPTIONS = [
-  "Auto",
-  "Photoreal",
-  "Cinematic",
-  "Editorial",
-  "Concept Art",
-  "Anime",
-  "Fantasy",
-  "Glamour",
-  "3D Glamour",
-  "Semi-realistic 3D",
-  "Arcane",
-  "Pixar-Disney Hybrid",
-  "Semi-realistic Caricature",
-  "Painterly 3D Caricature",
-  "Pop-Fantasy Illustration",
-  "Hyper-Realistic Fantasy Glamour",
-  "Graphite Sketch",
-];
-
-const SHOT_OPTIONS = [
-  "Auto",
-  "Extreme Close-Up",
-  "Close-Up",
-  "Medium Shot",
-  "Full Shot",
-  "Wide Shot",
-  "Extreme Wide Shot",
-];
-
-const ANGLE_OPTIONS = [
-  "Auto",
-  "Eye Level",
-  "Low Angle",
-  "High Angle",
-  "Overhead",
-  "Dutch Angle",
-  "Ground Level",
-  "Front Worm's-Eye View",
-  "Rear Worm's-Eye View",
-];
-
-const COMPOSITION_OPTIONS = [
-  "Auto",
-  "Centered",
-  "Rule of Thirds",
-  "Symmetrical",
-  "Layered Depth",
-  "Leading Lines",
-  "Dynamic",
-];
-
-const EXPRESSION_OPTIONS = [
-  "Auto",
-  "Neutral",
-  "Subtle Smile",
-  "Smirk",
-  "Serious",
-  "Surprised",
-  "Wistful",
-  "Playful",
-  "Wink",
-  "Tongue Out",
-  "Mischievous",
-  "Sultry",
-  "Fierce",
-  "Pouty",
-  "Laughing",
-  "Shy",
-  "Confident",
-  "Awe / Wonder",
-  "Bored / Unimpressed",
-  "Flirty / Coy",
-  "Shocked",
-  "Skeptical",
-  "Melancholy / Sad",
-  "Smug",
-  "Orgazmic",
-  "Sassy",
-  "Kissy Pucker",
-  "Wink & Kiss",
-  "Baring Teeth",
-  "Crying",
-  "Screaming",
-  "Confused",
-  "Lustful",
-];
-
-const LIGHTING_OPTIONS = [
-  "Auto",
-  "Natural Daylight",
-  "Golden Hour",
-  "Overcast / Diffused",
-  "Window Light",
-  "Soft Studio",
-  "Rim Light",
-  "Backlit / Sunflare",
-  "Chiaroscuro",
-  "Moody Low-Key",
-  "Neon / Cyberpunk",
-  "Volumetric God Rays",
-  "Candlelight / Warm Practical",
-];
+import {
+  MODEL_OPTIONS,
+  STYLE_OPTIONS,
+  SHOT_OPTIONS,
+  ANGLE_OPTIONS,
+  COMPOSITION_OPTIONS,
+  EXPRESSION_OPTIONS,
+  LIGHTING_OPTIONS,
+} from "../src/lib/prompt-options";
 
 type SectionKey =
   | "model"
@@ -156,17 +59,12 @@ export default function Home() {
 
   useEffect(() => {
     const savedIdea = localStorage.getItem("venice-prompt-studio-idea");
-
-    if (savedIdea) {
-      setIdea(savedIdea);
-    }
-
+    if (savedIdea) setIdea(savedIdea);
     ideaLoaded.current = true;
   }, []);
 
   useEffect(() => {
     if (!ideaLoaded.current) return;
-
     localStorage.setItem("venice-prompt-studio-idea", idea);
   }, [idea]);
 
@@ -244,7 +142,7 @@ export default function Home() {
   function renderChipSection(
     sectionKey: SectionKey,
     label: string,
-    options: string[],
+    options: readonly string[],
     selectedValue: string,
     onSelect: (value: string) => void,
     largeChips = false,
@@ -355,12 +253,7 @@ export default function Home() {
         fontFamily: "Arial, sans-serif",
       }}
     >
-      <div
-        style={{
-          maxWidth: "760px",
-          margin: "0 auto",
-        }}
-      >
+      <div style={{ maxWidth: "760px", margin: "0 auto" }}>
         <p
           style={{
             color: "#c084fc",
@@ -475,50 +368,12 @@ export default function Home() {
             </button>
           </div>
 
-          {renderChipSection(
-            "model",
-            "Model",
-            MODEL_OPTIONS,
-            model,
-            setModel,
-            true
-          )}
-
-          {renderChipSection(
-            "style",
-            "Style",
-            STYLE_OPTIONS,
-            style,
-            setStyle
-          )}
-
+          {renderChipSection("model", "Model", MODEL_OPTIONS, model, setModel, true)}
+          {renderChipSection("style", "Style", STYLE_OPTIONS, style, setStyle)}
           {renderChipSection("shot", "Shot", SHOT_OPTIONS, shot, setShot)}
-
-          {renderChipSection(
-            "angle",
-            "Camera Angle",
-            ANGLE_OPTIONS,
-            angle,
-            setAngle
-          )}
-
-          {renderChipSection(
-            "composition",
-            "Composition",
-            COMPOSITION_OPTIONS,
-            composition,
-            setComposition
-          )}
-
-          {renderChipSection(
-            "expression",
-            "Expression",
-            EXPRESSION_OPTIONS,
-            expression,
-            setExpression,
-            false,
-            expressionBadge
-          )}
+          {renderChipSection("angle", "Camera Angle", ANGLE_OPTIONS, angle, setAngle)}
+          {renderChipSection("composition", "Composition", COMPOSITION_OPTIONS, composition, setComposition)}
+          {renderChipSection("expression", "Expression", EXPRESSION_OPTIONS, expression, setExpression, false, expressionBadge)}
 
           <div
             style={{
@@ -578,13 +433,7 @@ export default function Home() {
             </div>
           </div>
 
-          {renderChipSection(
-            "lighting",
-            "Lighting",
-            LIGHTING_OPTIONS,
-            lighting,
-            setLighting
-          )}
+          {renderChipSection("lighting", "Lighting", LIGHTING_OPTIONS, lighting, setLighting)}
 
           <button
             type="button"
@@ -596,8 +445,7 @@ export default function Home() {
               padding: "15px 20px",
               border: "none",
               borderRadius: "12px",
-              background:
-                "linear-gradient(90deg, #7c3aed 0%, #c026d3 100%)",
+              background: "linear-gradient(90deg, #7c3aed 0%, #c026d3 100%)",
               color: "#ffffff",
               fontSize: "1rem",
               fontWeight: 800,
@@ -618,26 +466,12 @@ export default function Home() {
               padding: "22px",
             }}
           >
-            <p
-              style={{
-                color: "#c084fc",
-                fontWeight: 700,
-                marginTop: 0,
-              }}
-            >
+            <p style={{ color: "#c084fc", fontWeight: 700, marginTop: 0 }}>
               {model} Prompt
             </p>
-
-            <p
-              style={{
-                lineHeight: 1.7,
-                color: "#e7e2ec",
-                marginBottom: 0,
-              }}
-            >
+            <p style={{ lineHeight: 1.7, color: "#e7e2ec", marginBottom: 0 }}>
               {prompt}
             </p>
-
             <button
               type="button"
               onClick={() => navigator.clipboard.writeText(prompt)}
