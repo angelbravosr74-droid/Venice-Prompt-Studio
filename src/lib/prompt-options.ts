@@ -261,7 +261,7 @@ export const EXPRESSION_INSTRUCTIONS: Record<string, string> = {
 };
 
 export const LIGHTING_INSTRUCTIONS: Record<string, string> = {
-  Auto: `Choose coherent illumination, light direction, shadow behavior, and color temperature that naturally support the user's scene and selected style without contradicting explicit user lighting details.`,
+  "Auto":  `Use natural, scene-appropriate lighting that fits the subject and setting without adding unrequested light sources.`,.
 
   "Natural Daylight": `NATURAL DAYLIGHT: Crisp, balanced outdoor sunlight with clean neutral-warm color temperature, natural sky fill light, believable cast shadows, and true-to-life surface reflections.`,
 
