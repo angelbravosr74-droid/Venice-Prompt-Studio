@@ -59,6 +59,9 @@ export default function Home() {
   const [lighting, setLighting] = useState("Auto");
   const [prompt, setPrompt] = useState("");
   const [loading, setLoading] = useState(false);
+  const [historyOpen, setHistoryOpen] = useState(true);
+const [savedCurrent, setSavedCurrent] = useState(false);
+
     const [history, setHistory] = useState<PromptHistoryItem[]>([]);
 
   useEffect(() => {
