@@ -29,6 +29,23 @@ const ALL_SECTIONS: SectionKey[] = [
   "expression",
   "lighting",
 ];
+type PromptHistoryItem = {
+  id: string;
+  createdAt: string;
+  model: string;
+  style: string;
+  shot: string;
+  angle: string;
+  composition: string;
+  expression: string;
+  intensity: number;
+  lighting: string;
+  idea: string;
+  prompt: string;
+};
+
+const HISTORY_STORAGE_KEY = "vps_prompt_history_v1";
+
 
 export default function Home() {
   const [idea, setIdea] = useState("");
@@ -42,6 +59,38 @@ export default function Home() {
   const [lighting, setLighting] = useState("Auto");
   const [prompt, setPrompt] = useState("");
   const [loading, setLoading] = useState(false);
+    const [history, setHistory] = useState<PromptHistoryItem[]>([]);
+
+  useEffect(() => {
+    try {
+      const raw = window.localStorage.getItem(HISTORY_STORAGE_KEY);
+      if (raw) {
+        const parsed = JSON.parse(raw);
+        if (Array.isArray(parsed)) setHistory(parsed);
+      }
+    } catch {
+      // Ignore storage read errors
+    }
+  }, []);
+
+  function saveToHistory(entry: Omit<PromptHistoryItem, "id" | "createdAt">) {
+    const item: PromptHistoryItem = {
+      ...entry,
+      id: `${Date.now()}-${Math.random().toString(36).slice(2, 7)}`,
+      createdAt: new Date().toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" }),
+    };
+
+    setHistory((prev) => {
+      const next = [item, ...prev].slice(0, 20);
+      try {
+        window.localStorage.setItem(HISTORY_STORAGE_KEY, JSON.stringify(next));
+      } catch {
+        // Ignore storage quota errors
+      }
+      return next;
+    });
+  }
+
   const [openSections, setOpenSections] = useState<Record<SectionKey, boolean>>({
     model: true,
     style: true,
@@ -122,6 +171,23 @@ export default function Home() {
       });
 
       const data = await response.json();
+      const builtPrompt = data.prompt ?? data.result ?? "";
+if (builtPrompt) {
+  setPrompt(builtPrompt);
+  saveToHistory({
+    model,
+    style,
+    shot,
+    angle,
+    composition,
+    expression,
+    intensity,
+    lighting,
+    idea: idea.trim(),
+    prompt: builtPrompt,
+  });
+}
+
 
       if (!response.ok) {
         throw new Error(data.error || "Unable to build the prompt.");
@@ -490,6 +556,124 @@ export default function Home() {
             </button>
           </section>
         )}
+                {history.length > 0 && (
+          <section
+            style={{
+              marginTop: "22px",
+              background: "#0f0c14",
+              border: "1px solid #3a3045",
+              borderRadius: "20px",
+              padding: "22px",
+            }}
+          >
+            <div
+              style={{
+                display: "flex",
+                justifyContent: "space-between",
+                alignItems: "center",
+                marginBottom: "14px",
+              }}
+            >
+              <p style={{ color: "#c084fc", fontWeight: 700, margin: 0 }}>
+                Recent Prompts
+              </p>
+              <button
+                type="button"
+                onClick={() => {
+                  setHistory([]);
+                  window.localStorage.removeItem(HISTORY_STORAGE_KEY);
+                }}
+                style={{
+                  background: "transparent",
+                  border: "1px solid #3a3045",
+                  borderRadius: "8px",
+                  color: "#cbd5e1",
+                  padding: "6px 10px",
+                  cursor: "pointer",
+                  fontSize: "0.8rem",
+                }}
+              >
+                Clear
+              </button>
+            </div>
+
+            <div style={{ display: "grid", gap: "12px" }}>
+              {history.map((item) => (
+                <div
+                  key={item.id}
+                  style={{
+                    background: "#161221",
+                    border: "1px solid #2b2338",
+                    borderRadius: "14px",
+                    padding: "14px",
+                  }}
+                >
+                  <div
+                    style={{
+                      display: "flex",
+                      justifyContent: "space-between",
+                      gap: "8px",
+                      color: "#a1a1aa",
+                      fontSize: "0.8rem",
+                      marginBottom: "6px",
+                    }}
+                  >
+                    <span>
+                      {item.style} · {item.expression} ({item.intensity}/10) · {item.lighting}
+                    </span>
+                    <span>{item.createdAt}</span>
+                  </div>
+                  <p style={{ color: "#e7e2ec", lineHeight: 1.5, margin: 0, fontSize: "0.9rem" }}>
+                    {item.prompt}
+                  </p>
+                  <div style={{ display: "flex", gap: "8px", marginTop: "10px" }}>
+                    <button
+                      type="button"
+                      onClick={() => navigator.clipboard?.writeText(item.prompt)}
+                      style={{
+                        background: "#221b30",
+                        border: "1px solid #3a3045",
+                        borderRadius: "8px",
+                        color: "#ffffff",
+                        padding: "6px 12px",
+                        cursor: "pointer",
+                        fontSize: "0.8rem",
+                      }}
+                    >
+                      Copy
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => {
+                        setModel(item.model);
+                        setStyle(item.style);
+                        setShot(item.shot);
+                        setAngle(item.angle);
+                        setComposition(item.composition);
+                        setExpression(item.expression);
+                        setIntensity(item.intensity);
+                        setLighting(item.lighting);
+                        setIdea(item.idea);
+                      }}
+                      style={{
+                        background: "#221b30",
+                        border: "1px solid #3a3045",
+                        borderRadius: "8px",
+                        color: "#ffffff",
+                        padding: "6px 12px",
+                        cursor: "pointer",
+                        fontSize: "0.8rem",
+                      }}
+                    >
+                      Restore Settings
+                    </button>
+                  </div>
+                </div>
+              ))}
+            </div>
+          </section>
+        )}
+
       </div>
     </main>
   );
