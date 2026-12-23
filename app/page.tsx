@@ -174,18 +174,8 @@ export default function Home() {
       const builtPrompt = data.prompt ?? data.result ?? "";
 if (builtPrompt) {
   setPrompt(builtPrompt);
-  saveToHistory({
-    model,
-    style,
-    shot,
-    angle,
-    composition,
-    expression,
-    intensity,
-    lighting,
-    idea: idea.trim(),
-    prompt: builtPrompt,
-  });
+  setSavedCurrent(false);
+
 }
 
 
@@ -193,7 +183,6 @@ if (builtPrompt) {
         throw new Error(data.error || "Unable to build the prompt.");
       }
 
-      setPrompt(data.prompt);
     } catch (error) {
       setPrompt(
         error instanceof Error
@@ -554,6 +543,43 @@ if (builtPrompt) {
             >
               Copy Prompt
             </button>
+            <button
+  type="button"
+  disabled={savedCurrent}
+  onClick={() => {
+    const trimmed = prompt.trim();
+    if (!trimmed) return;
+    if (!history.some((item) => item.prompt === trimmed)) {
+      saveToHistory({
+        model,
+        style,
+        shot,
+        angle,
+        composition,
+        expression,
+        intensity,
+        lighting,
+        idea: idea.trim(),
+        prompt: trimmed,
+      });
+    }
+    setSavedCurrent(true);
+  }}
+  style={{
+    marginLeft: "10px",
+    marginTop: "16px",
+    padding: "10px 18px",
+    borderRadius: "999px",
+    border: savedCurrent ? "1px solid #4c1d95" : "1px solid #7c3aed",
+    background: savedCurrent ? "#221b30" : "#2e1065",
+    color: savedCurrent ? "#c4b5fd" : "#ffffff",
+    fontWeight: 700,
+    cursor: savedCurrent ? "default" : "pointer",
+  }}
+>
+  {savedCurrent ? "Saved" : "Save"}
+</button>
+
           </section>
         )}
                 {history.length > 0 && (
@@ -574,9 +600,26 @@ if (builtPrompt) {
                 marginBottom: "14px",
               }}
             >
-              <p style={{ color: "#c084fc", fontWeight: 700, margin: 0 }}>
-                Recent Prompts
-              </p>
+              <button
+  type="button"
+  onClick={() => setHistoryOpen((prev) => !prev)}
+  style={{
+    display: "flex",
+    alignItems: "center",
+    gap: "8px",
+    background: "transparent",
+    border: "none",
+    color: "#c084fc",
+    fontWeight: 700,
+    padding: 0,
+    cursor: "pointer",
+    fontSize: "1rem",
+  }}
+>
+  <span>{historyOpen ? "▾" : "▸"}</span>
+  <span>Recent Prompts ({history.length})</span>
+</button>
+
               <button
                 type="button"
                 onClick={() => {
