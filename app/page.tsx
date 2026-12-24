@@ -622,7 +622,7 @@ if (builtPrompt) {
   <span>{historyOpen ? "▾" : "▸"}</span>
   <span>Recent Prompts ({history.length})</span>
 </button>
-
+{historyOpen && (
               <button
                 type="button"
                 onClick={() => {
@@ -640,9 +640,11 @@ if (builtPrompt) {
                 }}
               >
                 Clear
-              </button>
-            </div>
 
+              </button>
+  )}
+            </div>
+{historyOpen && (
             <div style={{ display: "grid", gap: "12px" }}>
               {history.map((item) => (
                 <div
@@ -718,7 +720,6 @@ if (builtPrompt) {
               ))}
             </div>
           </section>
-        )}
 
       </div>
     </main>
