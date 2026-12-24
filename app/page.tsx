@@ -715,12 +715,12 @@ if (builtPrompt) {
                     >
                       Restore Settings
                     </button>
-                  </div>
-                  ))}
-                </div>
-            </div>
-              )}
-          </section>
+                        </div>
+    ))}
+  </div>
+)}
+</section>
+
 
       </div>
     </main>
