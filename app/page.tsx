@@ -719,7 +719,7 @@ if (builtPrompt) {
                 </div>
               ))}
             </div>
-  )}
+  )
           </section>
 
       </div>
