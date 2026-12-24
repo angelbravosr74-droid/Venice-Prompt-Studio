@@ -709,7 +709,7 @@ if (builtPrompt) {
                         borderRadius: "8px",
                         color: "#ffffff",
                         padding: "6px 12px",
-                        cursor: "pointer",
+                        cursor: "pointer", y
                         fontSize: "0.8rem",
                       }}
                     >
@@ -719,6 +719,7 @@ if (builtPrompt) {
                 </div>
               ))}
             </div>
+  )}
           </section>
 
       </div>
