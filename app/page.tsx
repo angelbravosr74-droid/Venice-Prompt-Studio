@@ -46,7 +46,6 @@ type PromptHistoryItem = {
 
 const HISTORY_STORAGE_KEY = "vps_prompt_history_v1";
 
-
 export default function Home() {
   const [idea, setIdea] = useState("");
   const [model, setModel] = useState("Chroma");
@@ -60,9 +59,9 @@ export default function Home() {
   const [prompt, setPrompt] = useState("");
   const [loading, setLoading] = useState(false);
   const [historyOpen, setHistoryOpen] = useState(true);
-const [savedCurrent, setSavedCurrent] = useState(false);
+  const [savedCurrent, setSavedCurrent] = useState(false);
 
-    const [history, setHistory] = useState<PromptHistoryItem[]>([]);
+  const [history, setHistory] = useState<PromptHistoryItem[]>([]);
 
   useEffect(() => {
     try {
@@ -80,7 +79,10 @@ const [savedCurrent, setSavedCurrent] = useState(false);
     const item: PromptHistoryItem = {
       ...entry,
       id: `${Date.now()}-${Math.random().toString(36).slice(2, 7)}`,
-      createdAt: new Date().toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" }),
+      createdAt: new Date().toLocaleTimeString([], {
+        hour: "2-digit",
+        minute: "2-digit",
+      }),
     };
 
     setHistory((prev) => {
@@ -175,17 +177,14 @@ const [savedCurrent, setSavedCurrent] = useState(false);
 
       const data = await response.json();
       const builtPrompt = data.prompt ?? data.result ?? "";
-if (builtPrompt) {
-  setPrompt(builtPrompt);
-  setSavedCurrent(false);
-
-}
-
+      if (builtPrompt) {
+        setPrompt(builtPrompt);
+        setSavedCurrent(false);
+      }
 
       if (!response.ok) {
         throw new Error(data.error || "Unable to build the prompt.");
       }
-
     } catch (error) {
       setPrompt(
         error instanceof Error
@@ -430,8 +429,22 @@ if (builtPrompt) {
           {renderChipSection("style", "Style", STYLE_OPTIONS, style, setStyle)}
           {renderChipSection("shot", "Shot", SHOT_OPTIONS, shot, setShot)}
           {renderChipSection("angle", "Camera Angle", ANGLE_OPTIONS, angle, setAngle)}
-          {renderChipSection("composition", "Composition", COMPOSITION_OPTIONS, composition, setComposition)}
-          {renderChipSection("expression", "Expression", EXPRESSION_OPTIONS, expression, setExpression, false, expressionBadge)}
+          {renderChipSection(
+            "composition",
+            "Composition",
+            COMPOSITION_OPTIONS,
+            composition,
+            setComposition
+          )}
+          {renderChipSection(
+            "expression",
+            "Expression",
+            EXPRESSION_OPTIONS,
+            expression,
+            setExpression,
+            false,
+            expressionBadge
+          )}
 
           <div
             style={{
@@ -547,45 +560,45 @@ if (builtPrompt) {
               Copy Prompt
             </button>
             <button
-  type="button"
-  disabled={savedCurrent}
-  onClick={() => {
-    const trimmed = prompt.trim();
-    if (!trimmed) return;
-    if (!history.some((item) => item.prompt === trimmed)) {
-      saveToHistory({
-        model,
-        style,
-        shot,
-        angle,
-        composition,
-        expression,
-        intensity,
-        lighting,
-        idea: idea.trim(),
-        prompt: trimmed,
-      });
-    }
-    setSavedCurrent(true);
-  }}
-  style={{
-    marginLeft: "10px",
-    marginTop: "16px",
-    padding: "10px 18px",
-    borderRadius: "999px",
-    border: savedCurrent ? "1px solid #4c1d95" : "1px solid #7c3aed",
-    background: savedCurrent ? "#221b30" : "#2e1065",
-    color: savedCurrent ? "#c4b5fd" : "#ffffff",
-    fontWeight: 700,
-    cursor: savedCurrent ? "default" : "pointer",
-  }}
->
-  {savedCurrent ? "Saved" : "Save"}
-</button>
-
+              type="button"
+              disabled={savedCurrent}
+              onClick={() => {
+                const trimmed = prompt.trim();
+                if (!trimmed) return;
+                if (!history.some((item) => item.prompt === trimmed)) {
+                  saveToHistory({
+                    model,
+                    style,
+                    shot,
+                    angle,
+                    composition,
+                    expression,
+                    intensity,
+                    lighting,
+                    idea: idea.trim(),
+                    prompt: trimmed,
+                  });
+                }
+                setSavedCurrent(true);
+              }}
+              style={{
+                marginLeft: "10px",
+                marginTop: "16px",
+                padding: "10px 18px",
+                borderRadius: "999px",
+                border: savedCurrent ? "1px solid #4c1d95" : "1px solid #7c3aed",
+                background: savedCurrent ? "#221b30" : "#2e1065",
+                color: savedCurrent ? "#c4b5fd" : "#ffffff",
+                fontWeight: 700,
+                cursor: savedCurrent ? "default" : "pointer",
+              }}
+            >
+              {savedCurrent ? "Saved" : "Save"}
+            </button>
           </section>
         )}
-                {history.length > 0 && (
+
+        {history.length > 0 && (
           <section
             style={{
               marginTop: "22px",
@@ -604,125 +617,133 @@ if (builtPrompt) {
               }}
             >
               <button
-  type="button"
-  onClick={() => setHistoryOpen((prev) => !prev)}
-  style={{
-    display: "flex",
-    alignItems: "center",
-    gap: "8px",
-    background: "transparent",
-    border: "none",
-    color: "#c084fc",
-    fontWeight: 700,
-    padding: 0,
-    cursor: "pointer",
-    fontSize: "1rem",
-  }}
->
-  <span>{historyOpen ? "▾" : "▸"}</span>
-  <span>Recent Prompts ({history.length})</span>
-</button>
-{historyOpen && (
-              <button
                 type="button"
-                onClick={() => {
-                  setHistory([]);
-                  window.localStorage.removeItem(HISTORY_STORAGE_KEY);
-                }}
+                onClick={() => setHistoryOpen((prev) => !prev)}
                 style={{
+                  display: "flex",
+                  alignItems: "center",
+                  gap: "8px",
                   background: "transparent",
-                  border: "1px solid #3a3045",
-                  borderRadius: "8px",
-                  color: "#cbd5e1",
-                  padding: "6px 10px",
+                  border: "none",
+                  color: "#c084fc",
+                  fontWeight: 700,
+                  padding: 0,
                   cursor: "pointer",
-                  fontSize: "0.8rem",
+                  fontSize: "1rem",
                 }}
               >
-                Clear
-
+                <span>{historyOpen ? "▾" : "▸"}</span>
+                <span>Recent Prompts ({history.length})</span>
               </button>
-  )}
-            </div>
 
-            <div style={{ display: historyOpen ? "grid" : "none", gap: "12px" }}>
-
-              {history.map((item) => (
-                <div
-                  key={item.id}
+              {historyOpen && (
+                <button
+                  type="button"
+                  onClick={() => {
+                    setHistory([]);
+                    window.localStorage.removeItem(HISTORY_STORAGE_KEY);
+                  }}
                   style={{
-                    background: "#161221",
-                    border: "1px solid #2b2338",
-                    borderRadius: "14px",
-                    padding: "14px",
+                    background: "transparent",
+                    border: "1px solid #3a3045",
+                    borderRadius: "8px",
+                    color: "#cbd5e1",
+                    padding: "6px 10px",
+                    cursor: "pointer",
+                    fontSize: "0.8rem",
                   }}
                 >
+                  Clear
+                </button>
+              )}
+            </div>
+
+            {historyOpen && (
+              <div style={{ display: "grid", gap: "12px" }}>
+                {history.map((item) => (
                   <div
+                    key={item.id}
                     style={{
-                      display: "flex",
-                      justifyContent: "space-between",
-                      gap: "8px",
-                      color: "#a1a1aa",
-                      fontSize: "0.8rem",
-                      marginBottom: "6px",
+                      background: "#161221",
+                      border: "1px solid #2b2338",
+                      borderRadius: "14px",
+                      padding: "14px",
                     }}
                   >
-                    <span>
-                      {item.style} · {item.expression} ({item.intensity}/10) · {item.lighting}
-                    </span>
-                    <span>{item.createdAt}</span>
+                    <div
+                      style={{
+                        display: "flex",
+                        justifyContent: "space-between",
+                        gap: "8px",
+                        color: "#a1a1aa",
+                        fontSize: "0.8rem",
+                        marginBottom: "6px",
+                      }}
+                    >
+                      <span>
+                        {item.style} · {item.expression} ({item.intensity}/10) ·{" "}
+                        {item.lighting}
+                      </span>
+                      <span>{item.createdAt}</span>
+                    </div>
+                    <p
+                      style={{
+                        color: "#e7e2ec",
+                        lineHeight: 1.5,
+                        margin: 0,
+                        fontSize: "0.9rem",
+                      }}
+                    >
+                      {item.prompt}
+                    </p>
+                    <div style={{ display: "flex", gap: "8px", marginTop: "10px" }}>
+                      <button
+                        type="button"
+                        onClick={() => navigator.clipboard?.writeText(item.prompt)}
+                        style={{
+                          background: "#221b30",
+                          border: "1px solid #3a3045",
+                          borderRadius: "8px",
+                          color: "#ffffff",
+                          padding: "6px 12px",
+                          cursor: "pointer",
+                          fontSize: "0.8rem",
+                        }}
+                      >
+                        Copy
+                      </button>
+                      <button
+                        type="button"
+                        onClick={() => {
+                          setModel(item.model);
+                          setStyle(item.style);
+                          setShot(item.shot);
+                          setAngle(item.angle);
+                          setComposition(item.composition);
+                          setExpression(item.expression);
+                          setIntensity(item.intensity);
+                          setLighting(item.lighting);
+                          setIdea(item.idea);
+                        }}
+                        style={{
+                          background: "#221b30",
+                          border: "1px solid #3a3045",
+                          borderRadius: "8px",
+                          color: "#ffffff",
+                          padding: "6px 12px",
+                          cursor: "pointer",
+                          fontSize: "0.8rem",
+                        }}
+                      >
+                        Restore Settings
+                      </button>
+                    </div>
                   </div>
-                  <p style={{ color: "#e7e2ec", lineHeight: 1.5, margin: 0, fontSize: "0.9rem" }}>
-                    {item.prompt}
-                  </p>
-                  <div style={{ display: "flex", gap: "8px", marginTop: "10px" }}>
-                    <button
-                      type="button"
-                      onClick={() => navigator.clipboard?.writeText(item.prompt)}
-                      style={{
-                        background: "#221b30",
-                        border: "1px solid #3a3045",
-                        borderRadius: "8px",
-                        color: "#ffffff",
-                        padding: "6px 12px",
-                        cursor: "pointer",
-                        fontSize: "0.8rem",
-                      }}
-                    >
-                      Copy
-                    </button>
-                    <button
-                      type="button"
-                      onClick={() => {
-                        setModel(item.model);
-                        setStyle(item.style);
-                        setShot(item.shot);
-                        setAngle(item.angle);
-                        setComposition(item.composition);
-                        setExpression(item.expression);
-                        setIntensity(item.intensity);
-                        setLighting(item.lighting);
-                        setIdea(item.idea);
-                      }}
-                      style={{
-                        background: "#221b30",
-                        border: "1px solid #3a3045",
-                        borderRadius: "8px",
-                        color: "#ffffff",
-                        padding: "6px 12px",
-                        cursor: "pointer",
-                        fontSize: "0.8rem",
-                      }}
-                    >
-                      Restore Settings
-                    </button>
-                        </div>
-    ))}
-  </div>
-
-</section>
-
-
+                ))}
+              </div>
+            )}
+          </section>
+        )}
       </div>
     </main>
   );
