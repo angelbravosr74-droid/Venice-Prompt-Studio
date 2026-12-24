@@ -709,7 +709,7 @@ if (builtPrompt) {
                         borderRadius: "8px",
                         color: "#ffffff",
                         padding: "6px 12px",
-                        cursor: "pointer", y
+                        cursor: "pointer",
                         fontSize: "0.8rem",
                       }}
                     >
