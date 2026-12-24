@@ -716,7 +716,7 @@ if (builtPrompt) {
                       Restore Settings
                     </button>
                         </div>
-    ))}
+    ))
   </div>
 )}
 </section>
