@@ -644,8 +644,9 @@ if (builtPrompt) {
               </button>
   )}
             </div>
-{historyOpen && (
-            <div style={{ display: "grid", gap: "12px" }}>
+
+            <div style={{ display: historyOpen ? "grid" : "none", gap: "12px" }}>
+
               {history.map((item) => (
                 <div
                   key={item.id}
@@ -718,7 +719,7 @@ if (builtPrompt) {
                         </div>
     ))
   </div>
-)}
+
 </section>
 
 
