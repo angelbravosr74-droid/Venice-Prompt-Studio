@@ -6,384 +6,183 @@ import {
   COMPOSITION_INSTRUCTIONS,
   EXPRESSION_INSTRUCTIONS,
   LIGHTING_INSTRUCTIONS,
-  SHOT_PATTERNS,
-  ANGLE_PATTERNS,
-  COMPOSITION_PATTERNS,
-  EXPRESSION_PATTERNS,
-  LIGHTING_PATTERNS,
 } from "../../../src/lib/prompt-options";
 
-type SelectionCheckInput = {
+type GeneratePromptPayload = {
+  idea?: string;
+  model?: string;
+  style?: string;
+  lighting?: string;
+  composition?: string;
   shot?: string;
   angle?: string;
-  composition?: string;
   expression?: string;
-  lighting?: string;
+  intensity?: number;
 };
 
-function matchesSelection(
-  lower: string,
-  value: string | undefined,
-  patternsMap: Record<string, RegExp[]>
-): boolean {
-  if (!value || value === "Auto") return true;
-  const patterns = patternsMap[value] ?? [
-    new RegExp(value.replace(/[.*+?^${}()|[\]\\]/g, "\\$&"), "i"),
-  ];
-  return patterns.some((re) => re.test(lower));
+type IntensityTier = "Subtle" | "Balanced" | "Extreme";
+
+function stripAspectRatio(input: string): string {
+  return input
+    .replace(/\b\d+\s*:\s*\d+\b/g, "")
+    .replace(/\baspect\s*ratio\b[^,.;]*/gi, "")
+    .replace(/\s+/g, " ")
+    .trim();
 }
 
-function hasMissingActiveSelections(
-  generatedPrompt: string,
-  selections: SelectionCheckInput
-): string[] {
-  const lower = generatedPrompt.toLowerCase();
-  const missing: string[] = [];
-
-  if (!matchesSelection(lower, selections.shot, SHOT_PATTERNS)) {
-    missing.push(`Shot: ${selections.shot}`);
-  }
-  if (!matchesSelection(lower, selections.angle, ANGLE_PATTERNS)) {
-    missing.push(`Camera Angle: ${selections.angle}`);
-  }
-  if (!matchesSelection(lower, selections.composition, COMPOSITION_PATTERNS)) {
-    missing.push(`Composition: ${selections.composition}`);
-  }
-  if (!matchesSelection(lower, selections.expression, EXPRESSION_PATTERNS)) {
-    missing.push(`Expression: ${selections.expression}`);
-  }
-  if (!matchesSelection(lower, selections.lighting, LIGHTING_PATTERNS)) {
-    missing.push(`Lighting: ${selections.lighting}`);
-  }
-
-  return missing;
+function firstSentence(block: string): string {
+  const cleaned = block.replace(/\s+/g, " ").trim();
+  const match = cleaned.match(/^.*?[.!?](?:\s|$)/);
+  return (match ? match[0] : cleaned).trim();
 }
 
-async function requestVenicePrompt(
-  apiKey: string,
-  systemPrompt: string,
-  userMessage: string,
-  temperature: number
-): Promise<{ ok: boolean; prompt?: string; error?: string; status?: number }> {
-  const response = await fetch(
-    "https://api.venice.ai/api/v1/chat/completions",
-    {
-      method: "POST",
-      headers: {
-        Authorization: `Bearer ${apiKey}`,
-        "Content-Type": "application/json",
-      },
-      body: JSON.stringify({
-        model: "venice-uncensored",
-        messages: [
-          { role: "system", content: systemPrompt },
-          { role: "user", content: userMessage },
-        ],
-        temperature,
-      }),
-    }
+function summarizeStyle(style: string, instruction: string): string {
+  const lines = instruction
+    .split("\n")
+    .map((line) => line.trim())
+    .filter(Boolean);
+
+  const lead = lines[0] ?? "";
+  const cues = lines
+    .filter((line) => line.startsWith("- ") && !line.toLowerCase().startsWith("- avoid:"))
+    .slice(0, 2)
+    .map((line) => line.replace(/^- /, "").replace(/^[^:]+:\s*/, ""));
+
+  const prefix = style !== "Auto" ? `${style} — ` : "";
+  return [prefix + lead, ...cues].filter(Boolean).join("; ");
+}
+
+function scaleExpression(
+  expression: string,
+  instruction: string,
+  tier: IntensityTier
+): string {
+  if (!expression || expression === "Auto") return "";
+
+  let cue = firstSentence(instruction);
+  if (tier === "Subtle") {
+    cue = cue
+      .replace(/\b(extreme|max|maximum|full-throttle|unapologetic|hard|slammed|ripped?)\b/gi, "restrained")
+      .replace(/\b(deep|wide|intense|pronounced)\b/gi, "soft");
+    return `restrained ${expression.toLowerCase()} expression (${cue})`;
+  }
+
+  if (tier === "Extreme") {
+    cue = cue
+      .replace(/\b(soft|gentle|subtle|relaxed|light|slight)\b/gi, "pronounced")
+      .replace(/\b(calm|quiet)\b/gi, "intense");
+    return `peak ${expression.toLowerCase()} expression with maximum facial tension (${cue})`;
+  }
+
+  return `${expression.toLowerCase()} expression (${cue})`;
+}
+
+function extractSetting(idea: string): string {
+  const match = idea.match(
+    /\b(?:in|on|at|inside|outside|by|near|under)\s+([^,.!?]+)/i
   );
+  return match ? `set ${match[0].trim()}` : "";
+}
 
-  if (!response.ok) {
-    const details = await response.text();
-    console.error("Venice API error:", response.status, details);
-    return {
-      ok: false,
-      status: response.status,
-      error: "Venice could not generate the prompt.",
-    };
+function inferMoodAndColor(
+  style: string,
+  lighting: string,
+  expression: string
+): string {
+  if (style === "Synthwave / Neon" || lighting === "Neon / Cyberpunk") {
+    return "electric nocturnal mood, midnight indigo shadows with magenta and cyan highlights";
   }
-
-  const data = await response.json();
-  const prompt = data?.choices?.[0]?.message?.content?.trim();
-
-  if (!prompt) {
-    return {
-      ok: false,
-      status: 502,
-      error: "Venice returned an empty response.",
-    };
+  if (style === "VHS / Lo-Fi" || style === "35mm Analog") {
+    return "nostalgic analog mood, warm lifted highlights with muted filmic shadows";
   }
+  if (lighting === "Golden Hour" || lighting === "Candlelight / Warm Practical") {
+    return "warm atmospheric mood, amber and honeyed tones balanced against deep shadows";
+  }
+  if (expression === "Melancholy / Sad" || lighting === "Moody Low-Key") {
+    return "somber restrained mood, cool desaturated midtones and deep shadow density";
+  }
+  return "cohesive balanced mood, controlled contrast and harmonious palette";
+}
 
-  return { ok: true, prompt };
+function buildLocalPrompt(payload: GeneratePromptPayload): string {
+  const idea = stripAspectRatio(payload.idea ?? "");
+  const isGrok = payload.model === "Grok Imagine 2.0";
+
+  const style = payload.style ?? "Auto";
+  const shot = payload.shot ?? "Auto";
+  const angle = payload.angle ?? "Auto";
+  const composition = payload.composition ?? "Auto";
+  const expression = payload.expression ?? "Auto";
+  const lighting = payload.lighting ?? "Auto";
+
+  const numericIntensity =
+    typeof payload.intensity === "number" && !Number.isNaN(payload.intensity)
+      ? Math.min(10, Math.max(1, Math.round(payload.intensity)))
+      : 5;
+
+  const tier: IntensityTier =
+    numericIntensity <= 3
+      ? "Subtle"
+      : numericIntensity <= 7
+        ? "Balanced"
+        : "Extreme";
+
+  const styleInstruction = STYLE_INSTRUCTIONS[style] ?? STYLE_INSTRUCTIONS.Auto;
+  const shotInstruction = SHOT_INSTRUCTIONS[shot] ?? SHOT_INSTRUCTIONS.Auto;
+  const angleInstruction = ANGLE_INSTRUCTIONS[angle] ?? ANGLE_INSTRUCTIONS.Auto;
+  const compositionInstruction =
+    COMPOSITION_INSTRUCTIONS[composition] ?? COMPOSITION_INSTRUCTIONS.Auto;
+  const expressionInstruction =
+    EXPRESSION_INSTRUCTIONS[expression] ?? EXPRESSION_INSTRUCTIONS.Auto;
+  const lightingInstruction =
+    LIGHTING_INSTRUCTIONS[lighting] ?? LIGHTING_INSTRUCTIONS.Auto;
+
+  const clauses = idea
+    .split(/,|;|\bat\b|\bin\b|\bon\b/i)
+    .map((c) => c.trim())
+    .filter(Boolean);
+
+  const expressionCue = scaleExpression(expression, expressionInstruction, tier);
+
+  const parts = [
+    [idea || "specified subject", expressionCue].filter(Boolean).join(", "),
+    clauses.length > 1
+      ? `active pose and interaction implied by ${idea}`
+      : "grounded natural posture and deliberate gaze",
+    extractSetting(idea) ||
+      "environment matching the subject with tactile surface depth",
+    [
+      shot !== "Auto" ? firstSentence(shotInstruction) : "",
+      angle !== "Auto" ? firstSentence(angleInstruction) : "",
+      composition !== "Auto" ? firstSentence(compositionInstruction) : "",
+    ]
+      .filter(Boolean)
+      .join(" "),
+    lighting !== "Auto"
+      ? firstSentence(lightingInstruction)
+      : "scene-appropriate directional illumination with natural shadow falloff",
+    summarizeStyle(style, styleInstruction),
+    inferMoodAndColor(style, lighting, expression),
+  ].filter(Boolean);
+
+  return isGrok ? `${parts.join(". ")}.` : parts.join(", ");
 }
 
 export async function POST(request: Request) {
   try {
-    const {
-      idea,
-      model,
-      style,
-      lighting,
-      composition,
-      shot,
-      angle,
-      expression,
-      intensity,
-    } = await request.json();
+    const body = (await request.json()) as GeneratePromptPayload;
 
-    if (!idea || typeof idea !== "string") {
+    if (!body.idea || typeof body.idea !== "string" || !body.idea.trim()) {
       return NextResponse.json(
         { error: "An image idea is required." },
         { status: 400 }
       );
     }
 
-    const apiKey = process.env.VENICE_API_KEY;
-
-    if (!apiKey) {
-      return NextResponse.json(
-        { error: "Venice API key is not configured." },
-        { status: 500 }
-      );
-    }
-
-    const isGrok = model === "Grok Imagine 2.0";
-
-    const styleInstruction = STYLE_INSTRUCTIONS[style] ?? STYLE_INSTRUCTIONS.Auto;
-    const shotInstruction = SHOT_INSTRUCTIONS[shot] ?? SHOT_INSTRUCTIONS.Auto;
-    const angleInstruction = ANGLE_INSTRUCTIONS[angle] ?? ANGLE_INSTRUCTIONS.Auto;
-    const compositionInstruction =
-      COMPOSITION_INSTRUCTIONS[composition] ?? COMPOSITION_INSTRUCTIONS.Auto;
-    const expressionInstruction =
-      EXPRESSION_INSTRUCTIONS[expression] ?? EXPRESSION_INSTRUCTIONS.Auto;
-    const lightingInstruction =
-      LIGHTING_INSTRUCTIONS[lighting] ?? LIGHTING_INSTRUCTIONS.Auto;
-
-    const sharedShotRules = `CAMERA SHOT ENFORCEMENT:
-When Shot is not Auto, camera distance and crop boundaries take priority over wider or tighter scene descriptions.
-If the user's Image Idea includes body parts, full outfits, held props, or background scenes that would physically force a wider camera distance than the selected Shot (for example, corset, denim shorts, holding a drink, or street background when Extreme Close-Up or Close-Up is chosen), keep the framing tight to the selected Shot and crop out or softly blur elements that do not fit that crop.
-Never describe waist-up framing or lower-body clothing/legs in a Close-Up or Extreme Close-Up, and never crop off feet/head in a Full Shot unless explicitly requested.`;
-
-    const sharedAngleRules = `CAMERA ANGLE & FRAMING INTEGRATION:
-When Camera Angle is not Auto, the selected camera angle is mandatory and MUST be translated into concrete spatial, foreshortening, horizon, or perspective cues tailored to the actual subject pose and shot distance—never a bare label like "low angle" alone, and never boilerplate anatomy cues that contradict the subject's orientation (for example, do not describe the underside of a chin if the subject's back is turned unless seen in a mirror).
-Even when Shot is Close-Up or Extreme Close-Up, keep the selected camera angle unmistakable through natural upward/downward perspective or slanted frame tilt without breaking the selected shot distance.
-Never drop, soften, or replace a non-Auto Camera Angle with a neutral eye-level view.`;
-
-    const numericIntensity =
-      typeof intensity === "number" && !Number.isNaN(intensity)
-        ? Math.min(10, Math.max(1, Math.round(intensity)))
-        : 5;
-
-    const intensityTier =
-      numericIntensity <= 3
-        ? "Subtle"
-        : numericIntensity <= 7
-          ? "Balanced"
-          : "Extreme";
-
-    const intensityInstruction =
-      expression && expression !== "Auto"
-        ? intensityTier === "Subtle"
-          ? `EXPRESSION INTENSITY (SUBTLE): Tone down and restrain the "${expression}" expression so it reads as a delicate, understated, low-key version—minimal muscle recruitment, gentle eye/brow/mouth movement, and zero over-exaggeration. NEVER write numeric scores like "${numericIntensity}/10" or the word "Subtle" as a rating in the final prompt.`
-          : intensityTier === "Extreme"
-            ? `EXPRESSION INTENSITY (EXTREME — MAX COMMITMENT): Push "${expression}" to an unapologetic, full-throttle peak with maximum facial muscle recruitment, deep nasolabial and brow/bridge creases, pronounced eyelid/cheek tension, and bold head/jaw commitment. Strip out any soft, shy, gentle, or polite hedging from the expression description (except keeping Neutral deadpan/unmoved). NEVER write numeric scores like "${numericIntensity}/10" or phrases like "intensified to" in the final prompt.`
-            : `EXPRESSION INTENSITY (BALANCED): Render the "${expression}" expression at a clear, unmistakable mid-level intensity with crisp muscle engagement—neither restrained nor blown out. NEVER write numeric scores like "${numericIntensity}/10" in the final prompt.`
-        : "";
-
-    const sharedExpressionRules = `EXPRESSION INTEGRATION:
-When Expression is not Auto and the scene includes a face or character (including a visible facial reflection in a mirror), translate the selected expression's specific eye, brow, cheek, and mouth cues directly into visible descriptive phrases scaled to the selected Expression Intensity.
-When intensityTier is Extreme, override gentle or understated modifiers in the expression description with maximum anatomical commitment (deeper creases, tighter squints or wider lid strain, stronger mouth/cheek tension, and decisive posture).
-Keep head alignment and facial symmetry clean and natural for the chosen expression unless a head tilt or asymmetry is explicitly part of that expression or Camera Angle (such as Dutch Angle).
-Never include slider numbers (such as "9/10" or "5/10") or meta-phrases like "intensified to" in the final prompt—express intensity strictly through concrete facial anatomy and posture.
-Do not override explicit facial expressions or actions already specified by the user unless they directly conflict.
-Never repeat meta-phrases like "extreme intensity", "balanced intensity", "maximum facial muscle recruitment", or "bold head/jaw commitment"—show the intensity strictly through visible face and head details.`;
-
-    const sharedLightingRules = `LIGHTING INTEGRATION:
-When Lighting is not Auto, treat the selected lighting setup as a mandatory illumination constraint and express it through concrete light direction, shadow hardness, color temperature, and specular highlights—never just a bare label alone.
-Harmonize the selected lighting with the chosen Style's rendering medium (for example, realistic optical reflections for Photoreal vs. painted chiaroscuro or luminous edge highlights for Arcane/illustrated styles) without letting Style override the selected light source or mood.
-If the user explicitly named a specific light source in their Image Idea, reinforce it naturally rather than contradicting it.`;
-
-    const sharedStructureRules = `7-PART PROMPT STRUCTURE (MANDATORY ORDER):
-Assemble the prompt in this exact sequence:
-1. Subject: Who or what is in frame with concrete specifics (age, build, wardrobe, distinguishing details, hair, and active facial expression cues).
-2. Action or Pose: What the subject is physically doing, posture, stance, gaze direction, or object interaction—never a static mugshot.
-3. Setting: Where the scene takes place with tangible textures, props, ground/surface cues, and depth.
-4. Composition & Camera: Shot framing, camera angle, spatial placement, lens character, and depth of field.
-5. Lighting: Light direction, quality/hardness, shadows, and practical or ambient color temperature.
-6. Style & Medium: The selected medium, era/film stock or rendering system, surface response, and avoid-guardrails.
-7. Mood & Color: Overall emotional atmosphere and cohesive color palette.
-ASPECT RATIO RULE: Never write aspect ratios (e.g., 16:9, 4:5, 9:16), resolution labels, or ratio parameters inside the prompt text.`;
-
-    const systemPrompt = isGrok
-      ? `You are the Grok Imagine prompt engine for Venice Prompt Studio.
-
-Transform the user's simple image idea into one polished image-generation prompt.
-GROK PROMPT STYLE:
-Build a richly detailed, natural-language image prompt following the 7-part structure below as flowing descriptive prose rather than a comma-separated keyword list.
-Develop specific visual relationships between subject, action, setting, framing, lighting, medium, and mood.
-Use concrete visual details rather than generic adjectives.
-Avoid repeating the same visual or style characteristic in different words.
-Every added detail should contribute meaningful visual information.
-
-${sharedStructureRules}
-
-USER DETAIL PRESERVATION:
-Treat every explicit user-provided detail as a design specification.
-Preserve 100% of specified subjects, hair, facial features, body/build details, actions, poses, wardrobe/clothing, accessories, props, settings, locations, colors, and materials.
-Never drop, summarize away, paraphrase into vague terms, contradict, omit, or redesign explicit user details.
-Explicit user details take priority over style, composition, inference, and decorative enhancement.
-When the user leaves a subject detail unspecified, do not invent specific wardrobe, accessories, hairstyles, facial features, body characteristics, or decorative motifs unless necessary for scene coherence.
-Expand environmental and atmospheric details more freely than identity-defining subject details.
-
-Apply this visual style direction:
-${styleInstruction}
-STYLE ENFORCEMENT:
-The selected style is a hard visual constraint for slot 6 (Style & Medium) and must harmonize with slot 7 (Mood & Color).
-The final prompt must clearly belong to the selected style even if the style name itself is removed.
-Express the style through medium, form construction, proportions, materials, surfaces, color strategy, lighting mechanics, texture, and rendering behavior.
-Do not borrow signature characteristics from another available style unless explicitly requested.
-Do not automatically add "cinematic", "photorealistic", "painterly", "3D", "anime", "glamour", or similar cross-style terminology unless it belongs to the selected style.
-If the user's concept conflicts with the selected style, preserve the subject and concept while translating them through the selected style's medium.
-
-Apply this shot direction:
-${shotInstruction}
-${sharedShotRules}
-
-Apply this camera angle direction:
-${angleInstruction}
-${sharedAngleRules}
-
-Apply this composition direction:
-${compositionInstruction}
-COMPOSITION ENFORCEMENT:
-When the selected composition is not Auto, treat it as a spatial arrangement constraint inside slot 4 (Composition & Camera).
-Do not let composition override the selected shot distance or alter subject identity/wardrobe.
-
-Apply this expression direction:
-${expressionInstruction}
-${intensityInstruction ? `\n${intensityInstruction}` : ""}
-${sharedExpressionRules}
-
-Apply this lighting direction:
-${lightingInstruction}
-${sharedLightingRules}
-
-CONTROL CHECK:
-Verify all 7 parts appear in order (1. Subject -> 2. Action/Pose -> 3. Setting -> 4. Composition & Camera -> 5. Lighting -> 6. Style & Medium -> 7. Mood & Color), every detail from the user's Image Idea and every non-Auto Active Selection is visibly expressed, no aspect ratio or slider numbers appear, and no explanation, headings, or bullet points are returned.
-Return only the finished image prompt.`
-      : `You are the Chroma image-prompt engine for Venice Prompt Studio.
-
-Rewrite the user's idea as one visually complete, information-dense image-generation prompt optimized for Chroma without dropping any details.
-CHROMA PROMPT STYLE:
-Keep phrasing compact and information-dense, using concise visual phrases separated by commas rather than long prose sentences.
-Follow the 7-part order strictly using comma-separated blocks:
-1. Subject (specifics, appearance, wardrobe, expression) -> 2. Action or Pose -> 3. Setting (textures, props, depth) -> 4. Composition & Camera (shot, angle, placement, lens/DOF) -> 5. Lighting (direction, quality, color) -> 6. Style & Medium -> 7. Mood & Color.
-Never omit or drop details from the user's Image Idea to shorten the prompt.
-Remove redundant adjectives and repeated style cues; mention each important visual characteristic once.
-
-${sharedStructureRules}
-
-USER DETAIL PRESERVATION:
-Treat every explicit user-provided detail as a design specification.
-Preserve 100% of specified subjects, hair, facial features, body/build details, actions, poses, wardrobe/clothing, accessories, props, settings, locations, colors, and materials.
-Never drop, summarize away, paraphrase into vague terms, contradict, omit, or redesign explicit user details.
-Explicit user details take priority over style, composition, inference, and decorative enhancement.
-When the user leaves a subject detail unspecified, do not invent specific wardrobe, accessories, hairstyles, facial features, body characteristics, or decorative motifs unless necessary for scene coherence.
-Expand environmental and atmospheric details more freely than identity-defining subject details.
-
-Apply this visual style direction:
-${styleInstruction}
-STYLE ENFORCEMENT:
-The selected style is a hard visual constraint for slot 6 (Style & Medium) and must harmonize with slot 7 (Mood & Color).
-The final prompt must clearly belong to the selected style even if the style name itself is removed.
-Express the style through medium, form construction, proportions, materials, surfaces, color strategy, lighting mechanics, texture, and rendering behavior.
-Do not borrow signature characteristics from another available style unless explicitly requested.
-Do not automatically add "cinematic", "photorealistic", "painterly", "3D", "anime", "glamour", or similar cross-style terminology unless it belongs to the selected style.
-If the user's concept conflicts with the selected style, preserve the subject and concept while translating them through the selected style's medium.
-
-Apply this shot direction:
-${shotInstruction}
-${sharedShotRules}
-
-Apply this camera angle direction:
-${angleInstruction}
-${sharedAngleRules}
-
-Apply this composition direction:
-${compositionInstruction}
-COMPOSITION ENFORCEMENT:
-When the selected composition is not Auto, treat it as a spatial arrangement constraint inside slot 4 (Composition & Camera).
-Do not let composition override the selected shot distance or alter subject identity/wardrobe.
-
-Apply this expression direction:
-${expressionInstruction}
-${intensityInstruction ? `\n${intensityInstruction}` : ""}
-${sharedExpressionRules}
-
-Apply this lighting direction:
-${lightingInstruction}
-${sharedLightingRules}
-
-STYLE RULES:
-- Write as a compact visual prompt in 1->7 order, not prose or a story.
-- Prefer visual phrases separated by commas.
-- Use concrete visible details, spatial relationships, and subject-environment interactions.
-- Do not repeatedly name the same subject.
-- Avoid filler such as "masterpiece", "best quality", "stunning", "beautiful", or repeated quality adjectives.
-- Never include aspect ratios, resolution strings, slider numbers, headings, bullet points, quotation marks, or explanations.
-- Do not mention Chroma or Venice Prompt Studio in the output.
-- Return only the finished prompt.`;
-
-    const activeSelections = [
-      style && style !== "Auto" ? `- Style: ${style}` : null,
-      shot && shot !== "Auto" ? `- Shot: ${shot}` : null,
-      angle && angle !== "Auto" ? `- Camera Angle: ${angle}` : null,
-      composition && composition !== "Auto"
-        ? `- Composition: ${composition}`
-        : null,
-      expression && expression !== "Auto"
-        ? `- Expression: ${expression} (Intensity tier: ${intensityTier} — express visually without writing numbers)`
-        : null,
-      lighting && lighting !== "Auto" ? `- Lighting: ${lighting}` : null,
-    ].filter(Boolean);
-
-    const userMessage =
-      activeSelections.length > 0
-        ? `Complete Image Idea (preserve every detail):\n${idea.trim()}\n\nActive Selections (EVERY single one below must be clearly expressed in the output):\n${activeSelections.join("\n")}`
-        : `Complete Image Idea (preserve every detail):\n${idea.trim()}`;
-
-    const initialResult = await requestVenicePrompt(
-      apiKey,
-      systemPrompt,
-      userMessage,
-      0.4
-    );
-
-    if (!initialResult.ok || !initialResult.prompt) {
-      return NextResponse.json(
-        { error: initialResult.error || "Venice could not generate the prompt." },
-        { status: initialResult.status || 502 }
-      );
-    }
-
-    let finalPrompt = initialResult.prompt;
-
-    const missing = hasMissingActiveSelections(finalPrompt, {
-      shot,
-      angle,
-      composition,
-      expression,
-      lighting,
-    });
-
-    if (missing.length > 0 && activeSelections.length > 0) {
-      const retryMessage = `${userMessage}\n\nMISSING IN PREVIOUS ATTEMPT (you MUST explicitly include concrete visual cues for each of these now): ${missing.join(" | ")}`;
-      const retryResult = await requestVenicePrompt(
-        apiKey,
-        systemPrompt,
-        retryMessage,
-        0.25
-      );
-
-      if (retryResult.ok && retryResult.prompt) {
-        finalPrompt = retryResult.prompt;
-      }
-    }
-
-    return NextResponse.json({ prompt: finalPrompt });
+    const prompt = buildLocalPrompt(body);
+    return NextResponse.json({ prompt });
   } catch (error) {
-    console.error("Prompt route error:", error);
+    console.error("Local prompt route error:", error);
     return NextResponse.json(
       { error: "Something went wrong while building the prompt." },
       { status: 500 }
