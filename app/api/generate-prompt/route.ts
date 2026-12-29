@@ -38,10 +38,15 @@ function stripLeadingLabel(block: string): string {
 }
 
 function firstSentence(block: string): string {
-  const cleaned = stripLeadingLabel(block);
+  const cleaned = stripLeadingLabel(block)
+    .replace(/\s*\([^)]*\)/g, "")
+    .replace(/^Pull back enough to capture\s+/i, "Full-length view capturing ")
+    .replace(/\s+/g, " ")
+    .trim();
   const match = cleaned.match(/^.*?[.!?](?:\s|$)/);
   return (match ? match[0] : cleaned).trim().replace(/[.]+$/, "");
 }
+
 
 function summarizeStyle(style: string, instruction: string): string {
   const lines = instruction
