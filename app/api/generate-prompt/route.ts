@@ -164,10 +164,12 @@ function buildLocalPrompt(payload: GeneratePromptPayload): string {
     composition !== "Auto" ? firstSentence(compositionInstruction) : "",
   ].filter(Boolean);
 
-  const lightingPart =
+      const lightingPart =
     lighting !== "Auto"
-      ? firstSentence(lightingInstruction)
+      ? softenLighting(lightingInstruction)
       : "scene-appropriate directional illumination with natural shadow falloff";
+
+
 
   const parts = [
     idea || "specified subject",
