@@ -30,10 +30,17 @@ function stripAspectRatio(input: string): string {
     .trim();
 }
 
+function stripLeadingLabel(block: string): string {
+  return block
+    .replace(/^[A-Z0-9\s/&-]+:\s*/, "")
+    .replace(/\s+/g, " ")
+    .trim();
+}
+
 function firstSentence(block: string): string {
-  const cleaned = block.replace(/\s+/g, " ").trim();
+  const cleaned = stripLeadingLabel(block);
   const match = cleaned.match(/^.*?[.!?](?:\s|$)/);
-  return (match ? match[0] : cleaned).trim();
+  return (match ? match[0] : cleaned).trim().replace(/[.]+$/, "");
 }
 
 function summarizeStyle(style: string, instruction: string): string {
@@ -42,14 +49,26 @@ function summarizeStyle(style: string, instruction: string): string {
     .map((line) => line.trim())
     .filter(Boolean);
 
-  const lead = lines[0] ?? "";
-  const cues = lines
-    .filter((line) => line.startsWith("- ") && !line.toLowerCase().startsWith("- avoid:"))
-    .slice(0, 2)
-    .map((line) => line.replace(/^- /, "").replace(/^[^:]+:\s*/, ""));
+  // Drop the ALL-CAPS title line so the style name isn't repeated twice
+  const firstLine = (lines[0] ?? "").replace(/^[A-Z0-9\s/&–—-]+?\.\s*/, "").trim();
 
-  const prefix = style !== "Auto" ? `${style} — ` : "";
-  return [prefix + lead, ...cues].filter(Boolean).join("; ");
+  const cues = lines
+    .filter(
+      (line) =>
+        line.startsWith("- ") && !line.toLowerCase().startsWith("- avoid:")
+    )
+    .slice(0, 2)
+    .map((line) =>
+      line
+        .replace(/^- /, "")
+        .replace(/^[^:]+:\s*/, "")
+        .replace(/[.]+$/, "")
+    );
+
+  const prefix = style !== "Auto" ? `${style} style` : "";
+  return [prefix, firstLine.replace(/[.]+$/, ""), ...cues]
+    .filter(Boolean)
+    .join(", ");
 }
 
 function scaleExpression(
@@ -59,29 +78,14 @@ function scaleExpression(
 ): string {
   if (!expression || expression === "Auto") return "";
 
-  let cue = firstSentence(instruction);
+  const cue = firstSentence(instruction);
   if (tier === "Subtle") {
-    cue = cue
-      .replace(/\b(extreme|max|maximum|full-throttle|unapologetic|hard|slammed|ripped?)\b/gi, "restrained")
-      .replace(/\b(deep|wide|intense|pronounced)\b/gi, "soft");
-    return `restrained ${expression.toLowerCase()} expression (${cue})`;
+    return `subtle, understated ${expression.toLowerCase()} expression (${cue})`;
   }
-
   if (tier === "Extreme") {
-    cue = cue
-      .replace(/\b(soft|gentle|subtle|relaxed|light|slight)\b/gi, "pronounced")
-      .replace(/\b(calm|quiet)\b/gi, "intense");
-    return `peak ${expression.toLowerCase()} expression with maximum facial tension (${cue})`;
+    return `intense, exaggerated ${expression.toLowerCase()} expression (${cue})`;
   }
-
   return `${expression.toLowerCase()} expression (${cue})`;
-}
-
-function extractSetting(idea: string): string {
-  const match = idea.match(
-    /\b(?:in|on|at|inside|outside|by|near|under)\s+([^,.!?]+)/i
-  );
-  return match ? `set ${match[0].trim()}` : "";
 }
 
 function inferMoodAndColor(
@@ -95,7 +99,10 @@ function inferMoodAndColor(
   if (style === "VHS / Lo-Fi" || style === "35mm Analog") {
     return "nostalgic analog mood, warm lifted highlights with muted filmic shadows";
   }
-  if (lighting === "Golden Hour" || lighting === "Candlelight / Warm Practical") {
+  if (
+    lighting === "Golden Hour" ||
+    lighting === "Candlelight / Warm Practical"
+  ) {
     return "warm atmospheric mood, amber and honeyed tones balanced against deep shadows";
   }
   if (expression === "Melancholy / Sad" || lighting === "Moody Low-Key") {
@@ -137,30 +144,24 @@ function buildLocalPrompt(payload: GeneratePromptPayload): string {
   const lightingInstruction =
     LIGHTING_INSTRUCTIONS[lighting] ?? LIGHTING_INSTRUCTIONS.Auto;
 
-  const clauses = idea
-    .split(/,|;|\bat\b|\bin\b|\bon\b/i)
-    .map((c) => c.trim())
-    .filter(Boolean);
-
   const expressionCue = scaleExpression(expression, expressionInstruction, tier);
 
-  const parts = [
-    [idea || "specified subject", expressionCue].filter(Boolean).join(", "),
-    clauses.length > 1
-      ? `active pose and interaction implied by ${idea}`
-      : "grounded natural posture and deliberate gaze",
-    extractSetting(idea) ||
-      "environment matching the subject with tactile surface depth",
-    [
-      shot !== "Auto" ? firstSentence(shotInstruction) : "",
-      angle !== "Auto" ? firstSentence(angleInstruction) : "",
-      composition !== "Auto" ? firstSentence(compositionInstruction) : "",
-    ]
-      .filter(Boolean)
-      .join(" "),
+  const cameraParts = [
+    shot !== "Auto" ? firstSentence(shotInstruction) : "",
+    angle !== "Auto" ? firstSentence(angleInstruction) : "",
+    composition !== "Auto" ? firstSentence(compositionInstruction) : "",
+  ].filter(Boolean);
+
+  const lightingPart =
     lighting !== "Auto"
       ? firstSentence(lightingInstruction)
-      : "scene-appropriate directional illumination with natural shadow falloff",
+      : "scene-appropriate directional illumination with natural shadow falloff";
+
+  const parts = [
+    idea || "specified subject",
+    expressionCue,
+    cameraParts.join(", "),
+    lightingPart,
     summarizeStyle(style, styleInstruction),
     inferMoodAndColor(style, lighting, expression),
   ].filter(Boolean);
