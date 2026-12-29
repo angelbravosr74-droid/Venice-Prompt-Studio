@@ -2,23 +2,23 @@ export const MODEL_OPTIONS = ["Chroma", "Grok Imagine 2.0"] as const;
 
 export const STYLE_OPTIONS = [
   "Auto",
-  "Photoreal",
-  "Cinematic",
-  "Editorial",
+  "Photorealistic",
+  "Editorial Portrait",
+  "Cinematic Film",
+  "Unreal Engine 5",
+  "Stylized 3D",
+  "Clay / Toy Render",
+  "Low-Poly Diorama",
   "Concept Art",
-  "Anime",
-  "Fantasy",
-  "Glamour",
-  "3D Glamour",
-  "Semi-realistic 3D",
-  "Arcane",
-  "Pixar-Disney Hybrid",
-  "Semi-realistic Caricature",
-  "Painterly 3D Caricature",
-  "Pop-Fantasy Illustration",
-  "Hyper-Realistic Fantasy Glamour",
-  "Graphite Sketch",
+  "Graphic Novel",
+  "Anime / Cel",
+  "Watercolor & Ink",
+  "35mm Analog",
+  "VHS / Lo-Fi",
+  "Synthwave / Neon",
 ] as const;
+
+export type StyleOption = (typeof STYLE_OPTIONS)[number];
 
 export const SHOT_OPTIONS = [
   "Auto",
@@ -107,37 +107,33 @@ export const LIGHTING_OPTIONS = [
 export const STYLE_INSTRUCTIONS: Record<string, string> = {
   Auto: `Choose exactly one coherent visual medium and aesthetic that best fits the user's idea. Establish a clear rendering method, shape language, material treatment, color strategy, lighting behavior, and surface character. Do not blend multiple unrelated styles.`,
 
-  Photoreal: `PHOTOGRAPHIC REALITY. The result must read as a real photograph captured through a physical camera. Use natural proportions, real-world materials, authentic imperfections, physically believable light falloff, realistic reflections, true surface roughness, optical depth of field only when appropriate, subtle sensor or lens character, and restrained color processing. Favor believable locations and practical light sources. Never use painterly brushwork, illustrated outlines, sculpted animation forms, exaggerated anatomy, magical glamour treatment, or obvious CGI terminology.`,
+  Photorealistic: `PHOTOGRAPHIC REALITY. Candid real-world photography captured on a full-frame camera. Use true-to-life surface textures, natural optical depth of field, authentic skin pores and material imperfections, physically believable light falloff, realistic reflections, and unretouched detail. Never use painterly brushwork, illustrated outlines, sculpted animation forms, or obvious CGI terminology.`,
 
-  Cinematic: `LIVE-ACTION FILM FRAME. Build the image as a deliberately photographed moment from a high-end live-action film. Emphasize motivated key and practical lighting, controlled shadow design, deliberate lens perspective, blocking, foreground obstruction when useful, depth staging, selective focus, atmospheric continuity, and intentional film color grading. Create visual tension through framing rather than decorative detail. Never turn the image into animation, painterly concept art, glossy character rendering, or generic photography with the word "cinematic" attached.`,
+  "Editorial Portrait": `LUXURY EDITORIAL PORTRAIT. High-fashion editorial portrait shot on medium-format film or digital. Crisp skin and fabric texture, sculpted rim lighting, controlled studio or location contrast, refined color grading, uncluttered visual hierarchy, and deliberate magazine-grade framing. Avoid fantasy spectacle, animation aesthetics, or chaotic snapshots.`,
 
-  Editorial: `LUXURY EDITORIAL IMAGE. Treat the scene as meticulously art-directed photography for a premium magazine campaign. Favor sophisticated styling, precise pose or object placement, uncluttered visual hierarchy, sculpted studio-quality illumination, controlled backgrounds, elegant negative space, immaculate materials, refined color coordination, and deliberate graphic composition. Keep the presentation aspirational and curated. Avoid fantasy spectacle, gritty documentary realism, animation aesthetics, chaotic environments, and excessive environmental storytelling.`,
+  "Cinematic Film": `LIVE-ACTION CINEMA FRAME. Anamorphic widescreen cinema frame with filmic contrast, rich shadow roll-off, subtle halation around highlights, motivated key and practical lighting, deliberate lens perspective, atmospheric depth, and intentional motion-picture color grading. Never turn the image into animation, painterly concept art, or glossy character rendering.`,
 
-  "Concept Art": `PRODUCTION DESIGN CONCEPT ART. Treat the image as a visual development painting made to communicate design. Prioritize silhouette readability, purposeful shape language, functional architecture or objects, material callouts through visible surfaces, scale relationships, environmental design logic, foreground-middle-background staging, and atmospheric perspective. Every invented detail should help explain the world or design. Avoid glamour photography, animated-feature softness, caricature exaggeration, generic fantasy decoration, and photographic snapshot language.`,
+  "Unreal Engine 5": `REAL-TIME UNREAL ENGINE 5 RENDER. High-end real-time 3D render featuring Lumen global illumination, physically based shaders, subsurface scattering, crisp micro-surface detail, and polished game-engine lighting and reflections. Keep geometry, materials, and lighting convincingly dimensional without turning it into flat 2D illustration.`,
 
-  Anime: `2D ANIME ILLUSTRATION. Favor crisp designed contours, controlled cel or hybrid cel shading, purposeful stylized anatomy, expressive silhouettes, graphic highlights, simplified but intentional material rendering, strong color scripting, dramatic perspective, and richly designed 2D backgrounds. Make the output visibly illustrated rather than photographed or rendered as conventional 3D. Avoid realistic skin pores, live-action lens terminology, glossy CGI surfaces, Western caricature proportions, and painterly realism.`,
+  "Stylized 3D": `STYLIZED 3D RENDER. Stylized 3D character and environment render with smooth beveled forms, appealing simplified proportions, clean painted-like PBR textures, expressive silhouettes, soft subsurface scattering, and gentle studio bounce lighting. Maintain a distinctly stylized dimensional finish rather than raw photography.`,
 
-  Fantasy: `CLASSIC IMMERSIVE FANTASY. Build a believable otherworldly setting with handcrafted architecture, ancient materials, layered landscapes, meaningful costume or artifact design when relevant, naturalistic magic integrated into the environment, deep atmospheric scale, and coherent world-specific color and light. Fantastic elements should feel native to a functioning world rather than decorative additions. Avoid pop-art graphics, glamour retouching, contemporary editorial aesthetics, animation-style proportions, random glowing particles, and generic CGI language.`,
+  "Clay / Toy Render": `CLAY AND VINYL TOY SCULPTURE. Tactile matte clay and vinyl toy sculpture photographed in a miniature studio set. Soft rounded forms, subtle surface craft marks, satin or matte polymer-clay sheen, clean miniature lighting, and tight tabletop depth of field.`,
 
-  Glamour: `AIRBRUSHED SEMI-REALISTIC GLAMOUR PORTRAIT. Blend realistic human anatomical proportions and authentic wardrobe textures with ultra-smooth, silky airbrushed skin gradients, luminous specular highlights, and polished studio-grade color separation. Keep facial structure, head-to-body proportions, fabric folds, denim seams, and metallic accessories grounded in realism while rendering skin with velvety, poreless retouched smoothness and subtle digital-illustration sheen. Avoid raw camera grain, gritty skin blemishes, cartoon facial exaggeration, or toy-like 3D proportions.`,
+  "Low-Poly Diorama": `LOW-POLY 3D DIORAMA. Isometric low-poly 3D diorama built from crisp faceted geometry, clean flat-to-lightly-shaded color blocks, crisp ambient occlusion, and miniature tabletop framing.`,
 
-  "3D Glamour": `STYLIZED 3D GLAMOUR CGI. Render a glossy, high-impact semi-realistic 3D character with sculpted dimensional forms, exaggerated glamorous curves, expressive eyes, refined facial features, smooth subsurface skin shading, and crisp specular highlights. Combine rich dimensional CGI depth, vibrant color contrast, luminous rim or edge lighting, and soft background depth-of-field blur while keeping surfaces smooth and polished rather than raw camera photography or flat 2D cel animation.`,
+  "Concept Art": `PRODUCTION DESIGN CONCEPT ART. Visual development painting with expressive painterly brushwork, strong silhouette readability, functional design logic, layered atmospheric perspective, foreground-middle-background staging, and controlled value hierarchy.`,
 
-  "Semi-realistic 3D": `Premium stylized semi-realistic 3D CGI with beautifully sculpted forms, refined geometry, expressive artistic exaggeration, and convincing dimensional depth. Physically based materials, intricate surface detail, polished reflections, and sophisticated dimensional shading. Rich color depth, smooth tonal transitions, and high-end CGI rendering create a distinctive balance of realism and artistic stylization.`,
+  "Graphic Novel": `INKED GRAPHIC NOVEL PANEL. Bold chiaroscuro shadows, expressive variable ink line weight, subtle halftone shading, dynamic panel composition, and disciplined limited-palette comic coloring. Make the image unmistakably inked and illustrated.`,
 
-  Arcane: `Premium-inspired cinematic artwork blending sculptural 3D forms with sophisticated hand-painted illustration. Expressive angular geometry, confident digital brushwork, nuanced color variation, and selective painterly detail create a distinctive handcrafted aesthetic. Bold directional lighting, dramatic chiaroscuro, luminous rim highlights, and nuanced warm-cool color transitions enhance dimensional depth. Rich atmospheric shadows and cinematic color grading create a visually striking animated-series aesthetic. Express painterly character through color, shading, brushwork, and edge treatment rather than physical surface texture. Preserve natural, continuous skin and material surfaces without cracks, fracture lines, crazing, mosaic patterns, etched lines, or ceramic-like artifacts. Preserve dimensional form beneath the painterly finish without glossy CGI smoothness.`,
+  "Anime / Cel": `2D CEL-SHADED ANIME. Hand-drawn cel-shaded anime frame with crisp clean ink outlines, distinct shadow shapes, purposeful stylized anatomy, expressive silhouettes, layered painted backgrounds, and luminous highlight accents. Avoid realistic skin pores or glossy 3D CGI surfaces.`,
 
-  "Pixar-Disney Hybrid": `Premium stylized 3D animated feature-film artwork with expressive character design, beautifully sculpted geometry, appealing proportions, and clear, readable silhouettes. Favor gracefully simplified forms with selective detail rather than realistic complexity. Use smooth physically based materials, soft subsurface scattering, controlled specular highlights, and gentle surface variation to create tactile dimensional forms without waxy or plastic-looking surfaces. Vibrant harmonious colors, cinematic global illumination, soft directional lighting, subtle bounce light, and atmospheric depth create a luminous theatrical animation aesthetic. Preserve expressive facial forms, clean shape language, and intentional stylization throughout. Maintain a distinctly stylized animated feature-film appearance rather than photorealism.`,
+  "Watercolor & Ink": `TRADITIONAL WATERCOLOR & INK. Traditional ink linework paired with wet-on-wet watercolor washes on cold-press paper. Visible paper grain, translucent pigment blooms, soft feathered edges, and delicate hand-drawn hatching. Avoid digital CGI gloss or photographic lens language.`,
 
-  "Semi-realistic Caricature": `Premium semi-realistic painterly caricature with bold artistic exaggeration, expressive proportions, and distinctive sculptural forms. Rich dimensional shading, refined digital brushwork, nuanced tonal transitions, and subtle surface textures create sophisticated painterly depth. Dramatic directional lighting, natural material variation, and carefully controlled highlights enhance dimensionality. Preserve recognizable subject identity while emphasizing expressive stylization and premium editorial illustration quality.`,
+  "35mm Analog": `35MM ANALOG FILM. Authentic 35mm analog film photograph with organic grain structure, warm highlight roll-off, slightly lifted shadows, natural lens character, and subtle vintage color shifts.`,
 
-  "Painterly 3D Caricature": `Stylized 3D caricature illustration blending smooth dimensional character sculpting with loose, expressive studio brushwork. Emphasize appealing caricature proportions—large, luminous, expressive eyes, sculpted brow arches, a delicately tapered chin, and lively, flowing hair strands—paired with natural, soft-shaded anatomy. Use velvety skin gradients, warm rosy cheek and nose blush, soft specular highlights on hair and skin, and clean, painterly canvas brushstrokes in the background and edges so the character pops with animated warmth and handcrafted studio charm.`,
+  "VHS / Lo-Fi": `VHS / LO-FI CAMCORDER. Late-90s VHS camcorder capture with soft analog resolution, faint horizontal scanlines, subtle chromatic edge bleed, muted tape color, and nostalgic home-video contrast.`,
 
-  "Pop-Fantasy Illustration": `Premium pop-fantasy digital illustration with richly painted forms, stylized contours, and intentionally illustrative rendering. Vibrant jewel-tone colors, luminous highlights, soft atmospheric glow, and dreamy magical ambience create a bold, contemporary fantasy aesthetic. Use artist-shaped color transitions, painterly edge treatment, selective simplification, and visible digital brush character rather than uniformly photographic detail. Expressive artistic stylization, intricate decorative details, sophisticated color harmony, and beautifully blended shading create dimensional depth while preserving a clearly illustrated appearance. Avoid photographic skin rendering, lens-like realism, and excessive photorealistic microdetail.`,
-
-  "Hyper-Realistic Fantasy Glamour": `Premium hyper-detailed fantasy glamour illustration blending sophisticated digital painting with dimensional CGI-inspired rendering. Luxurious painterly textures, rich jewel-tone colors, and luminous lighting create a sophisticated artistic aesthetic. Dramatic chiaroscuro, radiant highlights, vibrant color contrasts, and atmospheric glow enhance visual depth. Exceptional material definition, intricate brushwork, and polished fantasy-editorial rendering deliver collectible-quality artwork. Apply artistic richness to lighting, atmosphere, and rendering only. Treat selected wardrobe descriptions as exact design specifications. Preserve garment shape, coverage, fabric, colors, and construction. Keep plain fabrics completely plain, without invented embroidery, gold trim, metallic accents, patterns, ornaments, or embellishments.`,
-
-  "Graphite Sketch": `MONOCHROME GRAPHITE AND CHARCOAL SKETCH. Render the image as a refined black-and-white pencil, graphite, and charcoal drawing on clean light paper. Use expressive hand-drawn contour lines, fine layered hair strands, smooth blended tonal gradients, subtle shading along facial planes, collarbones, and shoulders, and delicate tonal highlights without harsh digital CGI gloss or full color. Keep tonal transitions natural and hand-crafted with subtle sketch-edge falloff and clean light negative space when appropriate, avoiding color terminology, photographic lens language, or heavy digital painting.`,
+  "Synthwave / Neon": `SYNTHWAVE / NEON RETRO-FUTURISM. Retro-futuristic synthwave aesthetic dominated by magenta, cyan, and deep indigo neon illumination, glossy wet-surface reflections, glowing edge highlights, and rich atmospheric haze.`,
 };
 
 export const SHOT_INSTRUCTIONS: Record<string, string> = {
@@ -261,7 +257,7 @@ export const EXPRESSION_INSTRUCTIONS: Record<string, string> = {
 };
 
 export const LIGHTING_INSTRUCTIONS: Record<string, string> = {
-    "Auto": `Use natural, scene-appropriate lighting that fits the subject and setting without adding unrequested light sources.`,
+  Auto: `Use natural, scene-appropriate lighting that fits the subject and setting without adding unrequested light sources.`,
 
   "Natural Daylight": `NATURAL DAYLIGHT: Crisp, balanced outdoor sunlight with clean neutral-warm color temperature, natural sky fill light, believable cast shadows, and true-to-life surface reflections.`,
 
@@ -366,3 +362,4 @@ export const LIGHTING_PATTERNS: Record<string, RegExp[]> = {
   "Volumetric God Rays": [/volumetric/i, /god rays/i, /shafts/i, /beams of.*light/i],
   "Candlelight / Warm Practical": [/candlelight/i, /candle/i, /warm practical/i, /flickering/i],
 };
+
