@@ -119,6 +119,42 @@ function inferMoodAndColor(
   }
   return "cohesive balanced mood, controlled contrast and harmonious palette";
 }
+const STYLE_TRIGGERS: Record<string, string> = {
+  "Hyper-Real 3D Glamour":
+    "stylized 3D CGI render, Unreal Engine 5 anime-hybrid character art, glossy sculpted skin, large expressive stylized eyes, vibrant polished digital illustration, NOT a photograph",
+  "Photoreal Caricature":
+    "photorealistic caricature portrait, exaggerated oversized head and plump expressive cheeks, realistic candid camera photo",
+  "Cartoon Realism":
+    "3D cartoon realism render, stylized animated feature-film proportions, expressive rounded features with realistic lighting and tactile materials, NOT a photograph",
+  "Stylized 3D":
+    "high-craft stylized 3D CGI animation still, sculpted smooth geometry, soft Pixar-style subsurface shading, NOT a photograph",
+  "Unreal Engine 5":
+    "next-gen Unreal Engine 5 real-time 3D render, crisp PBR materials, Lumen global illumination, ray-traced reflections",
+  "Anime / Cel":
+    "2D theatrical Japanese anime frame, crisp dark ink outlines, hard-edged cel shading, vibrant flat color blocks, NOT a photograph",
+  "Graphic Novel":
+    "hand-inked graphic novel comic panel, bold black ink outlines, cross-hatching, halftone dot shading, deep black shadows",
+  "Watercolor & Ink":
+    "traditional hand-painted watercolor and fountain-pen ink illustration on textured cold-press paper, translucent pigment washes",
+  "Clay / Toy Render":
+    "handcrafted polymer-clay stop-motion figurine, matte vinyl toy texture, macro tabletop miniature photography with tilt-shift blur",
+  "Low-Poly Diorama":
+    "low-poly 3D isometric diorama, sharp faceted triangular geometry, solid matte color blocks, miniature tilt-shift depth",
+  "Concept Art":
+    "digital concept art painting, visible painterly brushwork, dramatic value hierarchy, production design illustration",
+  "Synthwave / Neon":
+    "1980s synthwave retro-futuristic art, electric magenta and cyan neon glow, deep midnight indigo shadows, glossy reflections",
+  "35mm Analog":
+    "authentic 35mm analog color film photograph, organic silver-halide grain, vintage prime lens, warm halation",
+  "VHS / Lo-Fi":
+    "paused late-1990s VHS camcorder frame, horizontal scanlines, chroma bleed, faded magnetic tape color",
+  Photorealistic:
+    "unretouched candid photograph, full-frame digital camera, natural optical lens, visible skin pores and realistic textures",
+  "Editorial Portrait":
+    "high-fashion editorial magazine portrait, medium-format studio photography, sculpted lighting, crisp retouched finish",
+  "Cinematic Film":
+    "35mm live-action cinema film still, anamorphic lens, oval bokeh, theatrical color grading, atmospheric haze",
+};
 
 function buildLocalPrompt(payload: GeneratePromptPayload): string {
   const idea = stripAspectRatio(payload.idea ?? "");
@@ -170,7 +206,8 @@ function buildLocalPrompt(payload: GeneratePromptPayload): string {
 
     const styleLead =
     style !== "Auto"
-      ? `${style} illustration, stylized render, not a photograph`
+      ? STYLE_TRIGGERS[style] ?? `${style} render`
+
       : "";
 
   const parts = [
