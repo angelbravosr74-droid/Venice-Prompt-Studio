@@ -56,31 +56,28 @@ function softenLighting(block: string): string {
 
 
 function summarizeStyle(style: string, instruction: string): string {
+  if (style === "Auto") return "";
   const lines = instruction
     .split("\n")
     .map((line) => line.trim())
     .filter(Boolean);
 
-  // Drop the ALL-CAPS title line so the style name isn't repeated twice
-  const firstLine = (lines[0] ?? "").replace(/^[A-Z0-9\s/&–—-]+?\.\s*/, "").trim();
-
-  const cues = lines
+  // Grab only the first bullet cue, trimmed short
+  const firstCue = lines
     .filter(
       (line) =>
         line.startsWith("- ") && !line.toLowerCase().startsWith("- avoid:")
     )
-    .slice(0, 2)
+    .slice(0, 1)
     .map((line) =>
       line
         .replace(/^- /, "")
         .replace(/^[^:]+:\s*/, "")
+        .split(",")[0]
         .replace(/[.]+$/, "")
-    );
+    )[0];
 
-  const prefix = style !== "Auto" ? `${style} style` : "";
-  return [prefix, firstLine.replace(/[.]+$/, ""), ...cues]
-    .filter(Boolean)
-    .join(", ");
+  return [firstCue].filter(Boolean).join(", ");
 }
 
 function scaleExpression(
