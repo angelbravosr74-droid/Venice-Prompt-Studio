@@ -340,8 +340,111 @@ export const EXPRESSION_INSTRUCTIONS: Record<string, string> = {
 
   Lustful: `LUSTFUL EXPRESSION: Eyelids droop low into a heavy, focused gaze while the nostrils flare subtly with rhythmic breathing. Jaw is relaxed, leaving the mouth slightly open with the lower lip pressed gently against the upper teeth. Cheekbones are flushed dark crimson, and the brows rest low and flat over the eyes.`,
 };
-
 export const LIGHTING_INSTRUCTIONS: Record<string, string> = {
   Auto: `Use natural, scene-appropriate lighting that fits the subject and setting without adding unrequested light sources.`,
 
-  "Natural Daylight": `NATURAL DAYLIGHT
+  "Natural Daylight": `NATURAL DAYLIGHT: Crisp, balanced outdoor sunlight with clean neutral-warm color temperature, natural sky fill light, believable cast shadows, and true-to-life surface reflections.`,
+
+  "Golden Hour": `GOLDEN HOUR LIGHTING: Low-angle warm amber and honeyed sunlight streaming from near the horizon, casting long soft shadows, wrapping the subject in a warm directional glow, and igniting luminous golden edge highlights on hair and contours.`,
+
+  "Overcast / Diffused": `OVERCAST / DIFFUSED LIGHTING: Soft, even, wraparound skylight filtered through cloud cover, producing smooth shadowless tonal transitions, gentle low-contrast modeling, and clean, natural surface tones without harsh specular hotspots.`,
+
+  "Window Light": `DIRECTIONAL WINDOW LIGHT: Soft, sculpted natural daylight streaming from a side window across the subject, creating gentle directional modeling on the lit side and smooth, gradual shadow falloff into the interior room.`,
+
+  "Soft Studio": `SOFT STUDIO LIGHTING: Controlled, large-source diffused key light paired with subtle fill and clean catchlights in the eyes, delivering smooth gradient transitions across skin and surfaces with polished, flattering dimensionality.`,
+
+  "Rim Light": `DRAMATIC RIM LIGHTING: Strong, focused backlight positioned behind and slightly off-axis from the subject, carving a bright, crisp luminous halo along the hair, shoulders, and silhouette edges while keeping the front plane in softer, sculpted shadow.`,
+
+  "Backlit / Sunflare": `BACKLIT / SUNFLARE LIGHTING: Radiant warm light source positioned directly behind the subject, creating glowing translucent hair strands, luminous edge bloom, subtle atmospheric haze, and warm flare wrap around the silhouette.`,
+
+  Chiaroscuro: `CHIAROSCURO LIGHTING: High-contrast theatrical directional key light slicing across deep, velvety shadows, creating bold light-to-dark sculptural modeling and dramatic tonal separation.`,
+
+  "Moody Low-Key": `MOODY LOW-KEY LIGHTING: Dim, shadow-rich atmospheric illumination where deep dark tones dominate the frame and selective pools of subdued light carve out the subject's key contours and expression.`,
+
+  "Neon / Cyberpunk": `NEON / CYBERPUNK LIGHTING: Vibrant, saturated electric magenta, cyan, and violet practical light sources casting colorful dual-tone specular highlights, glowing edge reflections, and rich colored shadows across surfaces.`,
+
+  "Volumetric God Rays": `VOLUMETRIC GOD RAYS: Visible diagonal shafts and beams of directional light cutting through atmospheric mist, dust, or haze, creating strong depth separation and illuminated air particles.`,
+
+  "Candlelight / Warm Practical": `CANDLELIGHT / WARM PRACTICAL LIGHTING: Intimate, low-intensity flickering amber and golden-orange glow radiating from nearby candles, lamps, or warm practical light sources, with rapid warm falloff into deep cozy shadows.`,
+};
+
+export const SHOT_PATTERNS: Record<string, RegExp[]> = {
+  "Extreme Close-Up": [/extreme close-?up/i, /tightly crop/i, /small section/i, /portion of/i],
+  "Close-Up": [/close-?up/i, /head and face/i, /facial/i, /neck/i, /collarbone/i, /shoulders/i],
+  "Medium Shot": [/medium shot/i, /waist[- ]up/i, /mid-torso/i, /upper body/i],
+  "Full Shot": [/full shot/i, /head to toe/i, /entire .*(figure|subject)/i, /full[- ]length/i],
+  "Wide Shot": [/wide shot/i, /broad surrounding/i, /surrounding environment/i, /distance/i],
+  "Extreme Wide Shot": [/extreme wide/i, /expansive/i, /sweeping/i, /vast/i, /landscape dominates/i],
+};
+
+export const ANGLE_PATTERNS: Record<string, RegExp[]> = {
+  "Eye Level": [/eye[- ]level/i, /horizontal viewing axis/i, /without upward or downward tilt/i],
+  "Low Angle": [/low[- ]angle/i, /below the subject/i, /angled upward/i, /upward perspective/i],
+  "High Angle": [/high[- ]angle/i, /above the subject/i, /angled downward/i, /downward perspective/i],
+  Overhead: [/overhead/i, /top[- ]down/i, /vertically downward/i, /90-degree/i, /directly above/i],
+  "Dutch Angle": [/dutch/i, /rotated 25/i, /tilted horizon/i, /diagonal composition/i, /canted/i],
+  "Ground Level": [/ground[- ]level/i, /immediately above the ground/i, /surface-level perspective/i],
+  "Front Worm's-Eye View": [/worm'?s[- ]eye/i, /directly in front.*looking sharply upward/i, /frontal low-angle/i],
+  "Rear Worm's-Eye View": [/worm'?s[- ]eye/i, /directly behind.*looking sharply upward/i, /rear low-angle/i],
+};
+
+export const COMPOSITION_PATTERNS: Record<string, RegExp[]> = {
+  Centered: [/center(ed)?/i, /middle of the frame/i],
+  "Rule of Thirds": [/rule of thirds/i, /(left|right) third/i],
+  Symmetrical: [/symmetr(y|ical)/i, /central axis/i, /balanced on both sides/i],
+  "Layered Depth": [/layered depth/i, /foreground.*midground.*background/i, /spatial depth/i],
+  "Leading Lines": [/leading lines/i, /visual path/i, /converging/i, /lines.*draw/i],
+  Dynamic: [/dynamic/i, /asymmetr(y|ic)/i, /diagonal/i, /movement/i, /energy/i],
+};
+
+export const EXPRESSION_PATTERNS: Record<string, RegExp[]> = {
+  Neutral: [/neutral/i, /relaxed/i, /unforced/i, /composed/i],
+  "Subtle Smile": [/subtle smile/i, /gentle.*smile/i, /soft.*smile/i, /upward lift/i],
+  Smirk: [/smirk/i, /asymmetric/i, /one corner/i, /knowing/i],
+  Serious: [/serious/i, /focused/i, /intense/i, /set jaw/i],
+  Surprised: [/surprised/i, /raised eyebrows/i, /widened eyes/i, /astonish/i],
+  Wistful: [/wistful/i, /longing/i, /reflective/i, /distant gaze/i],
+  Playful: [/playful/i, /lively/i, /crinkl/i, /cheerful/i],
+  Wink: [/wink/i, /one eye.*shut/i, /clamped.*shut/i, /fan[- ]like wrinkles/i],
+  "Tongue Out": [/tongue/i, /extended.*out/i, /far out/i],
+  Mischievous: [/mischievous/i, /sly/i, /cheeky/i, /bratty/i],
+  Sultry: [/sultry/i, /heavy[- ]lidded/i, /alluring/i, /parted.*lips/i, /smolder/i],
+  Fierce: [/fierce/i, /narrowed.*eyes/i, /defian/i, /commanding/i],
+  Pouty: [/pout(y|ing)/i, /lower lip/i, /furrowed/i, /petulant/i],
+  Laughing: [/laugh(ing)?/i, /crescent/i, /crow'?s[- ]feet/i, /rounded apples/i],
+  Shy: [/shy/i, /bashful/i, /downcast/i, /tucked chin/i],
+  Confident: [/confident/i, /self[- ]assured/i, /steady eye contact/i],
+  "Awe / Wonder": [/awe/i, /wonder/i, /amazement/i, /breathless/i],
+  "Bored / Unimpressed": [/bored/i, /unimpressed/i, /half[- ]lidded/i, /deadpan/i, /detachment/i],
+  "Flirty / Coy": [/flirty/i, /coy/i, /side[- ]eye/i, /teasing/i],
+  Shocked: [/shock(ed)?/i, /stunned/i, /wide.*eyes/i, /jaw dropped/i, /sclera/i],
+  Skeptical: [/skeptical/i, /one eyebrow/i, /doubt/i, /scrutiny/i],
+  "Melancholy / Sad": [/melancholy/i, /sad/i, /sorrowful/i, /downcast/i],
+  Smug: [/smug/i, /self[- ]satisfied/i, /knowing grin/i],
+  Orgazmic: [/tilt(ed)? backward/i, /neck tendons/i, /gasping oval/i, /intensely flushed/i, /unfocused/i],
+  Sassy: [/sassy/i, /furrowed.*brow/i, /nose[- ]bridge/i, /pursed/i, /lifted cheek/i],
+  "Kissy Pucker": [/pucker/i, /kiss/i, /closed lips/i, /squint/i, /gathered.*forward/i],
+  "Wink & Kiss": [/wink/i, /one eye.*shut/i, /pucker/i, /kiss/i, /dimpl/i, /cheeks/i],
+  "Baring Teeth": [/snarl/i, /canines/i, /gum/i, /rows of teeth/i, /bared/i, /lips rip/i],
+  Crying: [/cry(ing)?/i, /tear tracks/i, /puffed.*lids/i, /trembl/i, /downturned/i],
+  Screaming: [/scream(ing)?/i, /vertical rectangle/i, /throat exposed/i, /nostrils.*dilated/i, /jaw.*dropped/i],
+  Confused: [/confus(ed)?/i, /uneven v/i, /asymmetrical squint/i, /crooked/i, /vertical furrows/i],
+  Lustful: [/lustful/i, /eyelids droop/i, /lower lip.*upper teeth/i, /dark crimson/i, /low and flat/i],
+};
+
+export const LIGHTING_PATTERNS: Record<string, RegExp[]> = {
+  "Natural Daylight": [/daylight/i, /sunlight/i, /sky fill/i],
+  "Golden Hour": [/golden hour/i, /amber/i, /honeyed/i, /low[- ]angle.*sun/i],
+  "Overcast / Diffused": [/overcast/i, /diffused/i, /cloud cover/i, /wraparound/i],
+  "Window Light": [/window light/i, /side window/i, /daylight.*window/i],
+  "Soft Studio": [/soft studio/i, /diffused key/i, /catchlight/i, /studio/i],
+  "Rim Light": [/rim light/i, /backlight/i, /halo/i, /silhouette edge/i],
+  "Backlit / Sunflare": [/backlit/i, /sunflare/i, /flare/i, /translucent/i],
+  Chiaroscuro: [/chiaroscuro/i, /high[- ]contrast/i, /deep.*shadows/i],
+  "Moody Low-Key": [/low[- ]key/i, /moody/i, /dim/i, /shadow[- ]rich/i],
+  "Neon / Cyberpunk": [/neon/i, /cyberpunk/i, /magenta/i, /cyan/i],
+  "Volumetric God Rays": [/volumetric/i, /god rays/i, /shafts/i, /beams of.*light/i],
+  "Candlelight / Warm Practical": [/candlelight/i, /candle/i, /warm practical/i, /flickering/i],
+};
+
+
