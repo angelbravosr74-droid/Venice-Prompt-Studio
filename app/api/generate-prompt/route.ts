@@ -171,7 +171,13 @@ function buildLocalPrompt(payload: GeneratePromptPayload): string {
 
 
 
+    const styleLead =
+    style !== "Auto"
+      ? `${style} illustration, stylized render, not a photograph`
+      : "";
+
   const parts = [
+    styleLead,
     idea || "specified subject",
     expressionCue,
     cameraParts.join(", "),
@@ -179,6 +185,7 @@ function buildLocalPrompt(payload: GeneratePromptPayload): string {
     summarizeStyle(style, styleInstruction),
     inferMoodAndColor(style, lighting, expression),
   ].filter(Boolean);
+
 
   return isGrok ? `${parts.join(". ")}.` : parts.join(", ");
 }
