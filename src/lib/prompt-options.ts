@@ -331,3 +331,17 @@ export const EXPRESSION_INSTRUCTIONS: Record<string, string> = {
   "Wink & Kiss": `WINK AND KISS EXPRESSION: Exaggerated cheeky winking kissy-face—one eye slammed tightly shut in a hard squint wink with deep radiating crow's-feet and scrunched cheek lift, the opposite eye wide open and bright locking onto the camera, full glossy closed lips jammed tightly forward into a pronounced puckered kiss while both mouth corners yank sharply back and up into deep dimpled smile creases, heavily puffing both rosy cheeks, paired with sharply arched brows and a bold playful head tilt.`,
 
   "Baring Teeth": `BARING TEETH EXPRESSION: Lips rip back from teeth in a full animal-like snarl. The upper lip lifts almost to the nostrils, exposing the canines, front teeth, and a strip of gum. The nose is crushed upward into deep wrinkles, the nostrils flare, the jaw juts forward, and both rows of teeth are bared. Eyes narrow to slits and lock forward under steeply lowered brows.`,
+
+  Crying: `CRYING EXPRESSION: Forehead wrinkles in the center as the inner corners of the eyebrows are pulled tightly upward and together into a steep angle. Lower eyelids are puffed and squeezed upward, with wet tear tracks glistening down flushed cheeks. Lower lip trembles violently while mouth hangs parted with downturned corners.`,
+
+  Screaming: `SCREAMING EXPRESSION: Mouth is stretched wide open into a tall vertical rectangle with the jaw fully dropped, and throat exposed. Nostrils are dilated wide, and the upper eyelids are pulled back to reveal full irises. Eyebrows are drawn high and furrowed sharply in the center, creasing the forehead.`,
+
+  Confused: `CONFUSED EXPRESSION: Eyebrows are drawn together and pulled downward into an uneven V-shape with vertical furrows between them. Eyes are narrowed into an asymmetrical squint, with one brow higher than the other. Head is tilted sharply to one side, and the lips are pressed into a tight, slightly crooked horizontal line.`,
+
+  Lustful: `LUSTFUL EXPRESSION: Eyelids droop low into a heavy, focused gaze while the nostrils flare subtly with rhythmic breathing. Jaw is relaxed, leaving the mouth slightly open with the lower lip pressed gently against the upper teeth. Cheekbones are flushed dark crimson, and the brows rest low and flat over the eyes.`,
+};
+
+export const LIGHTING_INSTRUCTIONS: Record<string, string> = {
+  Auto: `Use natural, scene-appropriate lighting that fits the subject and setting without adding unrequested light sources.`,
+
+  "Natural Daylight": `NATURAL DAYLIGHT
