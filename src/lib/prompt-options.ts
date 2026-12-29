@@ -145,7 +145,7 @@ export const STYLE_INSTRUCTIONS: Record<string, string> = {
 - Finish: Clean, sculptural, dimensional 3D polish reminiscent of premium animated features or high-end collectible CGI art.
 - Avoid: Uncanny photorealistic skin pores, gritty camera noise, flat 2D cel shading, crude plastic toy seams, or harsh unblended edges.`,
 
-  "Hyper-Real 3D Glamour": `HYPER-REAL 3D GLAMOUR & ANIME-HYBRID ILLUSTRATION. Render as a high-impact, ultra-polished 3D-meets-2D stylized glamour illustration combining sculpted semi-realistic anatomy with bold anime-inspired facial aesthetics and dramatic cinematic lighting.
+  "Hyper-Real 3D Glamour": `HYPER-REAL 3D GLAMOUR & ANIME-HYBRID ILLUSTRATION. Render as a high-impact, ultra-polished 3D-meets-2D stylized glamour illustration combining sculpted semi-realistic anatomy with bold anime-inspired facial aesthetics.
 - Form & Proportions: Sculpted, curvy, high-volume stylized 3D anatomy with defined muscle curves and smooth dimensional forms, paired with refined anime-inspired facial features—large expressive eyes, crisp winged liner, full softly parted lips, a delicate tapered nose, and softly blushed cheeks.
 - - Skin & Materials: Glossy, sunlit, or dewy smooth skin with strong subsurface warmth, crisp wet/specular sheen and glistening highlights along contours, and tactile hair rendered in crisp sculpted clumps with glowing edge strands.
 - Optics & Perspective: Dynamic wide-angle or slightly exaggerated foreshortening for immersive depth and presence, crisp foreground detail against a softly blurred, deeply atmospheric background.
