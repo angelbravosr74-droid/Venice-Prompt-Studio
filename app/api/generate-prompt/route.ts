@@ -46,6 +46,13 @@ function firstSentence(block: string): string {
   const match = cleaned.match(/^.*?[.!?](?:\s|$)/);
   return (match ? match[0] : cleaned).trim().replace(/[.]+$/, "");
 }
+function softenLighting(block: string): string {
+  return firstSentence(block)
+    .replace(/\b(dramatic|theatrical|intense|harsh|bold|slicing across|carving)\b/gi, "")
+    .replace(/\s+/g, " ")
+    .trim();
+}
+
 
 
 function summarizeStyle(style: string, instruction: string): string {
