@@ -18,6 +18,8 @@ export const STYLE_OPTIONS = [
   "35mm Analog",
   "VHS / Lo-Fi",
   "Synthwave / Neon",
+  "Cartoon Realism",
+
 ] as const;
 
 export type StyleOption = (typeof STYLE_OPTIONS)[number];
@@ -219,6 +221,14 @@ export const STYLE_INSTRUCTIONS: Record<string, string> = {
 - Atmosphere & Depth: Rich drifting night haze, volumetric neon light scatter, subtle bloom and chromatic dispersion around bright glowing sources, and layered dark-foreground depth.
 - Finish: Sleek, nostalgic, high-contrast nocturnal visual polish with glossy reflective drama.
 - Avoid: Flat washed-out daylight, muted earthy cottagecore tones, dusty matte watercolor texture, or raw ungraded documentary flatness.`,
+    
+  "Cartoon Realism": `CARTOON REALISM. Fuse bold, expressive, simplified cartoon shape language and anatomy with grounded, physically believable lighting, materials, and surface depth.
+- Form & Proportions: Classic stylized cartoon silhouettes and lively expressive proportions—enlarged eyes, simplified rounded or angular features, elastic animated poses, and dynamic squash-and-stretch energy—built with convincing three-dimensional volume and weight.
+- Materials & Texture: Tactile real-world material cues applied to simplified forms—soft skin warmth with gentle subsurface glow, woven fabric grain, brushed metal scuffs, dusty scuffs, and subtle hair strand clumping—giving cartoon shapes tangible physical presence without noisy photoreal micro-detail.
+- Lighting & Depth: Physically plausible directional lighting, rich ambient occlusion nestled inside creases, grounded contact shadows, believable bounced light, and subtle atmospheric depth or shallow focus that roots stylized characters inside real space.
+- Color & Finish: Vibrant, cohesive color scripting anchored by grounded shadow values, crisp edge readability, and polished cinematic contrast—neither flat 2D television ink-and-paint nor uncanny raw photography.
+- Avoid: Uncanny photorealistic skin pores and harsh documentary camera grain, flat unshaded 2D cel fills, heavy black comic-book ink borders, or stiff unexpressive standard human proportions.`,
+
 };
 
 export const SHOT_INSTRUCTIONS: Record<string, string> = {
