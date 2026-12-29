@@ -105,35 +105,104 @@ export const LIGHTING_OPTIONS = [
 ] as const;
 
 export const STYLE_INSTRUCTIONS: Record<string, string> = {
-  Auto: `Choose exactly one coherent visual medium and aesthetic that best fits the user's idea. Establish a clear rendering method, shape language, material treatment, color strategy, lighting behavior, and surface character. Do not blend multiple unrelated styles.`,
+  Auto: `Choose exactly one coherent visual medium and aesthetic that best fits the user's idea. Establish a clear rendering method, shape language, material treatment, color strategy, lighting behavior, and surface character. Commit fully to that single visual system from foreground to background without blending unrelated styles.`,
 
-  Photorealistic: `PHOTOGRAPHIC REALITY. Candid real-world photography captured on a full-frame camera. Use true-to-life surface textures, natural optical depth of field, authentic skin pores and material imperfections, physically believable light falloff, realistic reflections, and unretouched detail. Never use painterly brushwork, illustrated outlines, sculpted animation forms, or obvious CGI terminology.`,
+  Photorealistic: `PHOTOGRAPHIC REALITY. Capture the image as a genuine, unretouched photograph taken on a modern full-frame digital camera with a real optical lens.
+- Form & Proportions: Strict real-world human and architectural proportions with zero stylized exaggeration or idealized sculpting.
+- Skin & Materials: Visible pores, fine vellus hair, subtle tone variation, natural creases, authentic fabric weave, micro-scuffs on metal and plastic, dust, lint, and realistic surface roughness.
+- Optics & Light: Physically accurate inverse-square light falloff, true specular and Fresnel reflections, natural ambient bounce, realistic contact shadows, and subtle optical depth of field with authentic bokeh only where lens distance dictates.
+- Color & Finish: Balanced, true-to-life color rendition with restrained dynamic range and natural shadow density—no artificial HDR crunch, plastic skin smoothing, or heavy digital grading.
+- Avoid: Painterly brushwork, illustrated outlines, airbrushed poreless skin, waxy 3D CGI surfaces, anime proportions, or buzzword-heavy "hyperreal" gloss.`,
 
-  "Editorial Portrait": `LUXURY EDITORIAL PORTRAIT. High-fashion editorial portrait shot on medium-format film or digital. Crisp skin and fabric texture, sculpted rim lighting, controlled studio or location contrast, refined color grading, uncluttered visual hierarchy, and deliberate magazine-grade framing. Avoid fantasy spectacle, animation aesthetics, or chaotic snapshots.`,
+  "Editorial Portrait": `LUXURY EDITORIAL PORTRAIT. Render as a meticulously art-directed high-fashion or cultural magazine portrait photographed on medium-format digital or film.
+- Form & Staging: Crisp, intentional posture, immaculate styling, clean uncluttered visual hierarchy, and deliberate negative space designed for an editorial layout.
+- Skin & Materials: High-resolution natural skin texture preserved with refined, restrained retouching—never blurred or plastic. Tactile fabric drape, crisp stitching, controlled matte-vs-gloss material contrast across clothing, hair, and accessories.
+- Optics & Light: Sculpted studio or controlled-location lighting with clean catchlights, defined cheekbones and jawline modeling, crisp rim or hair separation, and shallow medium-format depth of field.
+- Color & Finish: Cohesive, curated color palette with rich deep blacks, creamy neutral highlights, and subtle filmic tonal separation.
+- Avoid: Snapshot candid clutter, harsh flat direct flash, gritty documentary grain, fantasy spectacle, CGI smoothness, or cartoon stylization.`,
 
-  "Cinematic Film": `LIVE-ACTION CINEMA FRAME. Anamorphic widescreen cinema frame with filmic contrast, rich shadow roll-off, subtle halation around highlights, motivated key and practical lighting, deliberate lens perspective, atmospheric depth, and intentional motion-picture color grading. Never turn the image into animation, painterly concept art, or glossy character rendering.`,
+  "Cinematic Film": `LIVE-ACTION CINEMA FRAME. Compose the image as a single still frame pulled from a prestige theatrical live-action motion picture shot on anamorphic cinema lenses.
+- Form & Blocking: Deliberate cinematic blocking, layered foreground/midground/background depth staging, subtle foreground obstruction or framing devices when natural, and authentic real-world scale.
+- Optics & Lens Character: Subtle anamorphic perspective, oval out-of-focus highlights, gentle edge softness, controlled halation blooming around bright practical lights, and natural motion-picture depth of field.
+- Lighting & Atmosphere: Motivated practical and directional key lights, rich sculpted shadow sides, deep atmospheric perspective, light haze or dust catching beams, and strong foreground-to-background luminance separation.
+- Color & Finish: Intentional theatrical color grading with controlled saturation, nuanced warm-cool color contrast, rolled-off filmic highlights, and fine organic cinema texture.
+- Avoid: Static studio catalog flatness, overly clean digital sharpness, animation aesthetics, painterly brushwork, or glossy 3D game-render sheen.`,
 
-  "Unreal Engine 5": `REAL-TIME UNREAL ENGINE 5 RENDER. High-end real-time 3D render featuring Lumen global illumination, physically based shaders, subsurface scattering, crisp micro-surface detail, and polished game-engine lighting and reflections. Keep geometry, materials, and lighting convincingly dimensional without turning it into flat 2D illustration.`,
+  "Unreal Engine 5": `REAL-TIME UNREAL ENGINE 5 RENDER. Render as a flagship next-gen real-time 3D engine frame demonstrating high-end interactive graphics technology.
+- Geometry & Detail: High-polygon hero assets, crisp beveled hard surfaces, dense micro-surface displacement detail, realistic cloth simulation folds, and clean silhouette fidelity across foreground and midground.
+- Shaders & Materials: Physically based rendering (PBR) materials with distinct roughness/metalness maps, layered clear-coat reflections, realistic subsurface scattering on skin and translucent materials, and sharp anisotropic highlights on hair and brushed metal.
+- Lighting & Rendering: Lumen-style global illumination with strong multi-bounce color bleed, crisp contact ambient occlusion, screen-space and ray-traced reflections on glossy surfaces, volumetric fog shafts, and subtle real-time bloom on emissive accents.
+- Finish: Clean, razor-sharp digital rendering with polished contrast, deep tonal richness, and faint depth-of-field separation.
+- Avoid: Flat 2D outlines, sketchy brush marks, blurry vintage camcorder softness, muddy unlit shadows, or low-detail mobile-game geometry.`,
 
-  "Stylized 3D": `STYLIZED 3D RENDER. Stylized 3D character and environment render with smooth beveled forms, appealing simplified proportions, clean painted-like PBR textures, expressive silhouettes, soft subsurface scattering, and gentle studio bounce lighting. Maintain a distinctly stylized dimensional finish rather than raw photography.`,
+  "Stylized 3D": `STYLIZED 3D RENDER. Render as a polished, high-craft stylized 3D animated character or environment still with appealing modern CGI artistry.
+- Form & Proportions: Clean sculpted geometry, smooth beveled edges, appealing simplified proportions, strong readable silhouettes, and expressive shape language with deliberate big-medium-small detail hierarchy.
+- Materials & Surface: Tactile painted-style PBR surfaces with softened micro-detail, smooth velvety gradients, gentle subsurface scattering on skin and organic forms, controlled satin specular highlights, and zero noisy photorealistic clutter.
+- Lighting & Color: Theatrical three-point and global illumination lighting with soft bounce fill, warm-cool color separation, luminous rim accents, and cohesive harmonious color palettes.
+- Finish: Clean, sculptural, dimensional 3D polish reminiscent of premium animated features or high-end collectible CGI art.
+- Avoid: Uncanny photorealistic skin pores, gritty camera noise, flat 2D cel shading, crude plastic toy seams, or harsh unblended edges.`,
 
-  "Clay / Toy Render": `CLAY AND VINYL TOY SCULPTURE. Tactile matte clay and vinyl toy sculpture photographed in a miniature studio set. Soft rounded forms, subtle surface craft marks, satin or matte polymer-clay sheen, clean miniature lighting, and tight tabletop depth of field.`,
+  "Clay / Toy Render": `CLAY & VINYL TOY SCULPTURE. Render the scene as a tangible, handcrafted miniature figurine or stop-motion clay diorama photographed in a tabletop studio.
+- Form & Craft: Rounded, chunky, slightly simplified sculptural forms with visible handcrafted volume, clean vinyl toy joints or subtle polymer-clay seams, and delicate micro-imperfections such as faint thumbprints, matte dust motes, or hand-sculpted tool marks.
+- Materials & Surface: Tactile matte-to-satin polymer clay, flocked felt fabrics, painted matte vinyl, resin gloss strictly reserved for eyes or wet accents, and believable miniature scale cues.
+- Optics & Light: Macro tabletop studio photography with very shallow tilt-shift depth of field, soft overhead diffused key light, gentle bounce cards, and crisp soft contact shadows grounding the figure on the set surface.
+- Color & Finish: Rich, slightly tactile craft-paint saturation with warm miniature studio coziness.
+- Avoid: Razor-sharp real-world skin pores, vast sweeping photorealistic landscapes, flat 2D ink lines, harsh metallic CGI gloss, or sprawling digital VFX.`,
 
-  "Low-Poly Diorama": `LOW-POLY 3D DIORAMA. Isometric low-poly 3D diorama built from crisp faceted geometry, clean flat-to-lightly-shaded color blocks, crisp ambient occlusion, and miniature tabletop framing.`,
+  "Low-Poly Diorama": `LOW-POLY 3D DIORAMA. Build the scene as a crisp, self-contained isometric or elevated miniature 3D world constructed entirely from clean faceted geometry.
+- Geometry & Structure: Distinct visible triangular and polygonal facets, sharp hard-edged planes, simplified geometric abstractions for foliage, water, terrain, and characters, and clean cutaway diorama boundaries when framing allows.
+- Materials & Shading: Solid, curated flat-to-lightly-graded color blocks per polygon face with subtle matte roughness—no photographic image textures, busy bump maps, or organic surface noise.
+- Lighting & Depth: Crisp directional sunlight casting clean geometric shadows, strong ambient occlusion nestled inside crevices and corners, subtle pastel atmospheric haze, and miniature tabletop focus falloff.
+- Color & Finish: Tight, harmonious designer color palette with strong value separation between lit facets and shadow planes.
+- Avoid: High-poly smooth subdivisions, realistic skin/fabric textures, organic painterly brushstrokes, hand-drawn ink outlines, or photorealistic reflections.`,
 
-  "Concept Art": `PRODUCTION DESIGN CONCEPT ART. Visual development painting with expressive painterly brushwork, strong silhouette readability, functional design logic, layered atmospheric perspective, foreground-middle-background staging, and controlled value hierarchy.`,
+  "Concept Art": `PRODUCTION DESIGN CONCEPT ART. Render as a professional entertainment-industry visual development painting created for film or game pre-production.
+- Shape & Design Language: Strong silhouette readability, purposeful functional architecture and prop design, clear scale indicators, deliberate asymmetric grouping, and grounded structural logic.
+- Brushwork & Edge Control: Confident digital painterly brushwork with textured flat and round strokes, sharp focal detail strictly around the primary subject, and looser, suggestive, atmospheric brushwork toward the edges and background.
+- Depth & Atmosphere: Distinct foreground, midground, and background value layers separated by aerial perspective, drifting dust or mist, and clear directional light shafts.
+- Color & Finish: Disciplined value structure first with harmonious, mood-driven color scripting and purposeful warm-vs-cool focal accents.
+- Avoid: Raw camera snapshot flatness, uniform hyper-detailed micro-noise everywhere, glossy plastic 3D perfection, flat anime cel fills, or airbrushed glamour retouching.`,
 
-  "Graphic Novel": `INKED GRAPHIC NOVEL PANEL. Bold chiaroscuro shadows, expressive variable ink line weight, subtle halftone shading, dynamic panel composition, and disciplined limited-palette comic coloring. Make the image unmistakably inked and illustrated.`,
+  "Graphic Novel": `INKED GRAPHIC NOVEL PANEL. Render as a finished, print-ready page panel from a prestige illustrated graphic novel or indie comic.
+- Linework: Crisp, expressive black ink outlines with dynamic variable line weight—heavier confident strokes defining silhouettes and shadow edges, thinner precise lines for interior folds and facial planes, plus purposeful cross-hatching and feathering inside shadow transitions.
+- Shadow & Contrast: Bold chiaroscuro spotting with large, intentional pools of solid deep black ink carving dramatic form and mood across the scene.
+- Color & Texture: Disciplined limited-palette flat and subtly graded comic coloring layered beneath the ink, subtle vintage paper grain, and restrained halftone dot screening in midtones and shadow transitions.
+- Finish: Unmistakably printed, graphic, and hand-inked from edge to edge.
+- Avoid: Smooth airbrushed 3D rendering, photorealistic skin pores, soft painterly oil blending without ink lines, lens bokeh, or glossy CGI reflections.`,
 
-  "Anime / Cel": `2D CEL-SHADED ANIME. Hand-drawn cel-shaded anime frame with crisp clean ink outlines, distinct shadow shapes, purposeful stylized anatomy, expressive silhouettes, layered painted backgrounds, and luminous highlight accents. Avoid realistic skin pores or glossy 3D CGI surfaces.`,
+  "Anime / Cel": `2D CEL-SHADED ANIME. Render as a high-budget theatrical 2D Japanese anime production frame.
+- Linework: Clean, razor-sharp, consistent colored or dark ink outlines enclosing crisp stylized shapes, expressive eyes, cleanly grouped hair clumps with sharp tapered tips, and simplified economical fabric folds.
+- Shading & Color: Distinct multi-step hard-edged cel shading with clean shadow shapes separated from crisp lit planes, sparse pinpoint specular highlights on eyes and hair, and vibrant, intentional anime color scripting.
+- Backgrounds & Integration: Richly painted 2D gouache-style environmental backgrounds with softer edges and atmospheric depth contrasting cleanly against the crisp foreground cel-shaded subject.
+- Lighting & Finish: Luminous rim highlights, subtle soft glow/bloom on bright light sources, and cohesive theatrical animation grading.
+- Avoid: Realistic skin pores, live-action camera grain, soft 3D volumetric CGI sculpting, Western caricature proportions, or muddy unshaded flat fills.`,
 
-  "Watercolor & Ink": `TRADITIONAL WATERCOLOR & INK. Traditional ink linework paired with wet-on-wet watercolor washes on cold-press paper. Visible paper grain, translucent pigment blooms, soft feathered edges, and delicate hand-drawn hatching. Avoid digital CGI gloss or photographic lens language.`,
+  "Watercolor & Ink": `TRADITIONAL WATERCOLOR & INK. Render as a hand-crafted fine-art illustration painted on heavy cold-press cotton watercolor paper with waterproof ink and transparent pigments.
+- Linework: Delicate, organic fountain-pen or dip-pen ink contours with slight hand-drawn wobble, broken edge highlights, expressive contour accents, and fine sparse hatching.
+- Pigment & Texture: Visible cold-press paper tooth and grain showing cleanly through translucent wet-on-wet watercolor washes, natural pigment blooms, soft feathered bleeds, subtle granulation, and crisp darker backrun edges where washes dried.
+- Lighting & Negative Space: Preserve untouched raw white/cream paper strictly for the brightest highlights instead of opaque white paint; allow luminous color mixing directly on the page.
+- Finish: Airy, tactile, unmistakably physical paper-and-pigment craftsmanship.
+- Avoid: Digital airbrush gradients, hard 3D geometry, glossy CGI specular highlights, photographic depth-of-field blur, or opaque heavy acrylic/oil buildup.`,
 
-  "35mm Analog": `35MM ANALOG FILM. Authentic 35mm analog film photograph with organic grain structure, warm highlight roll-off, slightly lifted shadows, natural lens character, and subtle vintage color shifts.`,
+  "35mm Analog": `35MM ANALOG FILM PHOTOGRAPH. Render as an authentic physical photograph shot on 35mm color negative film stock and scanned straight from the negative.
+- Grain & Texture: Visible, organic, irregular silver-halide film grain evenly distributed across midtones and shadows—never uniform digital noise.
+- Optics & Lens Character: Vintage prime-lens character with natural slight falloff, gentle edge softness, subtle halation around bright specular highlights and point lights, and organic lens flare when backlit.
+- Color & Exposure: Rich warm highlights with creamy smooth roll-off, slightly lifted and gently tinted shadows, nuanced organic skin tones, and restrained vintage color chemistry without sterile digital perfection.
+- Finish: Honest, lived-in analog immediacy with natural imperfection and depth.
+- Avoid: Ultra-sterile clinical digital sharpness, neon oversaturation, 3D CGI gloss, heavy fake scratch/dust overlays, or illustrated outlines.`,
 
-  "VHS / Lo-Fi": `VHS / LO-FI CAMCORDER. Late-90s VHS camcorder capture with soft analog resolution, faint horizontal scanlines, subtle chromatic edge bleed, muted tape color, and nostalgic home-video contrast.`,
+  "VHS / Lo-Fi": `VHS / LO-FI CAMCORDER CAPTURE. Render as a paused frame grabbed straight off a late-1990s handheld VHS or Hi8 magnetic tape recording.
+- Signal & Artifacts: Soft low-definition analog sharpness, faint horizontal scanlines, subtle chroma bleed and red/cyan color fringing along high-contrast edges, minor luminance smearing, and organic analog tape static/noise in dark regions.
+- Optics & Light: Automatic consumer camcorder exposure quirks—slightly blown-out bright windows or streetlights with soft blooming halos, deep crushed muddy blacks, and simple fixed-focus depth.
+- Color & Finish: Slightly desaturated, nostalgic faded magnetic-tape palette with warm yellowish highlights and cool greenish-blue shadow casts.
+- Avoid: Crisp 4K digital clarity, ultra-clean modern HDR dynamic range, glossy 3D renders, slick editorial retouching, or sharp vector lines.`,
 
-  "Synthwave / Neon": `SYNTHWAVE / NEON RETRO-FUTURISM. Retro-futuristic synthwave aesthetic dominated by magenta, cyan, and deep indigo neon illumination, glossy wet-surface reflections, glowing edge highlights, and rich atmospheric haze.`,
+  "Synthwave / Neon": `SYNTHWAVE / NEON RETRO-FUTURISM. Render in a sleek, atmospheric 1980s retro-futuristic synthwave visual universe drenched in luminous artificial light.
+- Color & Palette: High-contrast nocturnal palette anchored in deep midnight indigo, violet-black shadows, electric magenta, laser cyan, and subtle hot-amber accent highlights.
+- Lighting & Reflections: Intense emissive neon signage, glowing geometric light strips, crisp dual-tone colored rim lighting tracing every silhouette, and saturated mirrored reflections stretching across wet asphalt, chrome, and dark glass.
+- Atmosphere & Depth: Rich drifting night haze, volumetric neon light scatter, subtle bloom and chromatic dispersion around bright glowing sources, and layered dark-foreground depth.
+- Finish: Sleek, nostalgic, high-contrast nocturnal visual polish with glossy reflective drama.
+- Avoid: Flat washed-out daylight, muted earthy cottagecore tones, dusty matte watercolor texture, or raw ungraded documentary flatness.`,
 };
 
 export const SHOT_INSTRUCTIONS: Record<string, string> = {
@@ -362,4 +431,3 @@ export const LIGHTING_PATTERNS: Record<string, RegExp[]> = {
   "Volumetric God Rays": [/volumetric/i, /god rays/i, /shafts/i, /beams of.*light/i],
   "Candlelight / Warm Practical": [/candlelight/i, /candle/i, /warm practical/i, /flickering/i],
 };
-
