@@ -123,7 +123,7 @@ const STYLE_TRIGGERS: Record<string, string> = {
   "Hyper-Real 3D Glamour":
     "stylized 3D CGI render, Unreal Engine 5 anime-hybrid character art, glossy sculpted skin, large expressive stylized eyes, vibrant polished digital illustration, NOT a photograph",
    "Photoreal Caricature":
-    "hyper-detailed digital caricature illustration, extreme bobblehead proportions with huge oversized head and very thin slim neck, massive expressive eyes, oversized exaggerated mouth and lips, tiny pinched button nose, airbrushed photorealistic skin shading and blushed cheeks, intricate individual hair strands, glossy specular highlights on eyes and lips, vibrant stylized 3D portrait art, NOT a candid photograph",
+  "stylized 3D digital caricature portrait painting, animated movie character rendering, oversized expressive cartoon-like eyes with large irises, tiny pinched nose, exaggerated big glossy lips, very slim narrow neck, smooth airbrushed painterly skin with strong rosy blush, intricately painted wispy hair strands, NOT a photo",
  "Cartoon Realism":
     "3D cartoon realism render, stylized animated feature-film proportions, expressive rounded features with realistic lighting and tactile materials, NOT a photograph",
   "Stylized 3D":
@@ -216,7 +216,8 @@ function buildLocalPrompt(payload: GeneratePromptPayload): string {
     expressionCue,
     cameraParts.join(", "),
     lightingPart,
-    summarizeStyle(style, styleInstruction),
+    !STYLE_TRIGGERS[style] ? summarizeStyle(style, styleInstruction) : "",
+
     inferMoodAndColor(style, lighting, expression),
   ].filter(Boolean);
 
