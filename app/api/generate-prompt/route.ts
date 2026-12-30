@@ -204,26 +204,63 @@ function buildLocalPrompt(payload: GeneratePromptPayload): string {
 
 
 
-    const styleLead =
+      const styleLead =
     style !== "Auto"
       ? STYLE_TRIGGERS[style] ?? `${style} render`
-
       : "";
 
-  const parts = [
-    styleLead,
+  const subjectAndStyle = [
     idea || "specified subject",
     expressionCue,
-    cameraParts.join(", "),
+    styleLead || summarizeStyle(style, styleInstruction),
+  ]
+    .filter(Boolean)
+    .join(", ");
+
+  const lightAndColor = [
     lightingPart,
-    !STYLE_TRIGGERS[style] ? summarizeStyle(style, styleInstruction) : "",
-
     inferMoodAndColor(style, lighting, expression),
-  ].filter(Boolean);
+  ]
+    .filter(Boolean)
+    .join(", ");
 
+  const closingFinish = isGrok
+    ? ""
+    : "clean cohesive finish, sharp focal detail, no artifacts";
+
+  const parts = [
+    subjectAndStyle,
+    lightAndColor,
+    cameraParts.join(", "),
+    closingFinish,
+  ].filter(Boolean);
 
   return isGrok ? `${parts.join(". ")}.` : parts.join(", ");
 }
+    
+
+function buildNegativePrompt(style: string): string {
+  const base =
+    "blurry, low quality, deformed anatomy, extra fingers, distorted hands, watermark, text, signature, duplicate limbs";
+  const nonPhotoStyles = new Set([
+    "Hyper-Real 3D Glamour",
+    "Photoreal Caricature",
+    "Cartoon Realism",
+    "Stylized 3D",
+    "Anime / Cel",
+    "Graphic Novel",
+    "Watercolor & Ink",
+    "Clay / Toy Render",
+    "Low-Poly Diorama",
+    "Concept Art",
+  ]);
+
+  if (nonPhotoStyles.has(style)) {
+    return `${base}, candid photograph, raw photo, DSLR, camera snapshot`;
+  }
+  return base;
+}
+
 
 export async function POST(request: Request) {
   try {
@@ -237,7 +274,9 @@ export async function POST(request: Request) {
     }
 
     const prompt = buildLocalPrompt(body);
-    return NextResponse.json({ prompt });
+        const negativePrompt = buildNegativePrompt(body.style ?? "Auto");
+    return NextResponse.json({ prompt, negativePrompt });
+
   } catch (error) {
     console.error("Local prompt route error:", error);
     return NextResponse.json(
