@@ -120,9 +120,9 @@ function inferMoodAndColor(
   return "cohesive balanced mood, controlled contrast and harmonious palette";
 }
 const STYLE_TRIGGERS: Record<string, string> = {
-  "Hyper-Real 3D Glamour":
-    "stylized 3D CGI render, Unreal Engine 5 anime-hybrid character art, glossy sculpted skin, large expressive stylized eyes, vibrant polished digital illustration, NOT a photograph",
-   "Photoreal Caricature":
+    "Hyper-Real 3D Glamour":
+    "stylized 3D glamour digital painting, exaggerated hourglass pinup proportions, semi-realistic anime-inspired face with plump lips and rim-lit hair, wet glossy skin highlights, saturated high-contrast lighting, painterly brushwork, NOT a candid photo",
+"Photoreal Caricature":
   "stylized 3D digital caricature portrait painting, animated movie character rendering, oversized expressive cartoon-like eyes with large irises, tiny pinched nose, exaggerated big glossy lips, very slim narrow neck, smooth airbrushed painterly skin with strong rosy blush, intricately painted wispy hair strands, NOT a photo",
  "Cartoon Realism":
     "3D cartoon realism render, stylized animated feature-film proportions, expressive rounded features with realistic lighting and tactile materials, NOT a photograph",
