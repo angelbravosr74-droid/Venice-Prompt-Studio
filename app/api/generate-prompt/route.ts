@@ -120,9 +120,19 @@ function inferMoodAndColor(
   return "cohesive balanced mood, controlled contrast and harmonious palette";
 }
 const STYLE_TRIGGERS: Record<string, string> = {
-    "Hyper-Real 3D Glamour":
-    "stylized 3D glamour digital painting, exaggerated hourglass pinup proportions, semi-realistic anime-inspired face with plump lips and rim-lit hair, wet glossy skin highlights, saturated high-contrast lighting, painterly brushwork, NOT a candid photo",
-"Photoreal Caricature":
+    "Hyper-Real 3D Glamour":"Premium hyper-detailed fantasy glamour illustration blending sophisticated " +
+  "digital painting with dimensional CGI-inspired rendering. " +
+  "Luxurious painterly textures, rich jewel-tone colors, and luminous lighting " +
+  "create a sophisticated artistic aesthetic. " +
+  "Dramatic chiaroscuro, radiant highlights, vibrant color contrasts, and " +
+  "atmospheric glow enhance visual depth. " +
+  "Exceptional material definition, intricate brushwork, and polished " +
+  "fantasy-editorial rendering deliver collectible-quality artwork. " +
+  "Apply artistic richness to lighting, atmosphere, and rendering only. " +
+  "Treat selected wardrobe descriptions as exact design specifications. " +
+  "Preserve garment shape, coverage, fabric, colors, and construction. " +
+  "Keep plain fabrics completely plain, without invented embroidery, " +
+  "gold trim, metallic accents, patterns, ornaments, or embellishments.","Photoreal Caricature":
   "stylized 3D digital caricature portrait painting, animated movie character rendering, oversized expressive cartoon-like eyes with large irises, tiny pinched nose, exaggerated big glossy lips, very slim narrow neck, smooth airbrushed painterly skin with strong rosy blush, intricately painted wispy hair strands, NOT a photo",
  "Cartoon Realism":
     "3D cartoon realism render, stylized animated feature-film proportions, expressive rounded features with realistic lighting and tactile materials, NOT a photograph",
